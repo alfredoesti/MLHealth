@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Datos: nunca al repo (los splits SI se versionan)
+data/raw/
+data/processed/
+*.h5
+*.npy
+*.npz
+
+# Resultados pesados
+results/**/*.pt
+results/**/*.ckpt
+.env
