@@ -13,7 +13,7 @@ This sentence fixes the prediction target (resistant vs. not resistant), what is
 ## 2. Data
 
 - **DRIAMS** (Weis et al., Nat. Med. 2022): MALDI-TOF spectra paired with S/I/R phenotypes from four Swiss laboratories. DRIAMS-A (Basel, 2015-2018, ~145,000 spectra) for development; B, C, D for external validation.
-- Download: Dryad, doi:10.5061/dryad.bzkh1899q. **Data is never committed** (licence and size). See `data/README.md`.
+- Download: Dryad, doi:10.5061/dryad.bzkh1899q. Set `MLSALUD_DATA_DIR` to your download path (e.g. `D:\DRIAMS`). **Data is never committed** (licence and size). See `data/README.md`.
 - Initial pairs: *S. aureus*-oxacillin (MRSA), *E. coli*-ceftriaxone, *K. pneumoniae*-ceftriaxone.
 - Fixed conventions: I is merged with R; intrinsically resistant species-drug combinations are excluded; splits are by patient/isolate code (technical replicates exist).
 

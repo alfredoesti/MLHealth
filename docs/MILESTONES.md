@@ -4,11 +4,12 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## Current state (update at the end of every session)
 
-- **Last completed milestone:** M0 (except branch protection and team names)
-- **In progress:** M1 (not started)
-- **Exact next step:** download DRIAMS-A from Dryad (doi:10.5061/dryad.bzkh1899q) into `data/raw/` (not versioned), load it with `maldi-learn` and explore: number of spectra, unique patients, replicates per patient, distribution per year and resistance prevalence for the 3 pairs.
-- **Blockers / pending decisions:** none
-- **Last updated:** 2026-11-03 · Alfredo
+- **Last completed milestone:** M0 (except branch protection and team names); M1 PR 1/2 open
+- **In progress:** M1 PR 2/2 (feat/m1-frozen-splits — splits generation)
+- **Exact next step:** Merge PR 1 (feat/m1-data-foundations), then PR 2 (feat/m1-frozen-splits), then start M2.
+- **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var.
+- **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (currently uses full patient_no which already encodes year).
+- **Last updated:** 2026-11-28 · Alfredo
 
 ---
 
@@ -19,11 +20,12 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 **Done when:** all 4 can clone, run `make check` green and open a test PR.
 
 ## M1 · Data and frozen splits
-- [ ] DRIAMS-A downloaded and loaded with `maldi-learn`
-- [ ] EDA: patients, replicates, years, prevalence per pair (notebook + summary in the logbook)
-- [ ] Labelling rules fixed (I -> R, intrinsic resistance excluded)
-- [ ] Patient-level splits (CV) + temporal split + hospital split, stored in `data/splits/`
-- [ ] Test set frozen and documented; anti-leakage tests pass
+- [x] DRIAMS-A loaded (maldi-learn not used — numpy<2 requirement conflicts with shap/contourpy; pandas used instead, documented in pyproject.toml and BITACORA)
+- [x] EDA: patients, replicates, years, prevalence per pair (notebooks/01_eda.ipynb + logbook)
+- [x] Labelling rules fixed (R=1, S=0, I→1, discard -/NaN/mixed; implemented in labels.py). Note: INTRINSIC_RESISTANCE list is minimal — team must expand from EUCAST tables before final evaluation.
+- [ ] Patient-level splits (CV) + temporal split + hospital split, stored in `data/splits/` — in progress on feat/m1-frozen-splits
+- [ ] Test set frozen and documented; anti-leakage tests pass — in progress on feat/m1-frozen-splits
+- [ ] Hospital split function (hospital_split) — will be added to splits.py in feat/m1-frozen-splits; no files generated (B/C/D not downloaded)
 **Done when:** `pytest` shows zero patient overlap between train/val/test and the splits are in the repo.
 
 ## M2 · Evaluation pipeline and reproduced baseline
