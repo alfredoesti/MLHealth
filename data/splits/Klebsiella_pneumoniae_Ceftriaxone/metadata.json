@@ -1,0 +1,132 @@
+{
+  "pair": {
+    "species": "Klebsiella pneumoniae",
+    "drug": "Ceftriaxone"
+  },
+  "seed": 42,
+  "label_rules": "R=1,S=0,I=1,discard=-/NaN/mixed",
+  "group_def": "patient_no (format: {num}_{year}_{species}; year already embedded)",
+  "temporal_test_year": 2018,
+  "note_residual_leakage": "patient_no embeds year+species. The same underlying patient appearing in multiple years gets different patient_no values and may land in different CV folds. This is documented and DEFAULT pending team validation.",
+  "hospital_split": "not generated \u2014 B/C/D data not downloaded",
+  "generated_date": "2026-11-28",
+  "sha256": {
+    "holdout_train.csv": "b9d8a84d7d407c38097a610011576c07efbf866008e6fdb1e1a2f2ff530a43c1",
+    "holdout_test.csv": "483ae55b89e6255f69a0909e6a85c1002cdcbc110f70dfa1f6ab5dd1e528dc3f",
+    "cv_fold0_train.csv": "bfe88771664c15e826c4708bd2a1410dada6cd5c0a8ea5dc700a200db4721ad5",
+    "cv_fold0_val.csv": "5f2389c07f758e191d78a67ffe6179676bdccc46ce54563e9654bb7cfb2388fd",
+    "cv_fold1_train.csv": "91e10c433b694fd0a4621674940778e8162e776b4004e88363c2824bc1f650ba",
+    "cv_fold1_val.csv": "0ecc256aac693cdf82e86e8887f54a6bb98571f009548e5c25699db26e622c00",
+    "cv_fold2_train.csv": "f5c0ccf5ccaa68ddf71ce9a0257114eb5e2cd1c515fe024471330439656998fc",
+    "cv_fold2_val.csv": "c19ce66175a2f9ba3f25bce7176465c961e7e4405db5a57602e4b380f3aad088",
+    "cv_fold3_train.csv": "63794501a6e7fe2923e105e17d8633cf962e05b1f3bc7dc8b82d3ad6ace9916e",
+    "cv_fold3_val.csv": "477a943ba5c5340fcc218195f749c04f62c9ecc4c06ee27877fdd41fd108cb9c",
+    "cv_fold4_train.csv": "d25f7cc60eb333436c0676024232a8ebc2947c86d32b9fe16991e37c0e55b530",
+    "cv_fold4_val.csv": "c37117ff85ba7f85902e93cbcff8915f781c390e8d80b925090a0f9f0893f85b",
+    "temporal_train.csv": "5129b0f4c09b7fc1af457c9a47de434ad63fae180e32f8eff976c33778ea78e2",
+    "temporal_test.csv": "2c9a8ec9bd2d6d9d1161a7e6bf99c4e1587ffb5fdd778a1f49f4f5fdefb0c28e"
+  },
+  "partitions": {
+    "holdout_train": {
+      "n_spectra": 2283,
+      "n_patients": 1136,
+      "n_positive": 337,
+      "n_negative": 1946,
+      "prevalence": 0.14761279018834866
+    },
+    "cv_folds": [
+      {
+        "fold": 0,
+        "train": {
+          "n_spectra": 1826,
+          "n_patients": 909,
+          "n_positive": 276,
+          "n_negative": 1550,
+          "prevalence": 0.1511500547645126
+        },
+        "val": {
+          "n_spectra": 457,
+          "n_patients": 227,
+          "n_positive": 61,
+          "n_negative": 396,
+          "prevalence": 0.13347921225382933
+        }
+      },
+      {
+        "fold": 1,
+        "train": {
+          "n_spectra": 1826,
+          "n_patients": 909,
+          "n_positive": 245,
+          "n_negative": 1581,
+          "prevalence": 0.13417305585980285
+        },
+        "val": {
+          "n_spectra": 457,
+          "n_patients": 227,
+          "n_positive": 92,
+          "n_negative": 365,
+          "prevalence": 0.2013129102844639
+        }
+      },
+      {
+        "fold": 2,
+        "train": {
+          "n_spectra": 1826,
+          "n_patients": 908,
+          "n_positive": 265,
+          "n_negative": 1561,
+          "prevalence": 0.14512595837897044
+        },
+        "val": {
+          "n_spectra": 457,
+          "n_patients": 228,
+          "n_positive": 72,
+          "n_negative": 385,
+          "prevalence": 0.1575492341356674
+        }
+      },
+      {
+        "fold": 3,
+        "train": {
+          "n_spectra": 1827,
+          "n_patients": 909,
+          "n_positive": 271,
+          "n_negative": 1556,
+          "prevalence": 0.14833059660645867
+        },
+        "val": {
+          "n_spectra": 456,
+          "n_patients": 227,
+          "n_positive": 66,
+          "n_negative": 390,
+          "prevalence": 0.14473684210526316
+        }
+      },
+      {
+        "fold": 4,
+        "train": {
+          "n_spectra": 1827,
+          "n_patients": 909,
+          "n_positive": 291,
+          "n_negative": 1536,
+          "prevalence": 0.1592775041050903
+        },
+        "val": {
+          "n_spectra": 456,
+          "n_patients": 227,
+          "n_positive": 46,
+          "n_negative": 410,
+          "prevalence": 0.10087719298245613
+        }
+      }
+    ],
+    "temporal_train": {
+      "n_spectra": 2085,
+      "n_patients": 1012,
+      "n_positive": 341,
+      "n_negative": 1744,
+      "prevalence": 0.16354916067146283
+    }
+  }
+}

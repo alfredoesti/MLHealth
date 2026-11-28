@@ -73,3 +73,37 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Modified: docs/MILESTONES.md, README.md, pyproject.toml
 **Concrete next step:**
 - PR 2: feat/m1-frozen-splits — extend splits.py, generate data/splits/, anti-leakage tests.
+
+---
+
+### 2026-11-28 · Alfredo · Session 2 · Milestone: M1 (PR 2/2)
+**Session goal:** Generate frozen patient-level splits and anti-leakage test suite.
+**What was done:**
+- Extended `src/amr_maldi/splits.py` (without changing existing signatures): added stratified_group_holdout, group_cv_on_train, hospital_split, save_splits, load_splits.
+- Created `scripts/generate_splits.py`: generates data/splits/ for 3 pairs (seed=42).
+- Generated `data/splits/` for all 3 pairs: holdout (80/20), 5-fold CV, temporal (2015-2017→2018).
+- Created `tests/test_splits_real.py`: anti-leakage tests on real saved splits (hash verification, zero group overlap, temporal year checks, file size checks).
+- Added 9 new synthetic tests to `tests/test_splits.py` (new functions tested without real data).
+- Updated `data/README.md`: documents splits layout, generation procedure, frozen test set warning.
+- Updated MILESTONES.md: M1 complete pending PR merges.
+**Decisions (and why):**
+- DEFAULT – pending team validation: All splits use full patient_no as group key (same as PR 1 decision). Temporal split is leakage-free by construction (year in key). CV splits have residual cross-year patient identity risk (quantified: 82/83/58 numeric patient bases appear in >1 year for the 3 pairs), documented in test_residual_leakage_risk_quantified with a UserWarning.
+- Review (Session 2): initially CHANGES REQUIRED. Two blocking issues found and fixed: (1) holdout_test.csv and temporal_test.csv had labels — removed (save_splits now omits labels from test partitions, test CSV contains code/group/year only); (2) test_residual_leakage_risk_documented always passed (assert True) — replaced with test_residual_leakage_risk_quantified that actually measures cross-year patient overlap and emits a warning with the count.
+- hospital_split implemented and tested synthetically; no data/splits/ files generated for B/C/D (not downloaded). Files will be generated when data is available.
+**Results / numbers (with config and seed=42):**
+- S. aureus/Oxacillin: 3,790 labelled → 3,060 train / 730 test (1,473/368 patients); temporal: 2,586/1,204; 82 cross-year patient IDs in train
+- E. coli/Ceftriaxone: 4,961 labelled → 4,010 train / 951 test (1,953/488 patients); temporal: 3,575/1,386; 83 cross-year patient IDs in train
+- K. pneumoniae/Ceftriaxone: 2,860 labelled → 2,283 train / 577 test (1,136/283 patients); temporal: 2,085/775; 58 cross-year patient IDs in train
+- All CSV files < 1 MB (largest: holdout_train E.coli = 311.7 KB); test CSVs do NOT contain labels
+- 86 tests pass (47 from PR1 + 11 new synthetic + 28 anti-leakage on real splits), 3 warnings (expected)
+- Zero group overlap in ALL partitions verified by pytest
+**Problems / open questions:**
+- INTRINSIC_RESISTANCE list still minimal — same open question as PR 1.
+- Team must decide whether to group by numeric patient base across years before M2 (cross-year risk: 58-83 bases per pair).
+- DRIAMS-B/C/D not downloaded; hospital_split files pending.
+**Files, branches and PRs touched:**
+- Branch: feat/m1-frozen-splits (stacked on feat/m1-data-foundations)
+- Modified: src/amr_maldi/splits.py, tests/test_splits.py, tests/test_splits_real.py, docs/BITACORA.md, docs/MILESTONES.md, data/README.md, CONTRIBUTING.md, .gitignore
+- New: scripts/generate_splits.py, data/splits/ (3 pair dirs, 14 CSVs + 3 metadata.json each)
+**Concrete next step:**
+- Team merges PR 1, then PR 2, then starts M2 (evaluation pipeline and baseline).
