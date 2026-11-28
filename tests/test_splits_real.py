@@ -53,9 +53,8 @@ def test_zero_patient_overlap_holdout(pair_dir: Path):
     train = pd.read_csv(pair_dir / "holdout_train.csv")
     test = pd.read_csv(pair_dir / "holdout_test.csv")
     shared = set(train["group"]) & set(test["group"])
-    assert (
-        len(shared) == 0
-    ), f"{pair_dir.name}: {len(shared)} groups appear in both holdout train and test (leakage)"
+    n = len(shared)
+    assert n == 0, f"{pair_dir.name}: {n} groups appear in both holdout train and test (leakage)"
 
 
 @pytest.mark.parametrize("pair_dir", _PAIR_DIRS)
@@ -64,9 +63,8 @@ def test_zero_patient_overlap_temporal(pair_dir: Path):
     train = pd.read_csv(pair_dir / "temporal_train.csv")
     test = pd.read_csv(pair_dir / "temporal_test.csv")
     shared = set(train["group"]) & set(test["group"])
-    assert (
-        len(shared) == 0
-    ), f"{pair_dir.name}: {len(shared)} groups in both temporal train and test"
+    n = len(shared)
+    assert n == 0, f"{pair_dir.name}: {n} groups in both temporal train and test"
 
 
 @pytest.mark.parametrize("pair_dir", _PAIR_DIRS)
@@ -77,9 +75,8 @@ def test_zero_overlap_cv_folds(pair_dir: Path):
         tr = pd.read_csv(pair_dir / f"cv_fold{fold_i}_train.csv")
         va = pd.read_csv(pair_dir / f"cv_fold{fold_i}_val.csv")
         shared = set(tr["group"]) & set(va["group"])
-        assert (
-            len(shared) == 0
-        ), f"{pair_dir.name} fold {fold_i}: {len(shared)} groups in both train and val"
+        n = len(shared)
+        assert n == 0, f"{pair_dir.name} fold {fold_i}: {n} groups in both train and val"
         fold_i += 1
     assert fold_i > 0, f"{pair_dir.name}: no CV fold files found"
 
@@ -89,9 +86,8 @@ def test_temporal_years(pair_dir: Path):
     """Temporal train has only 2015-2017; test has only 2018."""
     train = pd.read_csv(pair_dir / "temporal_train.csv")
     test = pd.read_csv(pair_dir / "temporal_test.csv")
-    assert set(train["year"]).issubset(
-        {2015, 2016, 2017}
-    ), f"{pair_dir.name}: temporal train contains year(s) outside 2015-2017"
+    train_years = set(train["year"])
+    assert train_years.issubset({2015, 2016, 2017}), f"Bad year(s) in {pair_dir.name}"
     assert set(test["year"]) == {2018}, f"{pair_dir.name}: temporal test should be 2018 only"
 
 
@@ -109,20 +105,16 @@ def test_test_set_has_required_columns(pair_dir: Path):
     test = pd.read_csv(pair_dir / "holdout_test.csv")
     for col in ("code", "group", "year"):
         assert col in test.columns, f"{pair_dir.name}/holdout_test.csv missing column '{col}'"
-    assert "label" not in test.columns, (
-        f"{pair_dir.name}/holdout_test.csv must NOT contain 'label' — "
-        "test labels are reserved for final evaluation only"
-    )
+    msg = f"{pair_dir.name}/holdout_test.csv must NOT have 'label' — reserved for final eval"
+    assert "label" not in test.columns, msg
 
 
 @pytest.mark.parametrize("pair_dir", _PAIR_DIRS)
 def test_temporal_test_has_no_labels(pair_dir: Path):
     """Temporal test CSV must NOT contain labels (untouchable test set)."""
     test = pd.read_csv(pair_dir / "temporal_test.csv")
-    assert "label" not in test.columns, (
-        f"{pair_dir.name}/temporal_test.csv must NOT contain 'label' — "
-        "test labels are reserved for final evaluation only"
-    )
+    msg = f"{pair_dir.name}/temporal_test.csv must NOT have 'label' — reserved for final eval"
+    assert "label" not in test.columns, msg
 
 
 @pytest.mark.parametrize("pair_dir", _PAIR_DIRS)
@@ -132,9 +124,8 @@ def test_holdout_train_test_cover_all_codes(pair_dir: Path):
     train = pd.read_csv(pair_dir / "holdout_train.csv")
     n_meta_train = meta["partitions"]["holdout_train"]["n_spectra"]
     # We do not read test partition stats to avoid peeking at test set metrics
-    assert (
-        len(train) == n_meta_train
-    ), f"{pair_dir.name}: train has {len(train)} rows but metadata says {n_meta_train}"
+    n_actual = len(train)
+    assert n_actual == n_meta_train, f"{pair_dir.name}: {n_actual} rows, expected {n_meta_train}"
 
 
 @pytest.mark.parametrize("pair_dir", _PAIR_DIRS)
