@@ -20,3 +20,6 @@ results/**/*.ckpt
 
 # Provisional M2 results (not committed until the grouping decision and tuning are done)
 results/baseline_cv/
+results/baseline_tuned/
+results/m3_*/
+results/m4_*/

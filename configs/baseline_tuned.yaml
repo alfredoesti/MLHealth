@@ -1,0 +1,35 @@
+# M2 baselines with equal-effort tuning (same budget for every method, incl. M3).
+# Outer: the 5 frozen patient-level CV folds inside holdout_train.
+# Inner: one stratified patient-grouped split of each outer training fold (~20 %),
+# n_iter random configurations per method, selected by inner AUPRC, refit on the
+# whole outer training fold. The test set is never read.
+name: baseline_tuned
+seed: 42
+site: A
+tuning:
+  n_iter: 8
+  inner_splits: 5
+  metric: auprc
+pairs:
+  - {species: Staphylococcus aureus, drug: Oxacillin}
+  - {species: Escherichia coli, drug: Ceftriaxone}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+models:
+  logreg:
+    fixed: {max_iter: 2000}
+    space:
+      C: {loguniform: [1.0e-4, 10.0]}
+  lightgbm:
+    fixed: {}
+    space:
+      n_estimators: {int: [100, 600]}
+      learning_rate: {loguniform: [0.01, 0.2]}
+      num_leaves: {int: [8, 64]}
+      min_child_samples: {int: [5, 50]}
+      colsample_bytree: {uniform: [0.1, 0.8]}
+  mlp:
+    fixed: {max_iter: 200, early_stopping: true}
+    space:
+      hidden_layer_sizes: {choice: [[128], [256], [512], [256, 64]]}
+      alpha: {loguniform: [1.0e-5, 1.0e-1]}
+      learning_rate_init: {loguniform: [1.0e-4, 1.0e-2]}
