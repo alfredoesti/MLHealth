@@ -107,3 +107,24 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - New: scripts/generate_splits.py, data/splits/ (3 pair dirs, 14 CSVs + 3 metadata.json each)
 **Concrete next step:**
 - Team merges PR 1, then PR 2, then starts M2 (evaluation pipeline and baseline).
+
+---
+
+### 2026-11-30 · Alfredo · Session 3 · Milestone: M1 (PR 2/2, CI fix)
+**Session goal:** Fix the red CI on PR #2 (split hash mismatch).
+**What was done:**
+- Diagnosed `test_hashes_match_metadata` failing on Linux CI for all 3 pairs: with `core.autocrlf=true` on Windows the CSVs were written and hashed with CRLF, but git stores them with LF, so the hashes in `metadata.json` did not match the checked-out bytes on Linux.
+- Added `.gitattributes` with `data/splits/** text eol=lf` so split files are checked out with LF on every OS.
+- `save_splits` now writes CSVs and `metadata.json` with explicit LF line endings.
+- Recomputed the SHA-256 values in the 3 `metadata.json` files on the LF bytes (approved by Alfredo). Only the hash strings changed; the split CSVs (assignments, codes, groups, labels) are byte-identical in git.
+- Regression tests: `test_save_splits_writes_lf_only`, `test_gitattributes_forces_lf_for_splits`.
+**Decisions (and why):**
+- Normalise to LF rather than make the hash check line-ending-agnostic: the frozen files keep a single canonical byte representation.
+**Results / numbers (with config and seed):**
+- 88 tests pass locally (3 expected warnings).
+**Problems / open questions:**
+- CONTRIBUTING.md now says the frozen test CSVs must never be loaded outside the final evaluation script, but `tests/test_splits_real.py` reads `holdout_test.csv` / `temporal_test.csv` (code/group/year only, no labels) for the overlap checks. The team should decide whether these structural anti-leakage checks are an allowed exception.
+**Files, branches and PRs touched:**
+- Branch `feat/m1-frozen-splits` (PR #2): `.gitattributes`, `src/amr_maldi/splits.py`, `tests/test_splits.py`, `data/splits/*/metadata.json`, `docs/BITACORA.md`.
+**Concrete next step:**
+- Start M2 on `feat/m2-eval-pipeline`, stacked on `feat/m1-frozen-splits`.

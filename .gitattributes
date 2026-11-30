@@ -1,0 +1,3 @@
+# Frozen split files are hashed byte-for-byte (metadata.json). Force LF on every
+# platform so the SHA-256 values match on Windows (core.autocrlf) and Linux CI.
+data/splits/** text eol=lf

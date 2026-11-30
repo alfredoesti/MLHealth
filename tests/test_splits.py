@@ -181,3 +181,37 @@ def test_load_splits_raises_on_hash_mismatch(tmp_path):
 
     with pytest.raises(ValueError, match="Hash mismatch"):
         load_splits(tmp_path)
+
+
+def test_save_splits_writes_lf_only(tmp_path):
+    """Regression: on Windows, to_csv wrote CRLF, so hashes failed on Linux CI."""
+    rng = np.random.default_rng(1)
+    n = 20
+    train_idx = np.arange(16)
+    test_idx = np.arange(16, 20)
+    save_splits(
+        {
+            "holdout_train": train_idx,
+            "holdout_test": test_idx,
+            "cv_folds": [(train_idx[:12], train_idx[12:16])],
+            "temporal_train": train_idx,
+            "temporal_test": test_idx,
+            "codes": np.array([f"c{i}" for i in range(n)]),
+            "groups": rng.integers(0, 5, size=n).astype(str),
+            "labels": rng.choice([0.0, 1.0], size=n),
+            "years": np.full(n, 2016),
+        },
+        tmp_path,
+        {"seed": 0, "label_rules": "test", "group_def": "test"},
+    )
+    for f in tmp_path.iterdir():
+        assert b"\r" not in f.read_bytes(), f"{f.name} contains CR characters"
+
+
+def test_gitattributes_forces_lf_for_splits():
+    """Frozen split files must be checked out with LF on every OS."""
+    from pathlib import Path
+
+    attrs = Path(__file__).resolve().parents[1] / ".gitattributes"
+    assert attrs.exists()
+    assert "data/splits/** text eol=lf" in attrs.read_text().splitlines()

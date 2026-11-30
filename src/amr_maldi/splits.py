@@ -179,7 +179,8 @@ def save_splits(
             row["label"] = labels[idx]
         df = pd.DataFrame(row)
         path = out / name
-        df.to_csv(path, index=False)
+        # Force LF so hashes are identical on every OS (see .gitattributes).
+        df.to_csv(path, index=False, lineterminator="\n")
         return _sha256(path)
 
     sha: dict[str, str] = {}
@@ -225,7 +226,7 @@ def save_splits(
     }
 
     meta_path = out / "metadata.json"
-    meta_path.write_text(json.dumps(meta, indent=2))
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n", newline="\n")
     return meta_path
 
 
