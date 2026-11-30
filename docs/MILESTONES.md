@@ -4,12 +4,12 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## Current state (update at the end of every session)
 
-- **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges
-- **In progress:** M1 — both PRs open, awaiting review
-- **Exact next step:** Team reviews and merges PR 1 (feat/m1-data-foundations) then PR 2 (feat/m1-frozen-splits), then start M2.
-- **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var.
-- **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (currently uses full patient_no which already encodes year).
-- **Last updated:** 2026-11-28 · Alfredo
+- **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges (PR #1, PR #2, both CI green)
+- **In progress:** M2 — evaluation pipeline + LR/LightGBM/MLP baselines on branch `feat/m2-eval-pipeline` (PR #3, stacked on PR #2; retarget to `main` once M1 is merged)
+- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3; (2) add equal-effort hyperparameter tuning (nested inside the CV training folds) for the three baselines; (3) compare with Weis et al. 2022. Run the baselines with `python -m amr_maldi.run --config configs/baseline_cv.yaml` (outputs in `results/baseline_cv/`).
+- **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
+- **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); team must decide whether the structural anti-leakage tests may read the frozen test CSVs (code/group/year only) given the CONTRIBUTING.md rule; `paths.binned_csv()` points to a non-existent file layout (fix in PR #1 or a follow-up).
+- **Last updated:** 2026-11-30 · Alfredo
 
 ---
 
@@ -29,8 +29,8 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 **Done when:** `pytest` shows zero patient overlap between train/val/test and the splits are in the repo.
 
 ## M2 · Evaluation pipeline and reproduced baseline
-- [ ] Shared evaluation (AUROC, AUPRC, sens@spec, ECE, Brier, mean +- std)
-- [ ] LR, LightGBM and MLP on binned spectra for the 3 pairs
+- [x] Shared evaluation (AUROC, AUPRC, sens@spec, ECE, Brier, mean +- std) — `evaluation.py` + `run.py`, CV folds inside holdout_train only
+- [ ] LR, LightGBM and MLP on binned spectra for the 3 pairs — running with fixed default hyperparameters (`configs/baseline_cv.yaml`); equal-effort tuning still pending
 - [ ] Comparison with Weis 2022; if not reproducible, a documented explanation
 **Done when:** a `results/baseline/` table regenerates with a single command.
 
