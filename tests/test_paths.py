@@ -2,7 +2,7 @@
 
 import pytest
 
-from amr_maldi.paths import binned_csv, clean_csv, get_data_dir, site_dir, strat_csv, year_dir
+from amr_maldi.paths import binned_spectrum, clean_csv, get_data_dir, site_dir, strat_csv, year_dir
 
 
 def _make_fake_tree(tmp_path):
@@ -66,12 +66,20 @@ def test_clean_csv_path(monkeypatch, tmp_path):
     assert p.name == "2017_clean.csv"
 
 
-def test_binned_csv_path(monkeypatch, tmp_path):
-    root = _make_fake_tree(tmp_path)
-    monkeypatch.setenv("MLSALUD_DATA_DIR", str(root))
-    p = binned_csv(2018, validate=True)
-    assert p.is_file()
-    assert p.name == "2018_binned_6000.csv"
+def test_binned_spectrum_path(monkeypatch, tmp_path):
+    """Regression: binned spectra are one {code}.txt per spectrum, not a per-year CSV."""
+    monkeypatch.setenv("MLSALUD_DATA_DIR", str(tmp_path))
+    f = tmp_path / "DRIAMS-B" / "binned_6000" / "2018" / "abc_MALDI1.txt"
+    f.parent.mkdir(parents=True)
+    f.write_text("bin_index binned_intensity")
+    p = binned_spectrum("abc_MALDI1", 2018, site="B", validate=True)
+    assert p == f
+
+
+def test_binned_spectrum_missing(monkeypatch, tmp_path):
+    monkeypatch.setenv("MLSALUD_DATA_DIR", str(tmp_path))
+    with pytest.raises(FileNotFoundError):
+        binned_spectrum("nope", 2018, validate=True)
 
 
 def test_validate_raises_for_missing_file(monkeypatch, tmp_path):

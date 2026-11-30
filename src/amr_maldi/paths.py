@@ -56,9 +56,13 @@ def clean_csv(year: int | str, site: str = "A", *, validate: bool = False) -> Pa
     return p
 
 
-def binned_csv(year: int | str, site: str = "A", *, validate: bool = False) -> Path:
-    """Return path to {year}_binned_6000.csv."""
-    p = year_dir(year, site, "binned_6000") / f"{year}_binned_6000.csv"
+def binned_spectrum(code: str, year: int | str, site: str = "A", *, validate: bool = False) -> Path:
+    """Return path to one binned spectrum: {site_dir}/binned_6000/{year}/{code}.txt.
+
+    DRIAMS ships binned spectra as one text file per spectrum (6000 bins), not as a
+    single per-year CSV.
+    """
+    p = site_dir(site) / "binned_6000" / str(year) / f"{code}.txt"
     if validate and not p.is_file():
-        raise FileNotFoundError(f"Binned CSV not found: {p}")
+        raise FileNotFoundError(f"Binned spectrum not found: {p}")
     return p
