@@ -17,3 +17,6 @@ data/processed/
 results/**/*.pt
 results/**/*.ckpt
 .env
+
+# Provisional M2 results (not committed until the grouping decision and tuning are done)
+results/baseline_cv/

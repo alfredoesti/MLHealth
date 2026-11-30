@@ -52,6 +52,7 @@ def fake_project(tmp_path, monkeypatch):
         {"code": codes, "group": [f"p{i // 2}" for i in range(n)], "year": years, "label": labels}
     )
     train.to_csv(pair_dir / "holdout_train.csv", index=False)
+    (pair_dir / "metadata.json").write_text(json.dumps({"sha256": {"holdout_train.csv": "h"}}))
     pd.DataFrame({"code": ["x"], "group": ["q"], "year": [2018]}).to_csv(
         pair_dir / "holdout_test.csv", index=False
     )
@@ -226,8 +227,23 @@ def test_run_experiment_end_to_end(fake_project, monkeypatch):
     assert len(pd.read_csv(out / "cv_per_fold.csv")) == 2
     info = json.loads((out / "run_info.json").read_text())
     assert info["config"]["seed"] == 0
+    assert info["split_hashes"][pair_dir.name] == {"holdout_train.csv": "h"}
 
 
 def test_main_requires_config():
     with pytest.raises(SystemExit):
         main([])
+
+
+def test_split_hashes_excludes_test(tmp_path):
+    from amr_maldi.run import split_hashes
+
+    meta = {"sha256": {"holdout_train.csv": "a", "holdout_test.csv": "b", "temporal_test.csv": "c"}}
+    (tmp_path / "metadata.json").write_text(json.dumps(meta))
+    assert split_hashes(tmp_path) == {"holdout_train.csv": "a"}
+
+
+def test_package_versions_keys():
+    from amr_maldi.run import package_versions
+
+    assert {"numpy", "pandas", "scikit-learn", "lightgbm"} <= set(package_versions())

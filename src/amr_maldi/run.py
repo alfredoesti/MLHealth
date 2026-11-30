@@ -36,7 +36,7 @@ REQUIRED_KEYS = ("name", "seed", "pairs", "models")
 
 def load_config(path: str | Path) -> dict:
     """Read and validate an experiment YAML."""
-    cfg = yaml.safe_load(Path(path).read_text())
+    cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     missing = [k for k in REQUIRED_KEYS if k not in cfg]
     if missing:
         raise ValueError(f"Config {path} is missing keys: {missing}")
@@ -58,6 +58,25 @@ def fold_indices(
             raise ValueError(f"{len(missing)} fold codes are not in holdout_train")
         out.append((pos[tr["code"]].to_numpy(), pos[va["code"]].to_numpy()))
     return out
+
+
+def package_versions() -> dict[str, str]:
+    """Versions of the packages that determine the numbers."""
+    import lightgbm
+    import sklearn
+
+    return {
+        "numpy": np.__version__,
+        "pandas": pd.__version__,
+        "scikit-learn": sklearn.__version__,
+        "lightgbm": lightgbm.__version__,
+    }
+
+
+def split_hashes(pair_dir: str | Path) -> dict[str, str]:
+    """SHA-256 values of the development split files (ties a run to a split version)."""
+    meta = json.loads((Path(pair_dir) / "metadata.json").read_text(encoding="utf-8"))
+    return {k: v for k, v in meta.get("sha256", {}).items() if "test" not in k}
 
 
 def _git_commit() -> str:
@@ -104,8 +123,17 @@ def run_experiment(
         "git_commit": _git_commit(),
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "partitions_used": "cv_fold*_train / cv_fold*_val inside holdout_train (no test data)",
+        "package_versions": package_versions(),
+        "split_hashes": {
+            pair_dirname(p["species"], p["drug"]): split_hashes(
+                Path(splits_dir) / pair_dirname(p["species"], p["drug"])
+            )
+            for p in cfg["pairs"]
+        },
     }
-    (out_dir / "run_info.json").write_text(json.dumps(run_info, indent=2) + "\n", newline="\n")
+    (out_dir / "run_info.json").write_text(
+        json.dumps(run_info, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     return summary
 
 

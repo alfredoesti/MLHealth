@@ -77,7 +77,8 @@ def load_binned_spectra(
     """Return an (n, 6000) float32 matrix of binned spectra in the order given.
 
     Results are cached as .npy (keyed by site, codes and years) under `cache_dir`,
-    which is git-ignored. Pass cache_dir=None to disable caching.
+    which is git-ignored. Pass cache_dir=None to disable caching. The key does not
+    include file contents: if the DRIAMS files change, delete the cache directory.
     """
     codes = [str(c) for c in codes]
     years = [int(y) for y in years]
