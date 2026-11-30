@@ -128,6 +128,9 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m1-frozen-splits` (PR #2): `.gitattributes`, `src/amr_maldi/splits.py`, `tests/test_splits.py`, `data/splits/*/metadata.json`, `docs/BITACORA.md`.
 **Concrete next step:**
 - Start M2 on `feat/m2-eval-pipeline`, stacked on `feat/m1-frozen-splits`.
+
+---
+
 ### 2026-11-30 · Alfredo · Session 5 · Milestone: M1 (PR 1/2, path fix)
 **Session goal:** Fix `paths.binned_csv()`, which pointed to a non-existent file.
 **What was done:**
