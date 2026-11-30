@@ -1,0 +1,29 @@
+# M3 methods with the SAME tuning budget and protocol as configs/baseline_tuned.yaml
+# (n_iter=8, one stratified patient-grouped inner split, selection by inner AUPRC).
+# cnn1d: 1D-CNN on binned spectra (local, shift-tolerant peak patterns).
+# pike_gp: PIKE-style heat-kernel GP classifier (Weis et al. 2020), robust to m/z shifts.
+name: m3_tuned
+seed: 42
+site: A
+tuning:
+  n_iter: 8
+  inner_splits: 5
+  metric: auprc
+pairs:
+  - {species: Staphylococcus aureus, drug: Oxacillin}
+  - {species: Escherichia coli, drug: Ceftriaxone}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+models:
+  pike_gp:
+    fixed: {}
+    space:
+      t: {loguniform: [0.5, 50.0]}
+      amplitude: {loguniform: [1.0, 10000.0]}
+  cnn1d:
+    fixed: {max_epochs: 30, patience: 4, batch_size: 64}
+    space:
+      channels: {choice: [8, 16]}
+      kernel_size: {choice: [5, 9, 15]}
+      dropout: {uniform: [0.1, 0.5]}
+      lr: {loguniform: [3.0e-4, 3.0e-3]}
+      weight_decay: {loguniform: [1.0e-5, 1.0e-2]}

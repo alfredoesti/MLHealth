@@ -137,6 +137,7 @@ def run_experiment(
     """Run every (pair, model) in the config with CV; write per-fold and summary CSVs."""
     out_dir = Path(results_dir) / cfg["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
+    git_commit = _git_commit()  # captured at start: the code that actually ran
 
     per_fold = []
     for pair in cfg["pairs"]:
@@ -160,7 +161,7 @@ def run_experiment(
     summary.to_csv(out_dir / "cv_summary.csv", index=False, lineterminator="\n")
     run_info = {
         "config": cfg,
-        "git_commit": _git_commit(),
+        "git_commit": git_commit,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "partitions_used": "cv_fold*_train / cv_fold*_val inside holdout_train (no test data)",
         "package_versions": package_versions(),
