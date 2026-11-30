@@ -185,3 +185,20 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m1-data-foundations` (PR #1): `src/amr_maldi/paths.py`, `tests/test_paths.py`, `docs/BITACORA.md`. Merged forward into PR #2 and the M2 branch.
 **Concrete next step:**
 - Merge this fix forward into the stacked branches.
+
+---
+
+### 2026-11-30 · Alfredo · Session 6 · Milestone: M1 (rules)
+**Session goal:** Resolve the conflict between the CONTRIBUTING.md test-set rule and the anti-leakage tests.
+**What was done:**
+- CONTRIBUTING.md: the frozen test CSVs may be read by structural integrity tests (hashes, columns, zero overlap with train, year checks) using only `code`/`group`/`year`/`site`. They still must never be used to train, tune, select or evaluate a model outside the final evaluation script. The rule also covers the DRIAMS-B/C/D external partitions. Requested by Alfredo.
+**Decisions (and why):**
+- The anti-leakage tests need the test codes/groups to prove zero overlap; they never see labels (test CSVs have no label column).
+**Results / numbers (with config and seed):**
+- None.
+**Problems / open questions:**
+- Teammates should confirm this rule when reviewing PR #2.
+**Files, branches and PRs touched:**
+- Branch `feat/m1-frozen-splits` (PR #2): `CONTRIBUTING.md`, `docs/BITACORA.md`.
+**Concrete next step:**
+- Hospital (external) splits for DRIAMS-B/C/D.
