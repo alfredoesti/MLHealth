@@ -167,3 +167,21 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m2-eval-pipeline` (stacked on `feat/m1-frozen-splits`): new `src/amr_maldi/{data,evaluation,run}.py`, `src/amr_maldi/models/__init__.py`, `configs/baseline_cv.yaml`, `tests/test_m2_pipeline.py`; updated `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - Add equal-effort hyperparameter tuning (inner CV inside each training fold) for the three baselines, then compare with Weis et al. 2022.
+
+---
+
+### 2026-11-30 · Alfredo · Session 5 · Milestone: M1 (PR 1/2, path fix)
+**Session goal:** Fix `paths.binned_csv()`, which pointed to a non-existent file.
+**What was done:**
+- Replaced `binned_csv(year)` (`binned_6000/{year}/{year}_binned_6000.csv`, which does not exist) with `binned_spectrum(code, year, site)` -> `binned_6000/{year}/{code}.txt`, the real DRIAMS layout (one file per spectrum, 6000 bins). Nothing else used the old function.
+- Regression test `test_binned_spectrum_path` plus a missing-file test.
+**Decisions (and why):**
+- Removed the wrong helper instead of keeping a broken alias.
+**Results / numbers (with config and seed):**
+- 48 tests pass on this branch.
+**Problems / open questions:**
+- None.
+**Files, branches and PRs touched:**
+- Branch `feat/m1-data-foundations` (PR #1): `src/amr_maldi/paths.py`, `tests/test_paths.py`, `docs/BITACORA.md`. Merged forward into PR #2 and the M2 branch.
+**Concrete next step:**
+- Merge this fix forward into the stacked branches.
