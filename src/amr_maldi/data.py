@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from amr_maldi.paths import site_dir
+from amr_maldi.paths import binned_spectrum
 
 N_BINS = 6000
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -55,8 +55,8 @@ def load_cv_folds(pair_dir: str | Path) -> list[tuple[pd.DataFrame, pd.DataFrame
 
 
 def binned_spectrum_path(code: str, year: int | str, site: str = "A") -> Path:
-    """Path of one binned spectrum: {site_dir}/binned_6000/{year}/{code}.txt."""
-    return site_dir(site) / "binned_6000" / str(year) / f"{code}.txt"
+    """Path of one binned spectrum (delegates to `paths.binned_spectrum`)."""
+    return binned_spectrum(code, year, site)
 
 
 def read_binned_spectrum(path: str | Path) -> np.ndarray:
