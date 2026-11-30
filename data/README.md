@@ -80,3 +80,34 @@ until the final evaluation run. These files exist in the repo for reproducibilit
 but must remain untouched during development.
 Anti-leakage tests in `tests/test_splits_real.py` verify zero patient overlap
 between train and test.
+
+## data/splits/{pair}/external/ — external-site test sets (DRIAMS-B/C/D)
+
+Generated on 2026-11-30 by `scripts/generate_external_splits.py` (functions in
+`src/amr_maldi/external.py`). **Frozen external test set**: never used for training,
+tuning, normalisation or bin selection; only the final evaluation script may load
+their labels (re-derived from each site's `2018_clean.csv` with the same rules as A).
+
+```
+data/splits/{Species}_{Drug}/external/
+  B_test.csv, C_test.csv, D_test.csv   # code, site, year (2018) — NO labels
+  metadata.json                        # label counts, low-power flags, SHA-256 hashes
+```
+
+- Source data: `DRIAMS-{B,C,D}/id/2018/2018_clean.csv` crossed with the file names in
+  `binned_6000/2018/` (only spectra that have a binned file and a valid label).
+- **No patient_no**: B/C/D ship no `*_strat.csv`, so spectra cannot be grouped by
+  patient. External uncertainty is reported with a **spectrum-level bootstrap**, which
+  may underestimate variance if a patient contributes several spectra.
+- Training source for the cross-hospital study: DRIAMS-A `holdout_train.csv`.
+- Tests: `tests/test_external.py` (hashes, no label column, zero code overlap with every
+  DRIAMS-A partition and between sites).
+
+| Pair | B (R / S) | C (R / S) | D (R / S) |
+|---|---|---|---|
+| S. aureus / Oxacillin | 21 / 325 **(low power)** | 41 / 697 | not available (no oxacillin/cefoxitin results at D) |
+| E. coli / Ceftriaxone | 45 / 168 | 151 / 765 | 198 / 1796 |
+| K. pneumoniae / Ceftriaxone | 18 / 134 **(low power)** | 55 / 311 | 123 / 2028 |
+
+Low power = fewer than 30 resistant spectra; results for those cells must be reported
+as low-power (wide bootstrap intervals), not as evidence of (non-)transfer.

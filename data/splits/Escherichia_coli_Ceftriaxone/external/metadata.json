@@ -1,0 +1,39 @@
+{
+  "pair": {
+    "species": "Escherichia coli",
+    "drug": "Ceftriaxone"
+  },
+  "label_rules": "R=1,S=0,I=1,discard=-/NaN/mixed (same as DRIAMS-A)",
+  "train_source": "DRIAMS-A holdout_train.csv",
+  "year": 2018,
+  "group_def": "No patient_no in DRIAMS-B/C/D (no *_strat.csv); spectra cannot be grouped by patient. External uncertainty is reported with a spectrum-level bootstrap, which may underestimate variance when a patient contributes several spectra.",
+  "sites": {
+    "B": {
+      "n_spectra": 213,
+      "n_resistant": 45,
+      "n_susceptible": 168,
+      "prevalence": 0.2112676056338028,
+      "low_power": false
+    },
+    "C": {
+      "n_spectra": 916,
+      "n_resistant": 151,
+      "n_susceptible": 765,
+      "prevalence": 0.1648471615720524,
+      "low_power": false
+    },
+    "D": {
+      "n_spectra": 1994,
+      "n_resistant": 198,
+      "n_susceptible": 1796,
+      "prevalence": 0.09929789368104312,
+      "low_power": false
+    }
+  },
+  "sha256": {
+    "B_test.csv": "b7da07706911c5d3d4fd325be1b4b27f9b45160980af5a62d36dd3549b1552f0",
+    "C_test.csv": "1a5f65ca459e851988f97b60332340a1c21f78b5930490febfc12d159e3e6878",
+    "D_test.csv": "1bd5a3ef247387af0dd8a6ea67e15c63b59918c060ca82f060fd5f9fab3b0965"
+  },
+  "generated_date": "2026-11-30"
+}

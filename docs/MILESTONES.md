@@ -5,10 +5,10 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## Current state (update at the end of every session)
 
 - **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges (PR #1, PR #2, both CI green)
-- **In progress:** M2 — evaluation pipeline + LR/LightGBM/MLP baselines on branch `feat/m2-eval-pipeline` (PR stacked on PR #2; retarget to `main` once M1 is merged)
+- **In progress:** M4 external test sets (branch `feat/m4-external-splits`, stacked on M2) and M2 — evaluation pipeline + LR/LightGBM/MLP baselines on branch `feat/m2-eval-pipeline` (PR stacked on PR #2; retarget to `main` once M1 is merged)
 - **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> the M2 PR; (2) add equal-effort hyperparameter tuning (nested inside the CV training folds) for the three baselines; (3) compare with Weis et al. 2022. Run the baselines with `python -m amr_maldi.run --config configs/baseline_cv.yaml` (outputs in `results/baseline_cv/`).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
-- **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); team must decide whether the structural anti-leakage tests may read the frozen test CSVs (code/group/year only) given the CONTRIBUTING.md rule; `paths.binned_csv()` points to a non-existent file layout (fix in PR #1 or a follow-up).
+- **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable — currently none available either).
 - **Last updated:** 2026-11-30 · Alfredo
 
 ---
@@ -42,7 +42,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## M4 · RQ-c · Temporal and cross-hospital generalisation
 - [ ] Train on early years -> test on the final year (all methods)
-- [ ] Train on DRIAMS-A -> test on B/C/D
+- [ ] Train on DRIAMS-A -> test on B/C/D — external test sets frozen in `data/splits/*/external/` (B/C/D, 2018, no patient_no -> spectrum bootstrap; low power: S. aureus@B, K. pneumoniae@B; S. aureus@D not available). Evaluation not run yet (needs Alfredo's go-ahead).
 - [ ] What is lost and why; simple adaptation or fine-tuning
 **Done when:** a degradation figure/table per method with uncertainty exists.
 

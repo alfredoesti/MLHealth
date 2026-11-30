@@ -1,0 +1,39 @@
+{
+  "pair": {
+    "species": "Klebsiella pneumoniae",
+    "drug": "Ceftriaxone"
+  },
+  "label_rules": "R=1,S=0,I=1,discard=-/NaN/mixed (same as DRIAMS-A)",
+  "train_source": "DRIAMS-A holdout_train.csv",
+  "year": 2018,
+  "group_def": "No patient_no in DRIAMS-B/C/D (no *_strat.csv); spectra cannot be grouped by patient. External uncertainty is reported with a spectrum-level bootstrap, which may underestimate variance when a patient contributes several spectra.",
+  "sites": {
+    "B": {
+      "n_spectra": 152,
+      "n_resistant": 18,
+      "n_susceptible": 134,
+      "prevalence": 0.11842105263157894,
+      "low_power": true
+    },
+    "C": {
+      "n_spectra": 366,
+      "n_resistant": 55,
+      "n_susceptible": 311,
+      "prevalence": 0.15027322404371585,
+      "low_power": false
+    },
+    "D": {
+      "n_spectra": 2151,
+      "n_resistant": 123,
+      "n_susceptible": 2028,
+      "prevalence": 0.05718270571827057,
+      "low_power": false
+    }
+  },
+  "sha256": {
+    "B_test.csv": "4bfcc7b93e83ad936cf422cbf15383d54bda6315bd2a66fda9f85d13c618012a",
+    "C_test.csv": "2bd735b07fb67d196fb251f69aa74f805be900f85dd1cb51c3452b7af26996ae",
+    "D_test.csv": "ed05472ab25e6ada7190ca69c86fbb4400561ff2aa128db42e14b8a07d6e47a8"
+  },
+  "generated_date": "2026-11-30"
+}
