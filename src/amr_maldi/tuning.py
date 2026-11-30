@@ -63,6 +63,38 @@ def inner_split(
     return tr, va
 
 
+def select_and_fit(
+    build: Callable[[dict], object],
+    space: dict,
+    X: np.ndarray,
+    y: np.ndarray,
+    groups: np.ndarray,
+    train_idx: np.ndarray,
+    n_iter: int,
+    seed: int,
+    inner_splits: int = 5,
+    metric: str = "auprc",
+) -> tuple[object, dict, float]:
+    """Select a configuration on one inner split of `train_idx`, refit on all of it.
+
+    Returns (fitted model, best params, inner score). Only rows in train_idx are used.
+    """
+    train_idx = np.asarray(train_idx)
+    groups = np.asarray(groups)
+    itr, iva = inner_split(y[train_idx], groups[train_idx], inner_splits, seed)
+    itr, iva = train_idx[itr], train_idx[iva]
+    configs = sample_configs(space, n_iter, seed)
+    scores = []
+    for params in configs:
+        model = build(params)
+        model.fit(X[itr], y[itr])
+        scores.append(evaluate(y[iva], model.predict_proba(X[iva])[:, 1])[metric])
+    best = int(np.nanargmax(scores))
+    model = build(configs[best])
+    model.fit(X[train_idx], y[train_idx])
+    return model, configs[best], float(scores[best])
+
+
 def tune_and_cross_validate(
     build: Callable[[dict], object],
     space: dict,
@@ -80,22 +112,13 @@ def tune_and_cross_validate(
     Returns one row per outer fold with the outer-validation metrics, the inner score
     of the selected configuration and the selected params (JSON).
     """
-    groups = np.asarray(groups)
     rows = []
     for i, (tr, va) in enumerate(folds):
         if np.intersect1d(tr, va).size:
             raise ValueError(f"Fold {i}: train and validation indices overlap")
-        itr, iva = inner_split(y[tr], groups[tr], inner_splits, seed + i)
-        itr, iva = tr[itr], tr[iva]
-        configs = sample_configs(space, n_iter, seed + i)
-        scores = []
-        for params in configs:
-            model = build(params)
-            model.fit(X[itr], y[itr])
-            scores.append(evaluate(y[iva], model.predict_proba(X[iva])[:, 1])[metric])
-        best = int(np.nanargmax(scores))
-        model = build(configs[best])
-        model.fit(X[tr], y[tr])
+        model, params, inner = select_and_fit(
+            build, space, X, y, groups, tr, n_iter, seed + i, inner_splits, metric
+        )
         prob = model.predict_proba(X[va])[:, 1]
         rows.append(
             {
@@ -103,8 +126,8 @@ def tune_and_cross_validate(
                 "n_train": len(tr),
                 "n_val": len(va),
                 **evaluate(y[va], prob),
-                f"inner_{metric}": scores[best],
-                "best_params": json.dumps(configs[best], default=str, sort_keys=True),
+                f"inner_{metric}": inner,
+                "best_params": json.dumps(params, default=str, sort_keys=True),
             }
         )
     return pd.DataFrame(rows)
