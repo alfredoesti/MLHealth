@@ -73,6 +73,13 @@ def test_labelled_site_spectra_duplicate_codes():
         labelled_site_spectra(clean, ["a"], "Escherichia coli", "Ceftriaxone")
 
 
+def test_labelled_site_spectra_excludes_intrinsic_resistance():
+    clean = pd.DataFrame(
+        {"species": ["Escherichia coli"], "code": ["a"], "Ampicillin-Amoxicillin": ["R"]}
+    )
+    assert labelled_site_spectra(clean, ["a"], "Escherichia coli", "Ampicillin-Amoxicillin").empty
+
+
 def test_external_test_codes():
     codes = external_test_codes(["x", "y"], ["a", "b"], "B")
     assert list(codes) == ["a", "b"]
@@ -98,6 +105,7 @@ def test_save_external_split_and_unavailable(tmp_path):
     assert list(pd.read_csv(tmp_path / "B_test.csv").columns) == ["code", "site", "year"]
     meta = record_unavailable(tmp_path, "D", "no results", {"k": 1})
     assert meta["sites"]["D"]["available"] is False and "B" in meta["sites"]
+    assert "generated_date" in record_unavailable(tmp_path / "x", "B", "none", {})
 
 
 # ------------------------------------- structural anti-leakage (committed files)

@@ -118,6 +118,7 @@ def record_unavailable(out_dir: str | Path, site: str, reason: str, run_meta: di
         if meta_path.exists()
         else {**run_meta, "group_def": GROUP_NOTE, "sites": {}, "sha256": {}}
     )
+    meta["generated_date"] = str(date.today())
     meta["sites"][site] = {"available": False, "reason": reason}
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
     return meta
