@@ -131,8 +131,9 @@ def test_repo_tuned_config_valid():
     from amr_maldi.run import load_config
 
     cfg = load_config(REPO_ROOT / "configs" / "baseline_tuned.yaml")
-    budgets = {
-        name: len(sample_configs(m["space"], cfg["tuning"]["n_iter"], 0))
-        for name, m in cfg["models"].items()
-    }
-    assert len(set(budgets.values())) == 1, "every method must get the same tuning budget"
+    assert int(cfg["tuning"]["n_iter"]) >= 1 and cfg["tuning"]["metric"] == "auprc"
+    for name, m in cfg["models"].items():
+        assert set(m) <= {"fixed", "space"}, f"{name}: per-model tuning overrides not allowed"
+        assert m.get("space"), f"{name} has no search space: it would not be tuned"
+        n_iter = cfg["tuning"]["n_iter"]
+        assert len(sample_configs(m["space"], n_iter, 0)) == n_iter

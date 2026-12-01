@@ -230,3 +230,43 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m4-external-splits` (stacked on `feat/m2-eval-pipeline`): `src/amr_maldi/external.py`, `scripts/generate_external_splits.py`, `tests/test_external.py`, `data/splits/*/external/`, `data/README.md`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - Equal-effort hyperparameter tuning for the baselines (M2), then M3 methods, then M4 development runs.
+
+---
+
+### 2026-12-01 · Alfredo · Session 8 · Milestone: M2 (equal-effort tuning)
+**Session goal:** Tune LR, LightGBM and MLP with the same budget, nested inside the CV training folds.
+**What was done:**
+- `src/amr_maldi/tuning.py`: seeded random search (`sample_configs`), one patient-grouped stratified inner split (`inner_split`), selection by inner AUPRC and refit on the whole outer training fold (`tune_and_cross_validate`). The outer validation fold is never seen during selection.
+- `run.py`: a model spec with a `space` block is tuned; without it, plain CV as before.
+- `configs/baseline_tuned.yaml`: `n_iter: 8`, `inner_splits: 5` (one inner fold, ~20% of the outer training patients), seed 42. Same budget for every method.
+- `tests/test_tuning.py`.
+**Decisions (and why):**
+- Random search with a fixed number of configurations per method = equal tuning effort, independent of the size of each grid.
+- One inner split (not full inner CV) to keep the run under a few hours on CPU; documented as a limitation.
+**Results / numbers (with config and seed):** `configs/baseline_tuned.yaml`, seed 42, 5 outer folds over `holdout_train`, mean +- std over folds (runtime ~3 h 15 min on 16 CPUs):
+
+| Pair | Model | AUROC | AUPRC | Sens@Spec90 | ECE | Brier |
+|---|---|---|---|---|---|---|
+| S. aureus / Oxacillin | LR | 0.844 +- 0.056 | 0.696 +- 0.090 | 0.636 +- 0.079 | 0.080 +- 0.034 | 0.110 +- 0.015 |
+|  | LightGBM | 0.865 +- 0.052 | 0.767 +- 0.075 | 0.692 +- 0.075 | 0.085 +- 0.022 | 0.095 +- 0.010 |
+|  | MLP | 0.822 +- 0.045 | 0.674 +- 0.076 | 0.611 +- 0.053 | 0.093 +- 0.013 | 0.109 +- 0.006 |
+| E. coli / Ceftriaxone | LR | 0.834 +- 0.030 | 0.685 +- 0.056 | 0.612 +- 0.070 | 0.082 +- 0.021 | 0.120 +- 0.022 |
+|  | LightGBM | 0.875 +- 0.032 | 0.777 +- 0.042 | 0.689 +- 0.064 | 0.114 +- 0.033 | 0.114 +- 0.031 |
+|  | MLP | 0.822 +- 0.038 | 0.672 +- 0.069 | 0.596 +- 0.060 | 0.106 +- 0.026 | 0.125 +- 0.024 |
+| K. pneumoniae / Ceftriaxone | LR | 0.767 +- 0.060 | 0.519 +- 0.109 | 0.536 +- 0.072 | 0.066 +- 0.018 | 0.106 +- 0.026 |
+|  | LightGBM | 0.795 +- 0.051 | 0.604 +- 0.039 | 0.576 +- 0.073 | 0.099 +- 0.039 | 0.102 +- 0.029 |
+|  | MLP | 0.734 +- 0.031 | 0.465 +- 0.065 | 0.451 +- 0.082 | 0.107 +- 0.023 | 0.114 +- 0.025 |
+
+- Versus the untuned defaults (Session 4): LR gains the most (AUROC +0.015 to +0.036, ECE drops to 0.07-0.08); LightGBM barely changes (its defaults were already good); MLP +0.004 to +0.021 except S. aureus (-0.010, within noise).
+- LightGBM stays the best baseline on all three pairs.
+**Problems / open questions:**
+- The selected LR `C` varies by four orders of magnitude across folds (1.7e-4 to 7): the inner AUPRC surface is flat/noisy with a single inner split. Several folds pick values close to the lower bound (1e-4); widening the range (e.g. to 1e-6) is a candidate for the next tuning round.
+- `inner_splits: 5` means one inner fold of a 5-way split (~20% of the outer training patients), not 5-fold inner CV (comment added in the YAML).
+- The MLP's `early_stopping` holds out a random 10% of spectra inside each fit, not grouped by patient. Training-only (no outer/test leakage), but it may delay stopping; pre-existing from `baseline_cv.yaml`.
+- Single seed (42); spread is over the 5 outer folds. LightGBM vs LR margins on S. aureus are within one std.
+- `models.build_model` now lets config params override defaults such as `max_iter`/`random_state` (previously a duplicate keyword raised); existing configs behave the same.
+- Our numbers look higher than those reported by Weis et al. 2022 for the same pairs; the comparison (different splits, years and preprocessing) still has to be checked against the paper before claiming anything.
+**Files, branches and PRs touched:**
+- Branch `feat/m2-tuning` (stacked on `feat/m4-external-splits`): `src/amr_maldi/tuning.py`, `src/amr_maldi/run.py`, `configs/baseline_tuned.yaml`, `tests/test_tuning.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- M3 methods with the same tuning budget; comparison with Weis 2022.
