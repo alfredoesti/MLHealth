@@ -11,7 +11,7 @@ temporal:
   val_year: 2017
   in_time_splits: 5
   n_boot: 1000
-tuning: {n_iter: 8, inner_splits: 5, metric: auprc}
+tuning: {n_iter: 8, inner_splits: 5, metric: auprc}  # inner_splits: one inner fold of a 5-way split, not 5-fold CV
 pairs:
 - {species: Staphylococcus aureus, drug: Oxacillin}
 - {species: Escherichia coli, drug: Ceftriaxone}

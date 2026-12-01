@@ -27,6 +27,7 @@ from amr_maldi.generalisation import (
     run_temporal_dev,
     temporal_dev_split,
 )
+from amr_maldi.tuning import select_and_fit
 
 SPECIES, DRUG = "Escherichia coli", "Ceftriaxone"
 TINY = {
@@ -133,6 +134,35 @@ def project(tmp_path, monkeypatch):
 # ---------------------------------------------------------- temporal dev
 
 
+def test_select_and_fit_only_uses_train_idx():
+    from sklearn.linear_model import LogisticRegression
+
+    rng = np.random.default_rng(0)
+    n = 120
+    y = np.tile([0, 1], n // 2)
+    X = np.column_stack([rng.normal(size=(n, 3)) + y[:, None], np.arange(n)])  # last = row id
+    groups = np.repeat(np.arange(n // 2), 2).astype(str)
+    train_idx = np.arange(80)
+    seen: list[set] = []
+
+    class Spy:
+        def __init__(self, params):
+            self.m = LogisticRegression(**params)
+
+        def fit(self, Xf, yf):
+            seen.append(set(Xf[:, -1].astype(int)))
+            self.m.fit(Xf[:, :-1], yf)
+            return self
+
+        def predict_proba(self, Xp):
+            return self.m.predict_proba(Xp[:, :-1])
+
+    space = {"C": {"loguniform": [0.01, 1.0]}}
+    _, params, score = select_and_fit(Spy, space, X, y, groups, train_idx, 3, 0, 3)
+    assert len(seen) == 4 and all(s <= set(train_idx) for s in seen)
+    assert seen[-1] == set(train_idx) and "C" in params and 0 <= score <= 1
+
+
 def test_development_frame_excludes_a_test_codes(project):
     _, pair_dir, held_out = project
     df = development_temporal_frame(pair_dir)
@@ -158,6 +188,7 @@ def test_degradation_delta_is_out_minus_in():
     rows = degradation(y, prob, groups, np.arange(50), np.arange(50, 100), 50, 0)
     assert [r["eval_set"] for r in rows] == ["in_time", "out_of_time", "delta_out_minus_in"]
     assert rows[2]["auroc"] == pytest.approx(rows[1]["auroc"] - rows[0]["auroc"])
+    assert rows[0]["n"] == 50 and rows[2]["n"] is None and rows[2]["n_boot_pairs"] <= 50
 
 
 def test_run_temporal_dev_never_reads_test(project, monkeypatch):

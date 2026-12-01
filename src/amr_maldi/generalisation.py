@@ -90,7 +90,12 @@ def degradation(
     b_out = boots["out_of_time"].iloc[:n].reset_index(drop=True)
     point = {m: rows[1][m] - rows[0][m] for m in b_in.columns}
     rows.append(
-        {"eval_set": "delta_out_minus_in", "n": n, **summarize_bootstrap(b_out - b_in, point)}
+        {
+            "eval_set": "delta_out_minus_in",
+            "n": None,  # not a sample size; see n_boot_pairs
+            "n_boot_pairs": n,
+            **summarize_bootstrap(b_out - b_in, point),
+        }
     )
     return rows
 
