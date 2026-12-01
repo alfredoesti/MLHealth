@@ -5,11 +5,11 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## Current state (update at the end of every session)
 
 - **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges (PR #1, PR #2, both CI green)
-- **In progress:** M4 external test sets (branch `feat/m4-external-splits`, stacked on M2) and M2 — evaluation pipeline + LR/LightGBM/MLP baselines on branch `feat/m2-eval-pipeline` (PR stacked on PR #2; retarget to `main` once M1 is merged)
-- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> the M2 PR; (2) add equal-effort hyperparameter tuning (nested inside the CV training folds) for the three baselines; (3) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Run the baselines with `python -m amr_maldi.run --config configs/baseline_cv.yaml` (outputs in `results/baseline_cv/`).
+- **In progress:** M2 — evaluation pipeline (PR #3), external test sets (PR #4) and equal-effort tuning (branch `feat/m2-tuning`), all stacked; retarget to `main` once M1 is merged
+- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3 -> #4 -> tuning PR; (2) M3 methods with the same tuning budget; (3) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Tuned baselines: `python -m amr_maldi.run --config configs/baseline_tuned.yaml` (outputs in `results/baseline_tuned/`).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
 - **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable — currently none available either).
-- **Last updated:** 2026-11-30 · Alfredo
+- **Last updated:** 2026-12-01 · Alfredo
 
 ---
 
@@ -30,9 +30,9 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## M2 · Evaluation pipeline and reproduced baseline
 - [x] Shared evaluation (AUROC, AUPRC, sens@spec, ECE, Brier, mean +- std) — `evaluation.py` + `run.py`, CV folds inside holdout_train only
-- [ ] LR, LightGBM and MLP on binned spectra for the 3 pairs — running with fixed default hyperparameters (`configs/baseline_cv.yaml`); equal-effort tuning still pending
+- [x] LR, LightGBM and MLP on binned spectra for the 3 pairs, with equal-effort nested tuning (`configs/baseline_tuned.yaml`, 8 random configurations per method, selection by inner AUPRC). LightGBM best: AUROC 0.865 / 0.875 / 0.795 (S. aureus / E. coli / K. pneumoniae)
 - [ ] Comparison with Weis 2022; if not reproducible, a documented explanation
-**Done when:** a `results/baseline_cv/` table regenerates with a single command (`python -m amr_maldi.run --config configs/baseline_cv.yaml`).
+**Done when:** a `results/baseline_tuned/` table regenerates with a single command (`python -m amr_maldi.run --config configs/baseline_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M3 · Additional methods (>=2)
 - [ ] Method A (e.g. 1D-CNN) with the same tuning effort as the baselines
