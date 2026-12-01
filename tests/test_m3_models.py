@@ -36,10 +36,15 @@ def test_cnn_is_reproducible_with_seed():
 
 def test_cnn_standardisation_uses_training_rows_only():
     X, y = _spectra()
-    m = CNN1DClassifier(channels=4, kernel_size=5, max_epochs=1).fit(X, y)
-    assert m.mean_.shape == (X.shape[1],)
-    # stats come from the fit data (minus its internal early-stopping rows), not from new data
-    assert np.all(np.abs(m.mean_ - X.mean(axis=0)) < 0.1)
+    m = CNN1DClassifier(channels=4, kernel_size=5, max_epochs=1, random_state=0).fit(X, y)
+    # stats come exactly from the fit rows minus the internal early-stopping rows
+    idx = np.random.default_rng(0).permutation(len(y))
+    tr = idx[max(1, len(y) // 10) :]
+    np.testing.assert_allclose(m.mean_, X[tr].mean(axis=0).astype(np.float32), rtol=1e-5)
+    # and predicting on shifted data never refits them
+    before = m.mean_.copy()
+    m.predict_proba(X + 100.0)
+    np.testing.assert_array_equal(m.mean_, before)
 
 
 def test_cnn_learns_a_peak_shaped_signal():

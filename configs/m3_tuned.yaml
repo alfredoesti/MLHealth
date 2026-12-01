@@ -7,7 +7,7 @@ seed: 42
 site: A
 tuning:
   n_iter: 8
-  inner_splits: 5
+  inner_splits: 5  # one inner fold of a 5-way grouped split (~20% of outer-train patients), not 5-fold CV
   metric: auprc
 pairs:
   - {species: Staphylococcus aureus, drug: Oxacillin}

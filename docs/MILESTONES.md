@@ -5,8 +5,8 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## Current state (update at the end of every session)
 
 - **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges (PR #1, PR #2, both CI green)
-- **In progress:** M2 — evaluation pipeline (PR #3), external test sets (PR #4) and equal-effort tuning (branch `feat/m2-tuning`), all stacked; retarget to `main` once M1 is merged
-- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3 -> #4 -> tuning PR; (2) M3 methods with the same tuning budget; (3) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Tuned baselines: `python -m amr_maldi.run --config configs/baseline_tuned.yaml` (outputs in `results/baseline_tuned/`).
+- **In progress:** M2 — evaluation pipeline (PR #3), external test sets (PR #4), equal-effort tuning (PR #5) and M3 methods (branch `feat/m3-cnn-pike`), all stacked; retarget to `main` once M1 is merged
+- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3 -> #4 -> #5 -> M3 PR; (2) M4 temporal development experiment; (3) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Tuned baselines: `python -m amr_maldi.run --config configs/baseline_tuned.yaml` (outputs in `results/baseline_tuned/`).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
 - **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable — currently none available either).
 - **Last updated:** 2026-12-01 · Alfredo
@@ -35,10 +35,10 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 **Done when:** a `results/baseline_tuned/` table regenerates with a single command (`python -m amr_maldi.run --config configs/baseline_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M3 · Additional methods (>=2)
-- [ ] Method A (e.g. 1D-CNN) with the same tuning effort as the baselines
-- [ ] Method B (e.g. PIKE kernel on peaks / multi-task)
-- [ ] Justification of the choice against the problem (not only a benchmark)
-**Done when:** both methods run from YAML on the shared pipeline.
+- [x] Method A: 1D-CNN (`models/cnn.py`) with the same tuning effort as the baselines — AUROC 0.784 / 0.753 / 0.713, weakest method
+- [x] Method B: PIKE-style heat-kernel GP (`models/pike.py`) — AUROC 0.876 / 0.852 / 0.791, on par with LightGBM, best Brier on all pairs and lower ECE than LightGBM
+- [x] Justification of the choice against the problem (shift tolerance for RQ-c, probabilistic output for RQ-d; logbook Session 9)
+**Done when:** both methods run from YAML on the shared pipeline (`python -m amr_maldi.run --config configs/m3_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M4 · RQ-c · Temporal and cross-hospital generalisation
 - [ ] Train on early years -> test on the final year (all methods)
