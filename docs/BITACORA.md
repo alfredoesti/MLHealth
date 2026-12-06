@@ -409,3 +409,24 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m5-calibration-abstention` (from `feat/compute-budget`).
 **Concrete next step:**
 - With data: run baseline_tuned, m3_tuned, m4_temporal_dev, then `python -m amr_maldi.trust --config configs/m5_trust.yaml`.
+
+---
+
+### 2026-12-06 · Javier · Session 14 · Milestone(s): M4 (RQ-c, adaptation)
+**Session goal:** Second half of RQ-c: can simple domain adaptation or fine-tuning with a few target spectra recover the lost performance?
+**What was done:**
+- `src/amr_maldi/adaptation.py` + `configs/m4_adaptation.yaml`: adaptation curves (metric vs number of labelled target spectra) for five strategies applied identically to every model with fixed hyper-parameters: `source_only`, `align_means` (unsupervised mean alignment with unlabelled target spectra), `recalibrate` (Platt on k target spectra), `pooled` (retrain on source + k target spectra up-weighted x5, model-agnostic fine-tuning) and `target_only`. Per repeat, the target is split by patient into a fixed evaluation half and an ordered adaptation pool (nested sizes, both classes early). Mean +- std over repeats; figures per pair/target/model.
+- Two modes: `temporal` (development: source 2015-2016 pool of the M4 dev split, target 2017; no test data) and `hospital` (source A holdout_train, target B/C/D), gated with `--confirm-final-evaluation` like `final_eval.py`.
+**Decisions (and why):**
+- No re-tuning per size: same fixed hyper-parameters for every strategy and size (fair, cheap). The config values are placeholders to be replaced by the most frequently selected values from the tuned runs.
+- Hospital mode uses part of the frozen external test set for adaptation; the zero-shot `final_external` result stays the official B/C/D number, and adaptation numbers are reported on the remaining half only.
+- B/C/D have no patient id: every spectrum is its own group there.
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic smoke run only (the fake 2-bin m/z shift at B/C/D breaks the source model, and labelled target spectra recover it, as designed).
+**Problems / open questions:**
+- `recalibrate` is monotone, but if the source model ranks the target backwards, Platt can learn a negative slope and "flip" it, so its AUROC can change. Mention it if it happens.
+- Hospital mode needs Alfredo's go-ahead (frozen test data).
+**Files, branches and PRs touched:**
+- Branch `feat/m4-adaptation` (from `feat/m5-calibration-abstention`).
+**Concrete next step:**
+- With data: `python -m amr_maldi.adaptation --config configs/m4_adaptation.yaml` (temporal). Hospital mode only with the team's go-ahead.

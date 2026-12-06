@@ -91,6 +91,12 @@ def main(argv: list[str] | None = None) -> None:
         },
     ]
     run_trust(m5, results)
+
+    from amr_maldi.adaptation import run_temporal_adaptation
+
+    adapt = small_config("configs/m4_adaptation.yaml", ("logreg",))
+    adapt["adaptation"].update(sizes=[0, 10, 25], n_repeats=2)
+    print(run_temporal_adaptation(adapt, splits, results, None))
     print(f"Smoke run finished. Outputs in {results}")
 
 
