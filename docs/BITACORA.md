@@ -131,6 +131,45 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 
 ---
 
+### 2026-11-30 · Alfredo · Session 4 · Milestone: M2
+**Session goal:** Build the shared evaluation pipeline and run LR / LightGBM / MLP baselines with CV (stacked on PR #2 while M1 is under review).
+**What was done:**
+- `src/amr_maldi/data.py`: loads development partitions only (`load_partition` raises `PermissionError` for any `*test*` partition, per CONTRIBUTING.md), CV folds, and DRIAMS binned spectra (`binned_6000/{year}/{code}.txt`, 6000 bins) with a git-ignored `.npy` cache in `data/processed/spectra_cache/`.
+- `src/amr_maldi/evaluation.py`: `cross_validate` (fresh model per fold, fit on train fold, score val fold with the frozen `metrics.evaluate`) and `summarize` (mean +- sample std).
+- `src/amr_maldi/models/`: `build_model` for `logreg`, `lightgbm`, `mlp`; scaling is inside the sklearn pipeline so it is fitted on the training fold only.
+- `src/amr_maldi/run.py` + `configs/baseline_cv.yaml`: `python -m amr_maldi.run --config configs/baseline_cv.yaml` writes `results/baseline_cv/{cv_per_fold.csv, cv_summary.csv, run_info.json}` (config, seed, git commit).
+- `tests/test_m2_pipeline.py`: 24 synthetic tests, including an end-to-end run that fails if any test CSV is opened.
+**Decisions (and why):**
+- `metrics.py` left untouched (frozen); aggregation lives in a new module.
+- Only the 5 stored CV folds inside `holdout_train` are used. No test data is read.
+- DEFAULT – pending team validation: fixed default hyperparameters for all models (LR C=1; LightGBM 300 trees, lr 0.05; MLP 1x256, early stopping). Equal-effort tuning comes next.
+- Results CSVs are not committed yet: numbers are provisional (pending the patient-grouping decision and tuning).
+**Results / numbers (with config and seed):** `configs/baseline_cv.yaml`, seed 42, 5-fold patient-level CV in holdout_train, mean +- std over folds. PROVISIONAL.
+
+| Pair | Model | AUROC | AUPRC | Sens@Spec90 | ECE | Brier |
+|---|---|---|---|---|---|---|
+| S. aureus / Oxacillin | LR | 0.829 +- 0.045 | 0.675 +- 0.076 | 0.616 +- 0.067 | 0.107 +- 0.010 | 0.119 +- 0.005 |
+| S. aureus / Oxacillin | LightGBM | 0.869 +- 0.055 | 0.772 +- 0.078 | 0.689 +- 0.086 | 0.097 +- 0.008 | 0.096 +- 0.006 |
+| S. aureus / Oxacillin | MLP | 0.832 +- 0.054 | 0.688 +- 0.086 | 0.608 +- 0.079 | 0.100 +- 0.014 | 0.113 +- 0.006 |
+| E. coli / Ceftriaxone | LR | 0.802 +- 0.023 | 0.612 +- 0.064 | 0.544 +- 0.061 | 0.147 +- 0.021 | 0.155 +- 0.021 |
+| E. coli / Ceftriaxone | LightGBM | 0.874 +- 0.025 | 0.773 +- 0.041 | 0.688 +- 0.064 | 0.102 +- 0.032 | 0.108 +- 0.028 |
+| E. coli / Ceftriaxone | MLP | 0.818 +- 0.015 | 0.661 +- 0.072 | 0.576 +- 0.048 | 0.105 +- 0.010 | 0.129 +- 0.013 |
+| K. pneumoniae / Ceftriaxone | LR | 0.731 +- 0.040 | 0.457 +- 0.070 | 0.472 +- 0.105 | 0.109 +- 0.024 | 0.121 +- 0.024 |
+| K. pneumoniae / Ceftriaxone | LightGBM | 0.782 +- 0.051 | 0.586 +- 0.045 | 0.542 +- 0.079 | 0.106 +- 0.028 | 0.104 +- 0.026 |
+| K. pneumoniae / Ceftriaxone | MLP | 0.713 +- 0.053 | 0.421 +- 0.087 | 0.419 +- 0.055 | 0.116 +- 0.013 | 0.123 +- 0.017 |
+
+- Runtime: ~23 min for the whole config on a laptop (first run includes reading ~11k spectrum files; later runs use the cache).
+**Problems / open questions:**
+- CV AUROCs look higher than what Weis et al. 2022 report for these pairs (to be checked against the paper). Not like-for-like (CV validation vs held-out test, different label filtering), and the residual cross-year patient overlap in the CV folds could inflate them. Do not report these numbers until the grouping decision is made.
+- ECE ~0.10-0.15: untuned models are poorly calibrated (relevant for M5).
+- `paths.binned_csv()` (PR #1) points to a non-existent file layout; M2 uses `data.binned_spectrum_path` instead.
+**Files, branches and PRs touched:**
+- Branch `feat/m2-eval-pipeline` (stacked on `feat/m1-frozen-splits`): new `src/amr_maldi/{data,evaluation,run}.py`, `src/amr_maldi/models/__init__.py`, `configs/baseline_cv.yaml`, `tests/test_m2_pipeline.py`; updated `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- Add equal-effort hyperparameter tuning (inner CV inside each training fold) for the three baselines, then compare with Weis et al. 2022.
+
+---
+
 ### 2026-11-30 · Alfredo · Session 5 · Milestone: M1 (PR 1/2, path fix)
 **Session goal:** Fix `paths.binned_csv()`, which pointed to a non-existent file.
 **What was done:**

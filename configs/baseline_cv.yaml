@@ -1,0 +1,20 @@
+# M2 baselines (LR, LightGBM, MLP) on DRIAMS-A binned spectra (6000 bins).
+# 5-fold patient-level CV inside holdout_train; the test set is never read.
+# Hyperparameters are fixed defaults for now (no tuning yet, same for every pair).
+name: baseline_cv
+seed: 42
+site: A
+pairs:
+  - {species: Staphylococcus aureus, drug: Oxacillin}
+  - {species: Escherichia coli, drug: Ceftriaxone}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+models:
+  logreg:
+    C: 1.0
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+  mlp:
+    hidden_layer_sizes: [256]
+    max_iter: 200
+    early_stopping: true
