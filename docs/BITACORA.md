@@ -386,3 +386,26 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/compute-budget` (from `fix/patient-grouping-and-predictions`).
 **Concrete next step:**
 - M5 calibration/abstention on the saved predictions.
+
+---
+
+### 2026-12-06 · Javier · Session 13 · Milestone(s): M5 (RQ-d)
+**Session goal:** Code for calibration, recalibration and abstention, ready to run once the predictions exist.
+**What was done:**
+- `src/amr_maldi/calibration.py`: Platt, temperature and isotonic recalibrators; `crossfit_calibrate` (calibrator fitted on other patients only); reliability table with Clopper-Pearson CIs; calibration slope/intercept.
+- `src/amr_maldi/selective.py`: risk-coverage curve and AURC; asymmetric abstention policy (`fit_abstention_thresholds`: largest coverage such that false-susceptible and false-resistant rates among calls stay under their limits) and `apply_abstention` (coverage, patients with an early call, observed error rates).
+- `src/amr_maldi/trust.py` + `configs/m5_trust.yaml`: runner over saved predictions. CV: per outer fold, calibrators/thresholds fitted on half of the validation patients and applied to the other half; mean +- std over folds. Temporal dev: fitted on the in-time hold-out, applied unchanged to 2017 (out-of-time), patient bootstrap. Refuses predictions from test sets. Figures: reliability diagrams and risk-coverage curves.
+- `scripts/smoke_synthetic.py` now also runs M5.
+**Decisions (and why):**
+- Calibrators and thresholds are never fitted on the patients they are evaluated on (leakage otherwise).
+- Errors are asymmetric: a false "susceptible" call can mean ineffective therapy, so its limit is stricter (2-5%) than for false "resistant" (10-20%). Limits are in the config and can be changed by the team.
+- `metrics.py` is unchanged; calibration slope lives in `calibration.py`.
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic smoke run only.
+**Problems / open questions:**
+- The in-time hold-out is small (~130-235 spectra): isotonic may overfit there; Platt/temperature are the safer choice. Report all four.
+- Final-test calibration would need a calibrator fitted on development predictions of the final model; not implemented yet.
+**Files, branches and PRs touched:**
+- Branch `feat/m5-calibration-abstention` (from `feat/compute-budget`).
+**Concrete next step:**
+- With data: run baseline_tuned, m3_tuned, m4_temporal_dev, then `python -m amr_maldi.trust --config configs/m5_trust.yaml`.

@@ -61,7 +61,7 @@ def build_synthetic_project(out: Path, n_patients: int = 40) -> tuple[Path, Path
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", required=True, help="Empty working directory")
-    parser.add_argument("--n-patients", type=int, default=40)
+    parser.add_argument("--n-patients", type=int, default=80)
     args = parser.parse_args(argv)
     out = Path(args.out)
     if out.exists() and any(out.iterdir()):
@@ -74,6 +74,23 @@ def main(argv: list[str] | None = None) -> None:
 
     print(run_experiment(small_config("configs/baseline_tuned.yaml"), splits, results, None))
     print(run_temporal_dev(small_config("configs/m4_temporal_dev.yaml"), splits, results, None))
+    from amr_maldi.trust import run_trust
+
+    m5 = yaml.safe_load((REPO / "configs" / "m5_trust.yaml").read_text(encoding="utf-8"))
+    m5["n_boot"] = 50
+    m5["sources"] = [
+        {
+            "name": "cv_baselines",
+            "kind": "cv",
+            "path": str(results / "baseline_tuned" / "cv_predictions.csv"),
+        },
+        {
+            "name": "temporal_dev",
+            "kind": "temporal",
+            "path": str(results / "m4_temporal_dev" / "temporal_dev_predictions.csv"),
+        },
+    ]
+    run_trust(m5, results)
     print(f"Smoke run finished. Outputs in {results}")
 
 
