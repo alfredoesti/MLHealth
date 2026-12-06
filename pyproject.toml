@@ -19,6 +19,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# maldi-learn requires numpy<2.0, conflicting with shap/contourpy (need numpy>=2).
+# Install manually only if you do not need shap: pip install git+https://github.com/BorgwardtLab/maldi-learn
+# DEFAULT – pending team validation: pandas is used instead of maldi-learn.
+data = ["maldi-learn @ git+https://github.com/BorgwardtLab/maldi-learn"]
 dev = ["pytest", "ruff", "pre-commit"]
 
 [tool.setuptools.packages.find]
