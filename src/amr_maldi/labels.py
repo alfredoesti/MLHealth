@@ -7,12 +7,37 @@ import re
 import numpy as np
 import pandas as pd
 
-# Species-drug combinations known to be intrinsically resistant (excluded from modelling).
-# Source: EUCAST intrinsic resistance tables (accessed 2026-11).
-# DEFAULT – pending team validation: list is minimal; team should expand from EUCAST tables.
+# Species-drug combinations with intrinsic (expected) resistance, excluded from modelling.
+# Source: EUCAST Expected Resistant Phenotypes v1.2 (2023), tables for Enterobacterales
+# and Staphylococcus aureus. Drug names follow the DRIAMS-A id-table column names; an
+# entry whose column does not exist simply never matches.
+# Fix (2026-12): the previous list had E. coli / ampicillin, which is NOT intrinsic
+# (E. coli is usually ampicillin-susceptible); K. pneumoniae is the intrinsically
+# ampicillin-resistant one (chromosomal SHV-1 penicillinase).
+# None of the three project pairs (S. aureus-oxacillin, E. coli-ceftriaxone,
+# K. pneumoniae-ceftriaxone) is affected.
+_ENTEROBACTERALES_EXPECTED_R = (
+    "Penicillin",
+    "Vancomycin",
+    "Teicoplanin",
+    "Fusidic acid",
+    "Clindamycin",
+    "Daptomycin",
+    "Linezolid",
+)
 INTRINSIC_RESISTANCE: frozenset[tuple[str, str]] = frozenset(
     {
-        ("Escherichia coli", "Ampicillin-Amoxicillin"),  # intrinsic AmpC
+        ("Klebsiella pneumoniae", "Ampicillin-Amoxicillin"),
+        ("Klebsiella pneumoniae", "Ampicillin"),
+        ("Klebsiella pneumoniae", "Amoxicillin"),
+        ("Klebsiella pneumoniae", "Ticarcillin"),
+        ("Staphylococcus aureus", "Aztreonam"),
+        ("Staphylococcus aureus", "Colistin"),
+        *(
+            (sp, d)
+            for sp in ("Escherichia coli", "Klebsiella pneumoniae")
+            for d in _ENTEROBACTERALES_EXPECTED_R
+        ),
     }
 )
 

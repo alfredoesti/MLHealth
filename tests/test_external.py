@@ -75,9 +75,10 @@ def test_labelled_site_spectra_duplicate_codes():
 
 def test_labelled_site_spectra_excludes_intrinsic_resistance():
     clean = pd.DataFrame(
-        {"species": ["Escherichia coli"], "code": ["a"], "Ampicillin-Amoxicillin": ["R"]}
+        {"species": ["Klebsiella pneumoniae"], "code": ["a"], "Ampicillin-Amoxicillin": ["R"]}
     )
-    assert labelled_site_spectra(clean, ["a"], "Escherichia coli", "Ampicillin-Amoxicillin").empty
+    sp, drug = "Klebsiella pneumoniae", "Ampicillin-Amoxicillin"
+    assert labelled_site_spectra(clean, ["a"], sp, drug).empty
 
 
 def test_external_test_codes():
