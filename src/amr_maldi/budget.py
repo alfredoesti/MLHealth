@@ -54,9 +54,7 @@ def apply_budget(cfg: dict) -> dict:
             else:
                 target = spec
             target[param] = min(int(target.get(param, cap)), cap)
-    if "n_iter" in budget:
-        if "tuning" not in cfg:
-            raise ValueError("budget.n_iter given but the config has no 'tuning' section")
+    if "n_iter" in budget and "tuning" in cfg:  # configs with fixed params have no tuning
         cfg["tuning"]["n_iter"] = int(budget["n_iter"])
     return cfg
 

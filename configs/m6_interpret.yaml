@@ -1,0 +1,38 @@
+# M6 interpretability (development data only: CV folds inside holdout_train and the
+# M4 temporal development frame). Run:
+#   python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml
+# Gated extra (hospital shortcut, reads B/C/D test spectra but not their labels):
+#   python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation
+# TODO(team): replace fixed hyper-parameters with the most frequently selected tuned values.
+name: m6_interpret
+seed: 42
+site: A
+pairs:
+- {species: Staphylococcus aureus, drug: Oxacillin}
+- {species: Escherichia coli, drug: Ceftriaxone}
+- {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+importance:
+  lr_l1_C: 0.05            # L1 strength (smaller = sparser)
+  lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, colsample_bytree: 0.3}
+  shap_max_samples: 300    # validation spectra used for mean |SHAP| per fold
+  top_k: 50                # bins compared between folds / methods / permuted labels
+  tolerance_bins: 2        # +-2 bins (+-6 Da) counts as the same region
+peak: {mz: 2415, tolerance_bins: 1}   # PSM-mec (MRSA); other pairs act as negative controls
+shifts: [-6, -3, -2, -1, 0, 1, 2, 3, 6]   # bins (1 bin = 3 Da)
+shortcut:
+  year: true
+  # A weak linear probe can miss a shortcut a tree model finds: use both, trust the strongest.
+  probes:
+    lightgbm: {n_estimators: 100}
+    logreg: {C: 0.01, max_iter: 2000}
+  n_splits: 5
+  site_max_per_class: 500
+# Models scored on shifted spectra (same fixed params as configs/m4_adaptation.yaml)
+models:
+  logreg: {C: 0.01, max_iter: 2000}
+  lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, colsample_bytree: 0.3}
+  mlp: {hidden_layer_sizes: [256], alpha: 0.001, max_iter: 200, early_stopping: true}
+  pike_gp: {t: 4.0, amplitude: 100.0}
+  cnn1d: {channels: 8, kernel_size: 9, dropout: 0.3, lr: 0.001, max_epochs: 30, patience: 4}
+# Optional reduced mode (same for every model):
+# budget: {train_fraction: 0.5, max_epochs: 10}

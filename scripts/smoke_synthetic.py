@@ -97,6 +97,13 @@ def main(argv: list[str] | None = None) -> None:
     adapt = small_config("configs/m4_adaptation.yaml", ("logreg",))
     adapt["adaptation"].update(sizes=[0, 10, 25], n_repeats=2)
     print(run_temporal_adaptation(adapt, splits, results, None))
+
+    from amr_maldi.interpret_run import run_interpret
+
+    m6 = small_config("configs/m6_interpret.yaml", ("logreg",))
+    m6["importance"]["lightgbm"] = {"n_estimators": 50}
+    m6["shifts"] = [-2, 0, 2]
+    run_interpret(m6, splits, results, None)
     print(f"Smoke run finished. Outputs in {results}")
 
 

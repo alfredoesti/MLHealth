@@ -430,3 +430,25 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m4-adaptation` (from `feat/m5-calibration-abstention`).
 **Concrete next step:**
 - With data: `python -m amr_maldi.adaptation --config configs/m4_adaptation.yaml` (temporal). Hospital mode only with the team's go-ahead.
+
+---
+
+### 2026-12-06 · Javier · Session 15 · Milestone(s): M6 (interpretability)
+**Session goal:** Code for >= 2 complementary, validated interpretability analyses, runnable as soon as the data are available.
+**What was done:**
+- `src/amr_maldi/interpret.py`: L1-LR coefficients; LightGBM TreeSHAP via `booster_.predict(pred_contrib=True)` (same algorithm as `shap`, no extra dependency); top-k overlap with m/z tolerance; patient-level label permutation; univariate check of a known peak; m/z shift of spectra; performance and local-explanation stability under shifts; shortcut probe (patient-grouped CV AUROC for year/site).
+- `src/amr_maldi/interpret_run.py` + `configs/m6_interpret.yaml`: per pair and stored CV fold, importance maps with real and permuted labels (sanity check), agreement across folds and between LR and LightGBM, rank of the m/z 2415 bins (S. aureus = positive case, E. coli / K. pneumoniae = negative controls), AUROC of every model on validation spectra shifted by -18..+18 Da, and the year shortcut on the temporal development frame. Hospital shortcut (A vs B/C/D) is gated (`--site-shortcut --confirm-final-evaluation`; reads external spectra, never their labels).
+- `budget.n_iter` is now ignored for configs without a `tuning` section (fixed-parameter runners).
+- Smoke script runs every runner (M2, M4-dev, M5, M4 adaptation, M6) on synthetic data (~3.5 min).
+**Decisions (and why):**
+- Shortcut probes: LightGBM and LR. On synthetic data a strongly regularised standardised LR missed an obvious year peak (AUROC 0.50) that LightGBM found (1.00): a weak probe gives false reassurance, so the conclusion should follow the strongest probe.
+- Sanity check uses permutation at patient level (keeps the patient structure).
+- Explanation stability: cosine between a spectrum's SHAP vector and that of its shifted copy shifted back; ~1 means the explanation follows the peaks, ~0 means it is tied to fixed bins (LightGBM on synthetic data: 0).
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic: both methods rank the planted m/z 2415 bin first for S. aureus (permuted labels: rank ~170-580); permuted-label models have AUROC ~0.5; LR and LightGBM collapse under a 2-bin shift while PIKE-GP is unaffected (as designed in the fake data).
+**Problems / open questions:**
+- Fixed hyper-parameters in `m6_interpret.yaml` and `m4_adaptation.yaml` are placeholders: replace them with the most frequently selected tuned values before the final runs.
+**Files, branches and PRs touched:**
+- Branch `feat/m6-interpretability` (from `feat/m4-adaptation`).
+**Concrete next step:**
+- With DRIAMS: see "Exact next step" in MILESTONES.md for the full order of commands.
