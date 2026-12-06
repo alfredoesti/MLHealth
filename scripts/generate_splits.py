@@ -20,8 +20,9 @@ import pandas as pd
 from amr_maldi.labels import apply_labels
 from amr_maldi.paths import strat_csv
 from amr_maldi.splits import (
-    group_cv_on_train,
+    patient_base,
     save_splits,
+    stratified_group_cv_on_train,
     stratified_group_holdout,
     temporal_split,
 )
@@ -37,7 +38,10 @@ PAIRS = [
 
 SEED = 42
 LABEL_RULES = "R=1,S=0,I=1,discard=-/NaN/mixed"
-GROUP_DEF = "patient_no (format: {num}_{year}_{species}; year already embedded)"
+GROUP_DEF = (
+    "numeric patient base of patient_no (format {num}_{year}_{species}); "
+    "the same patient is kept in one partition across years"
+)
 
 
 def pair_dirname(species: str, drug: str) -> str:
@@ -70,7 +74,7 @@ def run(output_root: Path | None = None) -> None:
         print(f"  {len(df)} labelled spectra after filtering")
 
         codes = df["code"].values
-        groups = df["patient_no"].values
+        groups = patient_base(df["patient_no"].values)
         labels = df["label"].values.astype(float)
         years = df["year"].values
 
@@ -81,8 +85,8 @@ def run(output_root: Path | None = None) -> None:
             f"({len(np.unique(groups[train_idx]))} / {len(np.unique(groups[test_idx]))} patients)"
         )
 
-        # 2. CV folds on train portion
-        cv_folds = group_cv_on_train(groups, train_idx, n_splits=5)
+        # 2. Stratified, grouped, seeded CV folds on the train portion
+        cv_folds = stratified_group_cv_on_train(groups, labels, train_idx, n_splits=5, seed=SEED)
         for i, (tr, va) in enumerate(cv_folds):
             print(
                 f"  CV fold {i}: {len(tr)} train / {len(va)} val  "
@@ -104,12 +108,7 @@ def run(output_root: Path | None = None) -> None:
             "label_rules": LABEL_RULES,
             "group_def": GROUP_DEF,
             "temporal_test_year": TEMPORAL_TEST_YEAR,
-            "note_residual_leakage": (
-                "patient_no embeds year+species. The same underlying patient "
-                "appearing in multiple years gets different patient_no values "
-                "and may land in different CV folds. This is documented and "
-                "DEFAULT pending team validation."
-            ),
+            "cv": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)",
             "hospital_split": "not generated — B/C/D data not downloaded",
         }
 

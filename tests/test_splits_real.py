@@ -171,3 +171,31 @@ def test_residual_leakage_risk_quantified(pair_dir: Path):
             "DEFAULT D2 pending team validation.",
             stacklevel=2,
         )
+
+
+def _base(s: pd.Series) -> set:
+    return set(s.astype(str).str.extract(r"^(\d+)_", expand=False).fillna(s.astype(str)))
+
+
+@pytest.mark.parametrize("pair_dir", _PAIR_DIRS)
+def test_zero_patient_base_overlap(pair_dir: Path):
+    """No numeric patient base may be in both train and test (holdout and temporal).
+
+    Splits generated before the cross-year grouping fix group by the year-specific
+    patient_no and are known to leak; they are reported as xfail until regenerated
+    with `scripts/generate_splits.py` (needs DRIAMS data). Once regenerated, this
+    test is enforced.
+    """
+    meta = json.loads((pair_dir / "metadata.json").read_text())
+    if not str(meta.get("group_def", "")).startswith("numeric patient base"):
+        pytest.xfail("splits still grouped by year-specific patient_no; regenerate them")
+    for train_name, test_name in [
+        ("holdout_train", "holdout_test"),
+        ("temporal_train", "temporal_test"),
+    ]:
+        tr = pd.read_csv(pair_dir / f"{train_name}.csv", usecols=["group"])["group"]
+        te = pd.read_csv(pair_dir / f"{test_name}.csv", usecols=["group"])["group"]
+        shared = _base(tr) & _base(te)
+        assert not shared, (
+            f"{pair_dir.name}: {len(shared)} patients in {train_name} and {test_name}"
+        )
