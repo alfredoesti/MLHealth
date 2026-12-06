@@ -22,6 +22,7 @@ import pandas as pd
 import yaml
 from sklearn.model_selection import StratifiedGroupKFold
 
+from amr_maldi.budget import apply_budget, subsample_train, train_fraction
 from amr_maldi.data import (
     DEFAULT_CACHE_DIR,
     REPO_ROOT,
@@ -110,6 +111,7 @@ def run_temporal_dev(
     cache_dir: str | Path | None = DEFAULT_CACHE_DIR,
 ) -> pd.DataFrame:
     """Run the temporal development experiment for every pair and method in `cfg`."""
+    cfg = apply_budget(cfg)
     out_dir = Path(results_dir) / cfg["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
     git_commit = _git_commit()
@@ -130,6 +132,7 @@ def run_temporal_dev(
             t.get("in_time_splits", 5),
             cfg["seed"],
         )
+        train = subsample_train(train, groups, train_fraction(cfg), cfg["seed"])
         for model_name, spec in cfg["models"].items():
             fixed = spec.get("fixed") or {}
 

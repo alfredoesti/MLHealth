@@ -367,3 +367,22 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `fix/patient-grouping-and-predictions` (from `feat/m4-generalisation`), not pushed.
 **Concrete next step:**
 - With DRIAMS data: `python scripts/generate_splits.py` and `python scripts/generate_external_splits.py` if needed; `make check` (the xfail must turn into a pass); rerun `configs/baseline_tuned.yaml`, `configs/m3_tuned.yaml`, `configs/m4_temporal_dev.yaml`; then `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv`.
+
+---
+
+### 2026-12-06 · Javier · Session 12 · Milestone(s): M2-M6 (tooling)
+**Session goal:** Reduced-compute option allowed by the project statement, and a synthetic smoke test so every command can be checked before DRIAMS is available.
+**What was done:**
+- `src/amr_maldi/budget.py`: optional `budget:` block in any config (`train_fraction`, `max_epochs`, `n_iter`). `apply_budget` caps cnn1d `max_epochs` and mlp `max_iter` and overrides `tuning.n_iter` for every model at once; `subsample_train` keeps a seeded fraction of training patients (whole patients). Wired into `run.py`, `generalisation.py` and `final_eval.py`; evaluation sets are never reduced.
+- `src/amr_maldi/synthetic.py` + `scripts/smoke_synthetic.py`: fake DRIAMS-A/B/C/D tree with known structure (resistance peaks, S. aureus peak at bin 138 = m/z ~2415, a year "batch" peak, a 2-bin m/z shift at B/C/D). The smoke script runs the real split scripts into a temporary folder and the M2/M4-dev runners with a tiny budget.
+**Decisions (and why):**
+- The statement (section 2, "Adapt to your hardware") allows smaller models, fewer epochs or a subset of the data if stated explicitly and applied to every compared method. The budget lives in the config, so it is saved in `run_info.json` and applies to all methods by construction.
+- Only training data are reduced; validation/test sets keep their size so metrics stay comparable.
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic smoke run (`python scripts/smoke_synthetic.py --out /tmp/smoke`): ~45 s, numbers meaningless.
+**Problems / open questions:**
+- If a budget is used for the poster, state it on the poster and in `docs/REPRODUCE.md`.
+**Files, branches and PRs touched:**
+- Branch `feat/compute-budget` (from `fix/patient-grouping-and-predictions`).
+**Concrete next step:**
+- M5 calibration/abstention on the saved predictions.

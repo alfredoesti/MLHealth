@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from amr_maldi.budget import apply_budget, subsample_train, train_fraction
 from amr_maldi.data import (
     DEFAULT_CACHE_DIR,
     REPO_ROOT,
@@ -132,6 +133,7 @@ def final_temporal(
 ) -> pd.DataFrame | tuple[pd.DataFrame, pd.DataFrame]:
     """Train on 2015-2017, evaluate on the frozen 2018 temporal test (patient bootstrap)."""
     _require(confirm)
+    cfg = apply_budget(cfg)
     rows, preds = [], []
     for pair in cfg["pairs"]:
         pair_dir = Path(splits_dir) / pair_dirname(pair["species"], pair["drug"])
@@ -148,7 +150,8 @@ def final_temporal(
         y = train["label"].astype(int).to_numpy()
         groups = train["group"].astype(str).to_numpy()
         for model_name, spec in cfg["models"].items():
-            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, np.arange(len(y)))
+            train_idx = subsample_train(np.arange(len(y)), groups, train_fraction(cfg), cfg["seed"])
+            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, train_idx)
             prob = model.predict_proba(Xt)[:, 1]
             preds.append(_predictions(test, pair, model_name, "A_temporal_2018", prob, groups=True))
             rows.append(
@@ -182,6 +185,7 @@ def final_external(
 ) -> pd.DataFrame | tuple[pd.DataFrame, pd.DataFrame]:
     """Train on DRIAMS-A holdout_train, evaluate on each external site (spectrum bootstrap)."""
     _require(confirm)
+    cfg = apply_budget(cfg)
     rows, preds = [], []
     for pair in cfg["pairs"]:
         pair_dir = Path(splits_dir) / pair_dirname(pair["species"], pair["drug"])
@@ -191,7 +195,8 @@ def final_external(
         y = train["label"].astype(int).to_numpy()
         groups = train["group"].astype(str).to_numpy()
         for model_name, spec in cfg["models"].items():
-            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, np.arange(len(y)))
+            train_idx = subsample_train(np.arange(len(y)), groups, train_fraction(cfg), cfg["seed"])
+            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, train_idx)
             for site, info in meta["sites"].items():
                 if info.get("available") is False:
                     continue

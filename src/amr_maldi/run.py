@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from amr_maldi.budget import apply_budget, subsample_train, train_fraction
 from amr_maldi.data import (
     DEFAULT_CACHE_DIR,
     REPO_ROOT,
@@ -154,6 +155,7 @@ def run_experiment(
     cache_dir: str | Path | None = DEFAULT_CACHE_DIR,
 ) -> pd.DataFrame:
     """Run every (pair, model) in the config with CV; write per-fold and summary CSVs."""
+    cfg = apply_budget(cfg)
     out_dir = Path(results_dir) / cfg["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
     git_commit = _git_commit()  # captured at start: the code that actually ran
@@ -166,6 +168,12 @@ def run_experiment(
         X = load_binned_spectra(train["code"], train["year"], cfg["site"], cache_dir)
         y = train["label"].astype(int).to_numpy()
         groups = train["group"].astype(str).to_numpy()
+        # Reduced mode: fewer training patients per fold, validation folds untouched.
+        frac = train_fraction(cfg)
+        folds = [
+            (subsample_train(tr, groups, frac, cfg["seed"] + i), va)
+            for i, (tr, va) in enumerate(folds)
+        ]
         for model_name, spec in cfg["models"].items():
             df, preds = evaluate_model(model_name, spec, cfg, X, y, groups, folds)
             preds = label_predictions(preds, train)
