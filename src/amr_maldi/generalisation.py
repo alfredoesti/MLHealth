@@ -111,7 +111,7 @@ def run_temporal_dev(
     out_dir.mkdir(parents=True, exist_ok=True)
     git_commit = _git_commit()
     t, tuning = cfg["temporal"], cfg["tuning"]
-    rows = []
+    rows, predictions = [], []
     for pair in cfg["pairs"]:
         pair_dir = Path(splits_dir) / pair_dirname(pair["species"], pair["drug"])
         df = development_temporal_frame(pair_dir)
@@ -148,6 +148,17 @@ def run_temporal_dev(
             prob = np.zeros(len(y))
             evaluated = np.concatenate([in_time, out_time])
             prob[evaluated] = model.predict_proba(X[evaluated])[:, 1]
+            for name, idx in (("in_time", in_time), ("out_of_time", out_time)):
+                predictions.append(
+                    df.iloc[idx][["code", "group", "year"]].assign(
+                        species=pair["species"],
+                        drug=pair["drug"],
+                        model=model_name,
+                        eval_set=name,
+                        y_true=y[idx],
+                        y_prob=prob[idx],
+                    )
+                )
             for r in degradation(
                 y, prob, groups, in_time, out_time, int(t.get("n_boot", 1000)), cfg["seed"]
             ):
@@ -164,6 +175,10 @@ def run_temporal_dev(
             print(f"[{cfg['name']}] {pair['species']} / {pair['drug']} / {model_name}: done")
     out = pd.DataFrame(rows)
     out.to_csv(out_dir / "temporal_dev.csv", index=False, lineterminator="\n")
+    pred_cols = ["species", "drug", "model", "eval_set", "code", "group", "year"]
+    pd.concat(predictions, ignore_index=True)[[*pred_cols, "y_true", "y_prob"]].to_csv(
+        out_dir / "temporal_dev_predictions.csv", index=False, lineterminator="\n"
+    )
     info = {
         "config": cfg,
         "git_commit": git_commit,

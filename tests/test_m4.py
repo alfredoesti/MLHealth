@@ -207,6 +207,13 @@ def test_run_temporal_dev_never_reads_test(project, monkeypatch):
     }
     out = run_temporal_dev(cfg, tmp / "splits", tmp / "results", cache_dir=None)
     assert set(out["eval_set"]) == {"in_time", "out_of_time", "delta_out_minus_in"}
+    monkeypatch.setattr(pd, "read_csv", real)
+    preds = pd.read_csv(tmp / "results" / "dev" / "temporal_dev_predictions.csv")
+    assert set(preds["eval_set"]) == {"in_time", "out_of_time"}
+    assert preds["y_prob"].between(0, 1).all()
+    n = out.set_index("eval_set").loc[["in_time", "out_of_time"], "n"]
+    assert len(preds) == int(n.sum())
+    assert set(preds.loc[preds.eval_set == "out_of_time", "year"]) == {2017}
 
 
 # --------------------------------------------------------- final evaluation
@@ -246,6 +253,23 @@ def test_final_runs_on_synthetic_data(project):
     assert t.loc[0, "eval_set"] == "A_temporal_2018" and t.loc[0, "auroc"] > 0.9
     e = final_external(TINY, confirm=True, splits_dir=tmp / "splits", cache_dir=None)
     assert list(e["eval_set"]) == ["external_B"] and bool(e.loc[0, "low_power"])
+
+
+def test_final_returns_and_writes_predictions(project):
+    from amr_maldi.final_eval import write_results
+
+    tmp, _, _ = project
+    t, tp = final_temporal(
+        TINY, confirm=True, splits_dir=tmp / "splits", cache_dir=None, return_predictions=True
+    )
+    assert len(tp) == t.loc[0, "n"] and set(tp["year"]) == {2018}
+    assert {"code", "group", "y_true", "y_prob"} <= set(tp.columns)
+    e, ep = final_external(
+        TINY, confirm=True, splits_dir=tmp / "splits", cache_dir=None, return_predictions=True
+    )
+    assert len(ep) == e.loc[0, "n"] and set(ep["eval_set"]) == {"external_B"}
+    out = write_results(t, {**TINY, "name": "fin"}, "temporal", tmp / "results", predictions=tp)
+    assert len(pd.read_csv(out / "final_temporal_predictions.csv")) == len(tp)
 
 
 def test_final_script_refuses_without_flag():
