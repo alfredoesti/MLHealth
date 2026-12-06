@@ -180,6 +180,18 @@ def test_temporal_dev_split_disjoint_patients():
     assert len(set(train) | set(in_time)) == 80
 
 
+def test_temporal_dev_split_with_cross_year_patients():
+    """Regression: with patient bases as groups, a patient seen in 2016 and 2017 made
+    temporal_dev_split raise; it must be dropped from the training pool instead."""
+    years = np.repeat([2015, 2016, 2017], 40)
+    y = np.tile([0, 1], 60)
+    groups = np.array([str(i % 50) for i in range(120)])  # bases repeat across years
+    train, in_time, out_time = temporal_dev_split(years, y, groups, [2015, 2016], 2017)
+    assert not set(groups[train]) & (set(groups[in_time]) | set(groups[out_time]))
+    assert set(years[out_time]) == {2017} and len(out_time) == 40
+    assert len(train) > 0 and len(in_time) > 0
+
+
 def test_degradation_delta_is_out_minus_in():
     rng = np.random.default_rng(0)
     y = np.tile([0, 1], 50)

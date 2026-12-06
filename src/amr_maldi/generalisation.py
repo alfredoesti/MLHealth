@@ -56,11 +56,14 @@ def temporal_dev_split(
     """Return (train, in_time, out_of_time) positions.
 
     in_time is one stratified patient-grouped fold (~1/in_time_splits) of the
-    train-year rows; its patients never appear in train.
+    train-year rows; its patients never appear in train. Train-year rows of patients
+    that also appear in `val_year` are dropped.
     """
     years, y, groups = np.asarray(years), np.asarray(y), np.asarray(groups)
-    pool = np.flatnonzero(np.isin(years, train_years))
     out_time = np.flatnonzero(years == val_year)
+    # Patients that come back in val_year leave the training pool (as in
+    # splits.temporal_split), so no patient is in both train and out-of-time.
+    pool = np.flatnonzero(np.isin(years, train_years) & ~np.isin(groups, groups[out_time]))
     sgkf = StratifiedGroupKFold(n_splits=in_time_splits, shuffle=True, random_state=seed)
     tr, it = next(sgkf.split(np.zeros(len(pool)), y[pool], groups[pool]))
     train, in_time = pool[tr], pool[it]
