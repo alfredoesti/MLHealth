@@ -6,14 +6,14 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Datos: nunca al repo (los splits SI se versionan)
+# Raw data: never committed (data/splits/ IS versioned — IDs only, no spectra)
 data/raw/
 data/processed/
 *.h5
 *.npy
 *.npz
 
-# Resultados pesados
+# Heavy results
 results/**/*.pt
 results/**/*.ckpt
 .env
