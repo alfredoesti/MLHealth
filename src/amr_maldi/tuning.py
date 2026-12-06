@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
+from amr_maldi.evaluation import fold_predictions
 from amr_maldi.metrics import evaluate
 
 DISTRIBUTIONS = ("loguniform", "uniform", "int", "choice")
@@ -106,13 +107,16 @@ def tune_and_cross_validate(
     seed: int,
     inner_splits: int = 5,
     metric: str = "auprc",
-) -> pd.DataFrame:
+    *,
+    return_predictions: bool = False,
+) -> pd.DataFrame | tuple[pd.DataFrame, pd.DataFrame]:
     """Nested tuning + outer CV. `build(params)` returns a fresh unfitted model.
 
     Returns one row per outer fold with the outer-validation metrics, the inner score
-    of the selected configuration and the selected params (JSON).
+    of the selected configuration and the selected params (JSON). With
+    `return_predictions=True` also returns the out-of-fold predictions.
     """
-    rows = []
+    rows, preds = [], []
     for i, (tr, va) in enumerate(folds):
         if np.intersect1d(tr, va).size:
             raise ValueError(f"Fold {i}: train and validation indices overlap")
@@ -130,4 +134,8 @@ def tune_and_cross_validate(
                 "best_params": json.dumps(params, default=str, sort_keys=True),
             }
         )
-    return pd.DataFrame(rows)
+        preds.append(fold_predictions(i, va, y[va], prob))
+    per_fold = pd.DataFrame(rows)
+    if return_predictions:
+        return per_fold, pd.concat(preds, ignore_index=True)
+    return per_fold

@@ -97,15 +97,19 @@ def evaluate_model(
     y: np.ndarray,
     groups: np.ndarray,
     folds: list[tuple[np.ndarray, np.ndarray]],
-) -> pd.DataFrame:
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Plain CV with fixed params, or nested equal-effort tuning if `spec` has a `space`.
+
+    Returns (per-fold metrics, out-of-fold predictions).
 
     spec forms: {param: value, ...} (fixed) or {"fixed": {...}, "space": {...}} (tuned
     with the shared `cfg["tuning"]` budget: n_iter, inner_splits, metric).
     """
     spec = dict(spec or {})
     if "space" not in spec:
-        return cross_validate(model_factory(model_name, spec, cfg["seed"]), X, y, folds)
+        return cross_validate(
+            model_factory(model_name, spec, cfg["seed"]), X, y, folds, return_predictions=True
+        )
     if "tuning" not in cfg:
         raise ValueError(f"Model '{model_name}' has a search space but the config has no 'tuning'")
     fixed = spec.get("fixed") or {}
@@ -125,7 +129,22 @@ def evaluate_model(
         seed=int(cfg["seed"]),
         inner_splits=int(tuning.get("inner_splits", 5)),
         metric=tuning.get("metric", "auprc"),
+        return_predictions=True,
     )
+
+
+def label_predictions(preds: pd.DataFrame, frame: pd.DataFrame) -> pd.DataFrame:
+    """Replace the `row` position by the spectrum's code, patient group and year.
+
+    `frame` is the partition the matrix was built from (row i = frame.iloc[i]).
+    """
+    meta = frame.iloc[preds["row"].to_numpy()][["code", "group", "year"]].reset_index(drop=True)
+    out = pd.concat([meta, preds.drop(columns="row").reset_index(drop=True)], axis=1)
+    if not np.array_equal(
+        out["y_true"].to_numpy(), frame["label"].iloc[preds["row"]].astype(int).to_numpy()
+    ):
+        raise ValueError("Prediction rows do not match the partition labels")
+    return out
 
 
 def run_experiment(
@@ -139,7 +158,7 @@ def run_experiment(
     out_dir.mkdir(parents=True, exist_ok=True)
     git_commit = _git_commit()  # captured at start: the code that actually ran
 
-    per_fold = []
+    per_fold, predictions = [], []
     for pair in cfg["pairs"]:
         pair_dir = Path(splits_dir) / pair_dirname(pair["species"], pair["drug"])
         train = load_partition(pair_dir, "holdout_train")
@@ -148,17 +167,25 @@ def run_experiment(
         y = train["label"].astype(int).to_numpy()
         groups = train["group"].astype(str).to_numpy()
         for model_name, spec in cfg["models"].items():
-            df = evaluate_model(model_name, spec, cfg, X, y, groups, folds)
-            df.insert(0, "model", model_name)
-            df.insert(0, "drug", pair["drug"])
-            df.insert(0, "species", pair["species"])
+            df, preds = evaluate_model(model_name, spec, cfg, X, y, groups, folds)
+            preds = label_predictions(preds, train)
+            for d in (df, preds):
+                d.insert(0, "model", model_name)
+                d.insert(0, "drug", pair["drug"])
+                d.insert(0, "species", pair["species"])
             per_fold.append(df)
+            predictions.append(preds)
             print(f"[{cfg['name']}] {pair['species']} / {pair['drug']} / {model_name}: done")
 
     per_fold_df = pd.concat(per_fold, ignore_index=True)
     summary = summarize(per_fold_df, group_cols=["species", "drug", "model"])
     per_fold_df.to_csv(out_dir / "cv_per_fold.csv", index=False, lineterminator="\n")
     summary.to_csv(out_dir / "cv_summary.csv", index=False, lineterminator="\n")
+    # Out-of-fold P(resistant) per validation spectrum (for calibration, abstention,
+    # reliability diagrams and paired comparisons).
+    pd.concat(predictions, ignore_index=True).to_csv(
+        out_dir / "cv_predictions.csv", index=False, lineterminator="\n"
+    )
     run_info = {
         "config": cfg,
         "git_commit": git_commit,
