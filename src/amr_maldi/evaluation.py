@@ -39,7 +39,9 @@ def cross_validate(
 def summarize(per_fold: pd.DataFrame, group_cols: Sequence[str] = ()) -> pd.DataFrame:
     """Mean and sample std (ddof=1) of every metric column, optionally per group."""
     skip = {"fold", "n_train", "n_val", *group_cols}
-    metric_cols = [c for c in per_fold.columns if c not in skip]
+    metric_cols = [
+        c for c in per_fold.columns if c not in skip and pd.api.types.is_numeric_dtype(per_fold[c])
+    ]
     if not group_cols:
         row = {}
         for m in metric_cols:

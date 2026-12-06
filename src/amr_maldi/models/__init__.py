@@ -18,12 +18,13 @@ def build_model(name: str, params: dict | None = None, seed: int = 0):
     params = dict(params or {})
     if name == "logreg":
         return make_pipeline(
-            StandardScaler(), LogisticRegression(max_iter=1000, random_state=seed, **params)
+            StandardScaler(),
+            LogisticRegression(**{"max_iter": 1000, "random_state": seed, **params}),
         )
     if name == "lightgbm":
-        return LGBMClassifier(random_state=seed, verbose=-1, **params)
+        return LGBMClassifier(**{"random_state": seed, "verbose": -1, **params})
     if name == "mlp":
-        return make_pipeline(StandardScaler(), MLPClassifier(random_state=seed, **params))
+        return make_pipeline(StandardScaler(), MLPClassifier(**{"random_state": seed, **params}))
     raise ValueError(f"Unknown model '{name}'. Available: {MODELS}")
 
 

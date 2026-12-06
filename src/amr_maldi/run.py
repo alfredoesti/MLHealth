@@ -29,7 +29,8 @@ from amr_maldi.data import (
     pair_dirname,
 )
 from amr_maldi.evaluation import cross_validate, summarize
-from amr_maldi.models import model_factory
+from amr_maldi.models import build_model, model_factory
+from amr_maldi.tuning import tune_and_cross_validate
 
 REQUIRED_KEYS = ("name", "seed", "pairs", "models")
 
@@ -88,6 +89,45 @@ def _git_commit() -> str:
         return "unknown"
 
 
+def evaluate_model(
+    model_name: str,
+    spec: dict | None,
+    cfg: dict,
+    X: np.ndarray,
+    y: np.ndarray,
+    groups: np.ndarray,
+    folds: list[tuple[np.ndarray, np.ndarray]],
+) -> pd.DataFrame:
+    """Plain CV with fixed params, or nested equal-effort tuning if `spec` has a `space`.
+
+    spec forms: {param: value, ...} (fixed) or {"fixed": {...}, "space": {...}} (tuned
+    with the shared `cfg["tuning"]` budget: n_iter, inner_splits, metric).
+    """
+    spec = dict(spec or {})
+    if "space" not in spec:
+        return cross_validate(model_factory(model_name, spec, cfg["seed"]), X, y, folds)
+    if "tuning" not in cfg:
+        raise ValueError(f"Model '{model_name}' has a search space but the config has no 'tuning'")
+    fixed = spec.get("fixed") or {}
+    tuning = cfg["tuning"]
+
+    def build(params: dict):
+        return build_model(model_name, {**fixed, **params}, cfg["seed"])
+
+    return tune_and_cross_validate(
+        build,
+        spec["space"],
+        X,
+        y,
+        groups,
+        folds,
+        n_iter=int(tuning["n_iter"]),
+        seed=int(cfg["seed"]),
+        inner_splits=int(tuning.get("inner_splits", 5)),
+        metric=tuning.get("metric", "auprc"),
+    )
+
+
 def run_experiment(
     cfg: dict,
     splits_dir: str | Path = SPLITS_DIR,
@@ -105,9 +145,9 @@ def run_experiment(
         folds = fold_indices(train["code"], load_cv_folds(pair_dir))
         X = load_binned_spectra(train["code"], train["year"], cfg["site"], cache_dir)
         y = train["label"].astype(int).to_numpy()
-        for model_name, params in cfg["models"].items():
-            make = model_factory(model_name, params, cfg["seed"])
-            df = cross_validate(make, X, y, folds)
+        groups = train["group"].astype(str).to_numpy()
+        for model_name, spec in cfg["models"].items():
+            df = evaluate_model(model_name, spec, cfg, X, y, groups, folds)
             df.insert(0, "model", model_name)
             df.insert(0, "drug", pair["drug"])
             df.insert(0, "species", pair["species"])
