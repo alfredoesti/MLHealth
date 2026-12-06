@@ -1,0 +1,35 @@
+{
+  "pair": {
+    "species": "Staphylococcus aureus",
+    "drug": "Oxacillin"
+  },
+  "label_rules": "R=1,S=0,I=1,discard=-/NaN/mixed (same as DRIAMS-A)",
+  "train_source": "DRIAMS-A holdout_train.csv",
+  "year": 2018,
+  "group_def": "No patient_no in DRIAMS-B/C/D (no *_strat.csv); spectra cannot be grouped by patient. External uncertainty is reported with a spectrum-level bootstrap, which may underestimate variance when a patient contributes several spectra.",
+  "sites": {
+    "B": {
+      "n_spectra": 346,
+      "n_resistant": 21,
+      "n_susceptible": 325,
+      "prevalence": 0.06069364161849711,
+      "low_power": true
+    },
+    "C": {
+      "n_spectra": 738,
+      "n_resistant": 41,
+      "n_susceptible": 697,
+      "prevalence": 0.05555555555555555,
+      "low_power": false
+    },
+    "D": {
+      "available": false,
+      "reason": "no Oxacillin results for Staphylococcus aureus at DRIAMS-D"
+    }
+  },
+  "sha256": {
+    "B_test.csv": "94fdca6210d78c590750ad98b52e52c555c71ef658305ef0971d7235e496bcbf",
+    "C_test.csv": "315a213ba2ef49e6f7a7f4640b8a4b03d106e92a01234e0013848076b6d7f140"
+  },
+  "generated_date": "2026-11-30"
+}

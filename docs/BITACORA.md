@@ -202,3 +202,31 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m1-frozen-splits` (PR #2): `CONTRIBUTING.md`, `docs/BITACORA.md`.
 **Concrete next step:**
 - Hospital (external) splits for DRIAMS-B/C/D.
+
+---
+
+### 2026-11-30 · Alfredo · Session 7 · Milestone: M4 (external test sets)
+**Session goal:** Build frozen external test partitions from DRIAMS-B/C/D for the cross-hospital study.
+**What was done:**
+- Checked the extracted data (2018 only; binned_6000, preprocessed, id; no raw, no `*_strat.csv`). B: 2,386 binned files vs 5,897 clean rows (all files have a row). C: 4,737 files vs 4,696 rows (41 files without a row, ignored). D: 10,436 files and rows. No duplicated codes.
+- `src/amr_maldi/external.py`: `labelled_site_spectra` (same label rules as A, exact species match, only rows with a binned file), `external_test_codes` (uses `splits.hospital_split`, rejects codes shared with A), `label_summary` (R/S counts, low-power flag at < 30 R), `save_external_split`, `record_unavailable`.
+- `scripts/generate_external_splits.py` wrote `data/splits/{pair}/external/{B,C,D}_test.csv` (code/site/year, no labels) + `metadata.json` with hashes. The script refuses to overwrite existing external splits.
+- `tests/test_external.py`: 8 unit tests + structural anti-leakage tests (hashes, no labels, zero code overlap with every A partition and across sites, low-power flag consistent).
+- Documented in `data/README.md`.
+**Decisions (and why):**
+- B/C/D are a frozen external test set: no training, tuning, normalisation or bin selection with them. Only label counts were inspected (to assess statistical power), as requested by Alfredo.
+- No patient_no in B/C/D: no grouping possible; uncertainty will be a spectrum-level bootstrap (may underestimate variance).
+- Training source for cross-hospital = A `holdout_train` (keeps A's internal test untouched for the in-distribution comparison).
+- S. aureus/Oxacillin is not available at D: DRIAMS-D has no oxacillin, cefoxitin or cefoxitin-screen results for S. aureus. Not replaced by a proxy (would be a new labelling rule; needs team decision).
+**Results / numbers (with config and seed):** labelled spectra with a binned file, R / S:
+- S. aureus/Oxacillin: B 21/325 (LOW POWER), C 41/697, D not available.
+- E. coli/Ceftriaxone: B 45/168, C 151/765, D 198/1796.
+- K. pneumoniae/Ceftriaxone: B 18/134 (LOW POWER), C 55/311, D 123/2028.
+- Observation (labels only): MRSA prevalence at B/C (~6%) is much lower than at A (~19%), i.e. label shift across hospitals; relevant for AUPRC and calibration in M4/M5.
+**Problems / open questions:**
+- C S. aureus has 41 R: above the threshold but still wide intervals.
+- No patient grouping at B/C/D.
+**Files, branches and PRs touched:**
+- Branch `feat/m4-external-splits` (stacked on `feat/m2-eval-pipeline`): `src/amr_maldi/external.py`, `scripts/generate_external_splits.py`, `tests/test_external.py`, `data/splits/*/external/`, `data/README.md`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- Equal-effort hyperparameter tuning for the baselines (M2), then M3 methods, then M4 development runs.
