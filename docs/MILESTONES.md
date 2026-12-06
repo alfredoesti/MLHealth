@@ -8,8 +8,9 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 - **In progress:** stacked PRs: evaluation pipeline (#3), external test sets (#4), equal-effort tuning (#5), M3 methods (#6), M4 temporal development + gated final evaluation (branch `feat/m4-generalisation`); retarget to `main` once M1 is merged
 - **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3 -> #4 -> #5 -> #6 -> M4 PR; (2) settle the pending decisions below; (3) only with Alfredo's explicit go-ahead: `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation` and `--mode external`; (4) M5 calibration/abstention on CV predictions; (5) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Tuned baselines: `python -m amr_maldi.run --config configs/baseline_tuned.yaml` (outputs in `results/baseline_tuned/`).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
-- **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable — currently none available either).
-- **Last updated:** 2026-12-01 · Alfredo
+- **Fixes on branch `fix/patient-grouping-and-predictions` (2026-12-06, not yet run on data):** splits group by numeric patient base across years + seeded StratifiedGroupKFold; INTRINSIC_RESISTANCE corrected; per-sample predictions saved by every runner; Weis 2022 comparison script. **The committed splits must be regenerated and M2/M3/M4-dev rerun** (logbook Session 11).
+- **Blockers / pending decisions:** team agreement to regenerate the splits; S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable — currently none available either).
+- **Last updated:** 2026-12-06 · Javier
 
 ---
 
@@ -31,7 +32,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## M2 · Evaluation pipeline and reproduced baseline
 - [x] Shared evaluation (AUROC, AUPRC, sens@spec, ECE, Brier, mean +- std) — `evaluation.py` + `run.py`, CV folds inside holdout_train only
 - [x] LR, LightGBM and MLP on binned spectra for the 3 pairs, with equal-effort nested tuning (`configs/baseline_tuned.yaml`, 8 random configurations per method, selection by inner AUPRC). LightGBM best: AUROC 0.865 / 0.875 / 0.795 (S. aureus / E. coli / K. pneumoniae)
-- [ ] Comparison with Weis 2022; if not reproducible, a documented explanation
+- [ ] Comparison with Weis 2022; if not reproducible, a documented explanation — script ready (`scripts/weis_comparison.py`, reference in `configs/weis2022_reference.yaml`), to run after the rerun
 **Done when:** a `results/baseline_tuned/` table regenerates with a single command (`python -m amr_maldi.run --config configs/baseline_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M3 · Additional methods (>=2)

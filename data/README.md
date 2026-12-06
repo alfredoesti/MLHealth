@@ -33,7 +33,7 @@ data/splits/
     metadata.json          # Generation metadata and SHA-256 hashes
 ```
 
-Each CSV contains four columns: `code` (spectrum UUID), `group` (patient_no),
+Each CSV contains four columns: `code` (spectrum UUID), `group` (patient key; see below),
 `label` (0.0 or 1.0), `year`.
 
 ### How splits were generated
@@ -41,9 +41,11 @@ Each CSV contains four columns: `code` (spectrum UUID), `group` (patient_no),
 1. Load all strat CSVs for 2015–2018 from MLSALUD_DATA_DIR.
 2. Filter to exact species match (no MIX! prefix rows).
 3. Apply label rules: R=1, S=0, I→1, discard `-`/NaN/mixed patterns.
-4. Use `patient_no` as group key (format `{num}_{year}_{species}`).
+4. Group key = numeric patient base of `patient_no` (`splits.patient_base`; `patient_no`
+   has the format `{num}_{year}_{species}`, so the year is stripped).
 5. `stratified_group_holdout(test_size=0.2, seed=42)` — groups as a whole.
-6. `group_cv_on_train(n_splits=5)` on the 80 % train portion.
+6. `stratified_group_cv_on_train(n_splits=5, seed=42)` (seeded StratifiedGroupKFold)
+   on the 80 % train portion.
 7. `temporal_split(test_year=2018)` — train 2015–2017, test 2018, patients removed from train if they appear in 2018.
 
 ### Pairs generated
@@ -56,17 +58,19 @@ Each CSV contains four columns: `code` (spectrum UUID), `group` (patient_no),
 
 Exact counts are in each `metadata.json`.
 
-### Residual leakage note
+### Cross-year patients (fixed in code, splits pending regeneration)
 
-`patient_no` already encodes year+species (`{num}_{year}_{species}`), making it a
-de-facto composite key. The same underlying real patient appearing in both 2016 and
-2017 would have two different `patient_no` values and could land in different CV folds.
+`patient_no` encodes year+species (`{num}_{year}_{species}`). The splits committed on
+2026-11-28 used the full `patient_no` as group key, so the same patient seen in two
+years had two keys and could be in train and test at the same time (holdout train/test
+share 47 / 29 / 40 numeric bases for E. coli / K. pneumoniae / S. aureus). The same
+applies to the temporal split: a patient seen in 2016 and again in 2018 stayed in train
+(66 / 45 / 72 shared bases between temporal train and the 2018 test).
 
-For the **temporal split**, this risk is absent: the year is embedded in the key,
-so a 2016 patient_no can never appear in the 2018 test set.
-
-This is documented as DEFAULT – pending team validation.
-See `tests/test_splits_real.py::test_residual_leakage_risk_documented`.
+`scripts/generate_splits.py` now groups by the numeric base. The committed CSVs must
+be regenerated with DRIAMS data (`python scripts/generate_splits.py`) and every CV
+result rerun. Until then `tests/test_splits_real.py::test_zero_patient_base_overlap`
+reports them as xfail; after regeneration it enforces zero overlap.
 
 ### Hospital split
 

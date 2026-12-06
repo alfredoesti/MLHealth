@@ -342,3 +342,27 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m4-generalisation` (stacked on `feat/m3-cnn-pike`): `src/amr_maldi/{evaluation,tuning,generalisation,final_eval}.py`, `scripts/final_evaluation.py`, `configs/m4_{temporal_dev,final}.yaml`, `tests/test_m4.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - Team review of the stacked PRs; then, only with Alfredo's go-ahead, `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation` (and `--mode external`). Meanwhile M5 (calibration/abstention) can start on CV predictions.
+
+---
+
+### 2026-12-06 · Javier · Session 11 · Milestone(s): M1, M2, M5 (fixes before rerunning)
+**Session goal:** Fix the issues found in the review of `feat/m4-generalisation` that can be developed without DRIAMS data: cross-year patient leakage, intrinsic resistance list, per-sample predictions, stratified seeded CV, comparison with Weis 2022.
+**What was done:**
+- `splits.py`: `patient_base()` (numeric base of `patient_no`) and `stratified_group_cv_on_train()` (seeded `StratifiedGroupKFold`, global indices). Existing functions unchanged.
+- `scripts/generate_splits.py`: groups by `patient_base`, CV folds with `stratified_group_cv_on_train(seed=42)`; metadata `group_def` updated. New end-to-end test on a synthetic id table with patients across years (`tests/test_generate_splits.py`).
+- `tests/test_splits_real.py::test_zero_patient_base_overlap`: xfail on the current splits (old grouping), enforced once they are regenerated.
+- `labels.py`: `INTRINSIC_RESISTANCE` rebuilt from EUCAST expected resistant phenotypes. Removed E. coli / ampicillin (not intrinsic); added K. pneumoniae / ampicillin(-amoxicillin), ticarcillin and a few others. The three project pairs are not affected (test).
+- Per-sample predictions: `cross_validate` and `tune_and_cross_validate` can return out-of-fold predictions; `run.py` writes `cv_predictions.csv` (species, drug, model, code, group, year, fold, y_true, y_prob). `generalisation.py` writes `temporal_dev_predictions.csv`; `final_eval.py` / `scripts/final_evaluation.py` write `final_<mode>_predictions.csv` (still gated).
+- `configs/weis2022_reference.yaml` + `src/amr_maldi/weis_comparison.py` + `scripts/weis_comparison.py`: comparison table ours vs Weis 2022 (AUROC/AUPRC mean +- std, diff, training prevalence), CSV + Markdown.
+**Decisions (and why):**
+- Group by numeric patient base (conservative): if two `patient_no` with the same base are the same person, not grouping them leaks; if they are not, grouping only costs a little randomness. Assumes the base is a patient identifier within DRIAMS-A; to be confirmed against the DRIAMS documentation.
+- The hold-out test stays a seeded, stratified, patient-grouped 80/20 split (`stratified_group_holdout`, seed 42), matching Weis et al. (80/20 stratified by class and patient case).
+- Weis reference values are those of the bioRxiv v2 preprint (Fig. 2/main text), consistent with the abstract of the published article (0.80 / 0.74 / 0.74); flagged to double-check against the published Fig. 2 before the poster.
+**Results / numbers (with config and seed):**
+- None with real data (DRIAMS not available on this machine). `make check` green (185 passed, 3 xfailed). Committed splits (group column only): 47 / 29 / 40 numeric patient bases shared between holdout train and test, and 66 / 45 / 72 between temporal train and the 2018 test (E. coli / K. pneumoniae / S. aureus).
+**Problems / open questions:**
+- The committed splits and every result in Sessions 7-10 use the old grouping. They must be regenerated and rerun (team agreement required, see CONTRIBUTING.md).
+**Files, branches and PRs touched:**
+- Branch `fix/patient-grouping-and-predictions` (from `feat/m4-generalisation`), not pushed.
+**Concrete next step:**
+- With DRIAMS data: `python scripts/generate_splits.py` and `python scripts/generate_external_splits.py` if needed; `make check` (the xfail must turn into a pass); rerun `configs/baseline_tuned.yaml`, `configs/m3_tuned.yaml`, `configs/m4_temporal_dev.yaml`; then `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv`.
