@@ -452,3 +452,34 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m6-interpretability` (from `feat/m4-adaptation`).
 **Concrete next step:**
 - With DRIAMS: see "Exact next step" in MILESTONES.md for the full order of commands.
+
+---
+
+### 2026-12-06 · Alfredo · Session 16 · Milestone(s): M1 (splits regenerated with patient-base grouping)
+**Session goal:** Merge the stacked PRs #1-#7, review Javier's fixes (Sessions 11-15), measure the patient-base assumption on the real id tables, and regenerate the frozen splits with the new grouping.
+**What was done:**
+- PRs #1-#7 merged into `main` in order with merge commits (each retargeted to `main`, CI rerun and green before merging). Authorised explicitly by Alfredo.
+- Reviewed the diff `feat/m4-generalisation..feat/m6-interpretability` (splits, labels, run/tuning/evaluation/generalisation/final_eval, budget, trust/adaptation/interpret_run gating). No blocking error found; notes below.
+- Measured `patient_no` on `DRIAMS-A/id/{2015..2018}/*_strat.csv` (111,257 rows).
+- `make check` equivalent (`ruff check .`, `ruff format --check .`, `pytest -q`; `make` is not installed on this Windows machine) with `MLSALUD_DATA_DIR=D:\DRIAMS`, `OMP_NUM_THREADS=1` before regenerating: 226 passed, 3 xfailed.
+- `python scripts/generate_splits.py` (seed 42) on branch `fix/regenerate-splits-patient-base` (from `feat/m6-interpretability`). Only the 45 A-split files changed; `external/` untouched (`generate_external_splits.py` not run, as agreed; the external test sets do not depend on the A grouping). `data/README.md` updated with exact counts.
+**Decisions (and why):**
+- Regenerate now: Alfredo agreed and Javier's code was ready; the measurements below support the patient-base grouping.
+- Resistant counts of the test partitions are not reported: their CSVs carry no labels and reading labels from the id tables for test codes would be looking at the test set.
+**Results / numbers (with config and seed):**
+- id tables: 0 NaN `patient_no`; 27,604 rows (25%) are `nan_{year}_{species}` (no patient number), but **none of them is in the three labelled pairs**. 0 rows whose year in `patient_no` differs from the file year; 0 rows whose species in `patient_no` differs from the species column. Bases are integers 1-37,325 without leading zeros.
+- Bases in more than one year: 2,858 / 20,871 overall (13.7%); S. aureus 155 (6.4% of bases, 19.9% of spectra), E. coli 159 (6.1%, 15.6%), K. pneumoniae 88 (6.0%, 18.7%). Most overlaps are between adjacent years (S. aureus 2016-2017: 86, 2017-2018: 73).
+- Same base with different species: 8,787 bases (42%); 8,864 (year, base) pairs have more than one species in the same year. Plausible (one patient, several isolates), and irrelevant for single-pair models because grouping is applied within one pair.
+- Plausibility of "same base = same patient": among labelled bases seen in consecutive years, the resistance label agrees in 94.6% / 89.0% / 94.8% (S. aureus / E. coli / K. pneumoniae) vs 57.2% / 53.4% / 57.6% under a shuffled null; P(R later | R earlier) = 0.89 / 0.87 / 0.90 vs prevalence 0.20 / 0.20 / 0.12. Strong evidence that most cross-year bases are the same patient (or strain). Because bases live in a bounded range (1-37,325), a minority of chance collisions cannot be ruled out; grouping them only costs a little randomness.
+- New splits (spectra / patients / resistant): S. aureus holdout_train 3011 / 1355 / 572, temporal_train 2275 / 1107 / 475, holdout_test 779 / 338, temporal_test 1204 / 586; E. coli 3941 / 1836 / 860, 3366 / 1585 / 742, 1020 / 459, 1386 / 710; K. pneumoniae 2320 / 1058 / 365, 1929 / 916 / 297, 540 / 265, 775 / 407. CV validation folds: 602-603 / 786-791 / 463-465 spectra, prevalence within +-0.002 across folds.
+- Versus the old splits, temporal_train lost 311 / 209 / 156 spectra (S. aureus / E. coli / K. pneumoniae): patients who come back in 2018 are now dropped from training.
+- sha256 of metadata.json: S. aureus `d85746ccff1a766635041c4842265e19f37c8431493c3688f517c12c4cf92cf4`, E. coli `47ca4452ff59c049ff701a76b0fc37fa05c04db27681db58da08705b84a07a6f`, K. pneumoniae `5f1d8a9e6423335df6b72da22f9788e348e4860d3d04d90aed4c254e22d22dbd`.
+- After regeneration `tests/test_splits_real.py::test_zero_patient_base_overlap` passes for the three pairs (was xfail).
+**Problems / open questions:**
+- `patient_base` falls back to the raw string when there is no number, so all `nan_{year}_{species}` rows of a species-year would become one big group. No effect on the three pairs (0 such rows) but it matters for any new pair or multi-task (M7): those rows should be dropped or treated as one group per spectrum.
+- Every result in Sessions 7-10 (and anything in `results/`) used the old splits; M2/M3/M4-dev must be rerun before comparing.
+- `stratified_group_holdout` assigns a group by `round(mean label)`; a group with exactly 50% R rounds to S (banker's rounding). Minor, pre-existing.
+**Files, branches and PRs touched:**
+- `main` (merges of PRs #1-#7). Branch `fix/regenerate-splits-patient-base`: `data/splits/*/` (45 files), `data/README.md`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- Rerun the development chain on the new splits (`scripts/run_dev_chain.ps1`): baseline_tuned, m3_tuned, m4_temporal_dev, trust, adaptation (temporal), interpret_run.

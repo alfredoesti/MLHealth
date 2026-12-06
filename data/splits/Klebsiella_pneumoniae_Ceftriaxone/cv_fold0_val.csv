@@ -1,458 +1,465 @@
 code,group,year,label
-130e699a-885c-4bd4-81d6-e64a04fb9d84,24294_2015_Klebsiella pneumoniae,2015,1.0
-1a61fd8e-df75-41e0-84ec-efd465351828,29684_2015_Klebsiella pneumoniae,2015,1.0
-22f74b39-7fe8-426a-b1d3-b3f181016b97,24377_2015_Klebsiella pneumoniae,2015,0.0
-240545db-4a4e-4cca-aa88-c5016389d2d4,29684_2015_Klebsiella pneumoniae,2015,1.0
-65b284af-8bb7-426c-9033-dd716c05316b,24377_2015_Klebsiella pneumoniae,2015,0.0
-7d6292b7-bf58-42fa-8f2a-e6c6688da8d4,15484_2015_Klebsiella pneumoniae,2015,0.0
-85c2ad18-9f92-4f3b-85d5-2b7c3ce931a2,24377_2015_Klebsiella pneumoniae,2015,0.0
-94945229-059b-47a9-ab4f-33560ac3383b,29118_2015_Klebsiella pneumoniae,2015,1.0
-bf21dd92-ea17-40c2-b803-23b31eba85b5,24377_2015_Klebsiella pneumoniae,2015,0.0
-ebe69e4e-48cf-44e9-b749-829fb4df05d1,15484_2015_Klebsiella pneumoniae,2015,0.0
-f6efdaa4-7818-4632-ae23-8815cd94f1da,24377_2015_Klebsiella pneumoniae,2015,0.0
-029c435e-8a8a-40ea-8c9d-0a89d7c60b25,13502_2016_Klebsiella pneumoniae,2016,0.0
-02ce0c81-fdee-46d6-a6b1-6b26fe717851,28212_2016_Klebsiella pneumoniae,2016,0.0
-04799d35-3076-4565-967c-d770b0f935e3,16409_2016_Klebsiella pneumoniae,2016,0.0
-054d680b-9d9b-438a-9fa4-1fe19bb33b4a,31271_2016_Klebsiella pneumoniae,2016,0.0
-05771c8b-094c-454d-bf7f-6e682e3a8702,11033_2016_Klebsiella pneumoniae,2016,0.0
-09059d8e-64e7-45e4-8b08-94a2b7bc33ba,12351_2016_Klebsiella pneumoniae,2016,0.0
-0b815cca-09b7-443d-8652-7c28b600f80c,10053_2016_Klebsiella pneumoniae,2016,0.0
-10090ede-c4d4-414d-b304-b604642554c0,3246_2016_Klebsiella pneumoniae,2016,0.0
-1520b35c-7088-415c-8328-f3fcbaf1995b,1379_2016_Klebsiella pneumoniae,2016,0.0
-18aca8d6-c141-4437-9716-abcee2e85482,6338_2016_Klebsiella pneumoniae,2016,0.0
-1b84fced-2b86-4c15-9dc1-734ed15c8fb0,1508_2016_Klebsiella pneumoniae,2016,0.0
-1b86e7a1-bf9f-4105-8f27-d9689d3f4876,29464_2016_Klebsiella pneumoniae,2016,0.0
-1d971d01-5239-468a-a92d-89406bf3f8c9,1486_2016_Klebsiella pneumoniae,2016,0.0
-2204b835-970b-4520-8b21-7b92d06fa971,10637_2016_Klebsiella pneumoniae,2016,0.0
-25fa45d8-a600-470d-a830-99b1248808b7,6887_2016_Klebsiella pneumoniae,2016,0.0
-291423dc-4269-4e47-8161-8d432a3fc823,33222_2016_Klebsiella pneumoniae,2016,1.0
-2917e6bd-7403-4830-be25-6d8a245eac5a,1054_2016_Klebsiella pneumoniae,2016,0.0
-2a27e1f9-df06-484f-a13c-958024b1c501,28212_2016_Klebsiella pneumoniae,2016,0.0
-2b4d450e-e88e-4f70-bdb1-71c18affa184,31237_2016_Klebsiella pneumoniae,2016,0.0
-2b6d6bdd-47ce-40fa-9185-0bc9b4d25409,7646_2016_Klebsiella pneumoniae,2016,0.0
-2b72cdfc-777b-4462-8bd4-4e8cb9d6e580,7996_2016_Klebsiella pneumoniae,2016,0.0
-2e89917a-b03d-4a53-8409-c0239f6576bf,11159_2016_Klebsiella pneumoniae,2016,0.0
-3128d4cf-c5c9-4aaa-a23a-21f0d99b5e75,6923_2016_Klebsiella pneumoniae,2016,1.0
-3170a0bc-a562-4739-b439-f0d51e74aca1,29464_2016_Klebsiella pneumoniae,2016,0.0
-3434cf70-0b9a-457a-9a6e-617e46fdc2e0,29464_2016_Klebsiella pneumoniae,2016,0.0
-345def8e-586b-47eb-a71d-7a27f0efed4e,10637_2016_Klebsiella pneumoniae,2016,0.0
-376d1d38-1e8b-4e6f-ae07-3cb204a635f0,6338_2016_Klebsiella pneumoniae,2016,0.0
-38e5af68-f7b0-41b4-8394-d4bd781b9a12,11432_2016_Klebsiella pneumoniae,2016,0.0
-3af36205-40eb-4c83-a4c6-aa60cac38f91,10637_2016_Klebsiella pneumoniae,2016,0.0
-3ceae932-c5bf-46ec-b5c4-f7a79cd6e2a1,21701_2016_Klebsiella pneumoniae,2016,0.0
-3ddfafb7-b41e-4bbf-a376-db14a29bdcba,10637_2016_Klebsiella pneumoniae,2016,0.0
-47f6088f-8b19-4f1f-9055-facf4268f3ba,9399_2016_Klebsiella pneumoniae,2016,0.0
-4a1f1fad-659b-4d44-892b-5bf2d7a21120,28212_2016_Klebsiella pneumoniae,2016,0.0
-4aeb27c9-401b-43a1-a5a5-4fe8e4ddc8e9,12414_2016_Klebsiella pneumoniae,2016,1.0
-4dd77320-593b-4012-9e67-c04c473e6a73,1451_2016_Klebsiella pneumoniae,2016,0.0
-50dc591e-4566-4b04-ac55-57a748539e41,12414_2016_Klebsiella pneumoniae,2016,1.0
-512177d2-ac02-4fb3-a9c9-ce592b9f6d6c,10637_2016_Klebsiella pneumoniae,2016,0.0
-55937782-ac68-4858-a10c-f19a16fcfd45,6887_2016_Klebsiella pneumoniae,2016,0.0
-5885650f-a933-4af3-b992-a94c3bdeb307,8957_2016_Klebsiella pneumoniae,2016,0.0
-58a2b864-de5b-49a2-a54c-0b494b03feed,32947_2016_Klebsiella pneumoniae,2016,0.0
-59ee097c-1198-4b0d-8efa-fb52eb6b4142,7646_2016_Klebsiella pneumoniae,2016,0.0
-5da7a039-2776-4d31-b203-daa7ea34df5d,9399_2016_Klebsiella pneumoniae,2016,0.0
-5e219740-f539-455e-8d1c-c489decc4dec,10053_2016_Klebsiella pneumoniae,2016,0.0
-61e453b9-b58c-4f67-8c98-307d3ac41ab2,13572_2016_Klebsiella pneumoniae,2016,1.0
-666d2f4d-f32a-41c1-a852-8dd0e87ae27d,32947_2016_Klebsiella pneumoniae,2016,0.0
-6d93bbee-1789-48ff-8828-6661f8ab8951,29464_2016_Klebsiella pneumoniae,2016,0.0
-6dd05572-dc20-4187-948e-a0dfc525c50d,29479_2016_Klebsiella pneumoniae,2016,0.0
-6eb743f3-6e4e-4dd4-ad45-e523d2c54098,33009_2016_Klebsiella pneumoniae,2016,0.0
-6ef23c83-eb42-450b-9a5b-91e1e4f5e561,3246_2016_Klebsiella pneumoniae,2016,0.0
-70719c9b-8a57-4e77-b781-135d4917cfe6,6923_2016_Klebsiella pneumoniae,2016,1.0
-7442f991-9aa6-49c2-bb81-adf05a36ce8d,1054_2016_Klebsiella pneumoniae,2016,0.0
-74ecaaa8-08ed-4efe-8ebb-6b7d646d9f36,2429_2016_Klebsiella pneumoniae,2016,0.0
-76f2c90d-73b1-4bff-bcab-dce61a5ac7b6,32947_2016_Klebsiella pneumoniae,2016,0.0
-77374774-79c0-4ec6-98d9-66f6deb765d3,28212_2016_Klebsiella pneumoniae,2016,0.0
-788b9ab2-f3fb-456c-9902-ad5a224997ea,8237_2016_Klebsiella pneumoniae,2016,1.0
-857b3499-6f6d-477b-abaa-400de76313e4,2429_2016_Klebsiella pneumoniae,2016,0.0
-877349b2-3681-4457-8028-c6d4de24b1e0,6923_2016_Klebsiella pneumoniae,2016,1.0
-88522722-2db0-4fc0-b70e-67d879289f50,7672_2016_Klebsiella pneumoniae,2016,0.0
-8b56cc6e-fd4e-4644-b65b-307a05911da5,13261_2016_Klebsiella pneumoniae,2016,0.0
-8bcd26e1-5f36-4786-9bc4-4ed393e9140c,7996_2016_Klebsiella pneumoniae,2016,0.0
-8c69631f-94d2-4f23-949b-1aafb4294192,2177_2016_Klebsiella pneumoniae,2016,1.0
-8c79ed40-2036-4dc5-9d82-edd40da3be8e,32736_2016_Klebsiella pneumoniae,2016,0.0
-8cec36a1-13f6-4433-a7ae-d9d4b4cecc8b,32947_2016_Klebsiella pneumoniae,2016,0.0
-8d67eb3d-4643-41b4-b795-16fef4db41b6,23472_2016_Klebsiella pneumoniae,2016,0.0
-8eb9795b-f347-4d5a-933d-e63689370fa0,8957_2016_Klebsiella pneumoniae,2016,0.0
-8faacbe0-dc7f-4f79-8385-229b8a7dbf89,12962_2016_Klebsiella pneumoniae,2016,0.0
-8fbfd89d-ac6e-4fb6-8191-75f0bb313e26,30179_2016_Klebsiella pneumoniae,2016,0.0
-920dcdea-61db-481b-9bac-b63acd9ff9a9,1568_2016_Klebsiella pneumoniae,2016,0.0
-93035bab-c391-4681-bad5-77f674828b14,12351_2016_Klebsiella pneumoniae,2016,0.0
-93827016-42f7-4609-945b-a0c398f89853,8237_2016_Klebsiella pneumoniae,2016,1.0
-944f4215-5e9c-42da-92c2-4a32dfc20838,19127_2016_Klebsiella pneumoniae,2016,0.0
-94b8f925-3622-492d-aed2-0c0d2ff4fa0d,13468_2016_Klebsiella pneumoniae,2016,0.0
-9593c97f-7140-4464-b148-141bd5ea6c2e,13468_2016_Klebsiella pneumoniae,2016,0.0
-97fa212e-600f-49a2-b7fb-d0c775edc8c4,7646_2016_Klebsiella pneumoniae,2016,0.0
-99e15b7d-bf54-4ad5-974c-e61504611293,2552_2016_Klebsiella pneumoniae,2016,0.0
-9ae4bb7d-21b7-401d-b078-8f04d96c1ef6,29464_2016_Klebsiella pneumoniae,2016,0.0
-9b4462c9-183e-4310-a70b-19d6f75f48f2,14259_2016_Klebsiella pneumoniae,2016,0.0
-9b7b3368-7c04-46e9-b1d0-60d3cb170191,28212_2016_Klebsiella pneumoniae,2016,0.0
-9c772e70-dc96-4796-914c-8bf8c5200070,13468_2016_Klebsiella pneumoniae,2016,0.0
-9d51b9bd-a0e9-4912-b9ee-12a08abdf2b0,2177_2016_Klebsiella pneumoniae,2016,1.0
-a3471197-d14a-4937-84f3-31cd234bdd8a,12032_2016_Klebsiella pneumoniae,2016,0.0
-a65eadcc-74b3-4c75-88af-ea3b74e026f4,11159_2016_Klebsiella pneumoniae,2016,0.0
-a70f16f4-007f-4bc7-91b1-5bd57a13eea5,256_2016_Klebsiella pneumoniae,2016,0.0
-a801517c-904a-4b86-8c87-4510ebca2855,33009_2016_Klebsiella pneumoniae,2016,0.0
-ab260a00-4224-463f-abee-b4b79371beb7,21479_2016_Klebsiella pneumoniae,2016,0.0
-ab27ed09-c393-4ee9-b830-3257d7f865ff,7646_2016_Klebsiella pneumoniae,2016,0.0
-afa35446-75ea-4779-9a59-37b46575517a,30629_2016_Klebsiella pneumoniae,2016,0.0
-b137dae2-e945-4cfd-99ec-d8ffc0cbc238,12414_2016_Klebsiella pneumoniae,2016,1.0
-b1def1ee-d306-4c37-980d-7dd6302695fa,2036_2016_Klebsiella pneumoniae,2016,0.0
-b2db54f9-551f-45b9-ae83-b83638bae99d,1486_2016_Klebsiella pneumoniae,2016,0.0
-b3bb6ef8-9473-4f29-b293-6d71acf0f1f9,28212_2016_Klebsiella pneumoniae,2016,0.0
-b6030c54-398b-40fb-bcf1-88f21bac3481,29464_2016_Klebsiella pneumoniae,2016,1.0
-b6b60cd0-546f-42a3-a1a6-dd2a7817fd29,10637_2016_Klebsiella pneumoniae,2016,0.0
-b76322b5-7aa6-46ec-a7c8-30832b75dd54,2036_2016_Klebsiella pneumoniae,2016,0.0
-bd4814bb-d099-4218-847e-1306eb40141c,13502_2016_Klebsiella pneumoniae,2016,0.0
-bdee3e7c-6165-4c05-8e66-3574784fff60,1401_2016_Klebsiella pneumoniae,2016,0.0
-c031ee53-bfc1-4d0b-bf16-7fe00da8b7dc,32736_2016_Klebsiella pneumoniae,2016,0.0
-c04c6df9-7bef-4072-a4b0-0f688f9531c0,13502_2016_Klebsiella pneumoniae,2016,0.0
-c0c41c6b-4cd5-4f0d-a94e-50a9e63b3cb7,21701_2016_Klebsiella pneumoniae,2016,0.0
-c4ef3470-66c7-42ee-b37c-3c765f648f07,30179_2016_Klebsiella pneumoniae,2016,0.0
-cbef2e9c-3802-428b-92ae-c2953c7bc797,12414_2016_Klebsiella pneumoniae,2016,1.0
-cc103c8a-d867-4339-8094-94b701d24791,25166_2016_Klebsiella pneumoniae,2016,0.0
-ce232e2d-7aa6-46ba-a1dd-9c7c5f68617f,13468_2016_Klebsiella pneumoniae,2016,0.0
-d0176b37-f9ae-4cd4-866f-fc33620132c5,29464_2016_Klebsiella pneumoniae,2016,0.0
-d01c0505-7971-49f8-b097-8c7fc992bc37,32462_2016_Klebsiella pneumoniae,2016,0.0
-d4192e12-bdc2-4819-8a60-02b98a6e23c0,32186_2016_Klebsiella pneumoniae,2016,1.0
-d60da768-e325-41a2-973b-2e708a244920,6923_2016_Klebsiella pneumoniae,2016,1.0
-d7486d50-56df-486e-b2a8-a143a032682a,27057_2016_Klebsiella pneumoniae,2016,0.0
-da191bfd-617e-4734-aa5a-9befb8ee7728,14259_2016_Klebsiella pneumoniae,2016,0.0
-dbdeb1e4-317d-4f12-b92c-6fc8b323f202,13572_2016_Klebsiella pneumoniae,2016,1.0
-dbe2ee4c-0b25-4d9d-95e7-cd166da53f9a,31271_2016_Klebsiella pneumoniae,2016,0.0
-dfc1a0af-6082-43dd-892c-1e6c10a428bd,29464_2016_Klebsiella pneumoniae,2016,1.0
-e058ac74-671a-4c3d-a8ee-66a86030d9fc,6592_2016_Klebsiella pneumoniae,2016,0.0
-e0e7245e-8b42-4185-b83f-d4fd8c748fb7,9134_2016_Klebsiella pneumoniae,2016,0.0
-e48a1000-10ed-49f8-b54b-bfe650f586c3,28212_2016_Klebsiella pneumoniae,2016,0.0
-e5913043-dbdc-4102-b2fb-53be5e843787,11159_2016_Klebsiella pneumoniae,2016,0.0
-e5b6c413-b86f-4d11-a34c-8caecd4bd926,13244_2016_Klebsiella pneumoniae,2016,1.0
-ea97a6de-659f-40c3-88a1-98b800261d94,11159_2016_Klebsiella pneumoniae,2016,0.0
-ee7f01c9-c367-4e98-8f66-e97da74d916c,33009_2016_Klebsiella pneumoniae,2016,0.0
-eec0bb08-a9ca-452e-9899-5799547d7397,13261_2016_Klebsiella pneumoniae,2016,0.0
-ef051bd3-1277-4139-b9d8-cff1dbdca331,16409_2016_Klebsiella pneumoniae,2016,0.0
-ef2175ed-9fc8-44d4-9f1e-042ffd348fcb,25166_2016_Klebsiella pneumoniae,2016,0.0
-f19802ff-fd9e-4ff8-bed8-65dd010f055e,21783_2016_Klebsiella pneumoniae,2016,0.0
-f62e79ad-ecfe-4fd9-a51a-76207f1a08c4,6923_2016_Klebsiella pneumoniae,2016,1.0
-f85843e9-573c-4175-8f62-aa9f792d0eba,21701_2016_Klebsiella pneumoniae,2016,0.0
-fa6976af-4778-4a54-a1ca-2918340738d8,9372_2016_Klebsiella pneumoniae,2016,0.0
-fd5a8ddf-7d60-404d-a353-2dc4dab92d3d,10637_2016_Klebsiella pneumoniae,2016,0.0
-fee4e71f-a42e-4e1b-89ef-ff081d7e8580,11586_2016_Klebsiella pneumoniae,2016,0.0
-007893a6-6ff9-4fe9-9b4b-d65fb4f181ca_MALDI2,23182_2017_Klebsiella pneumoniae,2017,0.0
-03ce4326-fad1-46e5-9856-76347113009c_MALDI1,18253_2017_Klebsiella pneumoniae,2017,0.0
-04919d6f-a27e-4d76-9031-afd21d7b3a85_MALDI1,2288_2017_Klebsiella pneumoniae,2017,1.0
-055db93d-74ee-4ce1-920e-102dcf73132c_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-057bee36-2b8e-4a59-a4e1-a222ddc4dc0b_MALDI1,9227_2017_Klebsiella pneumoniae,2017,0.0
-05d85001-dff6-4fba-a694-1edfa0f0950c_MALDI1,3745_2017_Klebsiella pneumoniae,2017,0.0
-06f414cd-73d2-494b-94fe-f7380fde1702_MALDI2,34475_2017_Klebsiella pneumoniae,2017,0.0
-083eda11-d500-4af3-a8aa-3c91c294c8fa_MALDI1,6266_2017_Klebsiella pneumoniae,2017,0.0
-08cb2e1e-6dce-4442-a1ee-22b61aa34117_MALDI1,8323_2017_Klebsiella pneumoniae,2017,0.0
-0a8df99f-4c01-4905-8748-3796f85e4513_MALDI1,4153_2017_Klebsiella pneumoniae,2017,0.0
-122981f0-f1e5-4e78-8b9c-cf1a90c6a076_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-13fafda8-36ee-4832-84b8-b57b0b9dda99_MALDI1,2793_2017_Klebsiella pneumoniae,2017,0.0
-148f79d8-5473-4719-beee-1d2daeb3af87_MALDI1,1354_2017_Klebsiella pneumoniae,2017,1.0
-15356886-9637-4143-9e17-7e0188c5cbe2_MALDI1,22213_2017_Klebsiella pneumoniae,2017,0.0
-15ffa0e6-f0f5-4899-89ea-b05b0c7c71af_MALDI2,1354_2017_Klebsiella pneumoniae,2017,1.0
-1b48e54b-a507-44c5-95b3-1596cacfa985_MALDI1,16162_2017_Klebsiella pneumoniae,2017,0.0
-204438ec-48e6-46de-bcae-dd41c11a61ff_MALDI1,14259_2017_Klebsiella pneumoniae,2017,0.0
-21831a01-c393-4aaa-8359-326209b7888b_MALDI1,1354_2017_Klebsiella pneumoniae,2017,1.0
-219b9843-6820-41b3-a676-205651bd9e71_MALDI2,11839_2017_Klebsiella pneumoniae,2017,0.0
-22ebaebf-4983-43ea-bdb8-0de94f3f4afa_MALDI2,1354_2017_Klebsiella pneumoniae,2017,1.0
-23560100-eeca-4646-a4e7-85b28c5c609d_MALDI1,29448_2017_Klebsiella pneumoniae,2017,0.0
-23969d76-5892-4de0-b6b6-9df2990dcf9e_MALDI1,24429_2017_Klebsiella pneumoniae,2017,0.0
-256e05a4-e8a0-44c3-8ad4-df7bea04e35f_MALDI1,10481_2017_Klebsiella pneumoniae,2017,0.0
-25bc8f53-777e-4b6b-8b28-7fdcadb6234d_MALDI1,25709_2017_Klebsiella pneumoniae,2017,0.0
-2806eb2e-0a69-43f4-b93a-d5412ddd2ab0_MALDI2,4428_2017_Klebsiella pneumoniae,2017,0.0
-2822c9a9-cbce-4d3e-92a3-a1c459cf6c6d_MALDI1,7301_2017_Klebsiella pneumoniae,2017,0.0
-28f55b8c-0f9b-4c17-9e9c-7767ba96d923_MALDI1,8768_2017_Klebsiella pneumoniae,2017,0.0
-2940346a-ee34-4a52-8696-603729e804ca_MALDI1,11846_2017_Klebsiella pneumoniae,2017,0.0
-2b26cb93-934a-468c-ba65-17047770ff25_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-2cedeae5-80f6-4c60-9fdb-280be72d2c40_MALDI1,24692_2017_Klebsiella pneumoniae,2017,0.0
-2fff1872-7c2f-4d13-a3ea-2ce430b2ce7a_MALDI1,298_2017_Klebsiella pneumoniae,2017,0.0
-30b47886-520d-482f-b562-f421ac7c4ba1_MALDI1,24429_2017_Klebsiella pneumoniae,2017,0.0
-34a85693-38dc-4916-a435-9d45e95438a4_MALDI1,78_2017_Klebsiella pneumoniae,2017,0.0
-369d15b0-06aa-4ec2-9513-2323d37884f4_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-37c1f5af-bac1-4182-bf79-cd3b45554b0b_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-3a8a2b35-bf47-4ca3-b2f2-f16f4db5f1bd_MALDI1,3371_2017_Klebsiella pneumoniae,2017,0.0
-3b68c47a-9205-4db3-b0ad-5f15eb29cb84_MALDI1,34188_2017_Klebsiella pneumoniae,2017,0.0
-3c23e7c3-4b07-4bd2-b9c6-24dc8c6149e3_MALDI1,24429_2017_Klebsiella pneumoniae,2017,0.0
-3cd3d4a8-8ab8-466e-98a3-e638f343437a_MALDI1,1786_2017_Klebsiella pneumoniae,2017,0.0
-3d298480-6525-4227-9976-675ac9a2fedf_MALDI2,20943_2017_Klebsiella pneumoniae,2017,0.0
-3ec56926-9ceb-41f1-a98a-9c0eaeb8f731_MALDI1,6079_2017_Klebsiella pneumoniae,2017,0.0
-3ee92efe-cf15-4dcb-86bd-559d188d1a3b_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-42a8b8f5-2617-4cb6-a942-d5275e0b790f_MALDI1,3371_2017_Klebsiella pneumoniae,2017,0.0
-470fcd16-73e3-42a5-8be3-a1a1b01fdd57_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-473d97de-2343-4611-ae4c-b25bb4e5f32b_MALDI1,8457_2017_Klebsiella pneumoniae,2017,0.0
-475535fd-cf61-49e6-8b1a-0b7a1ecdae09_MALDI1,34882_2017_Klebsiella pneumoniae,2017,1.0
-48057126-73e0-45af-9554-ebc3dd25e51c_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-49da1ac8-ecba-4452-8b96-1e97e93ae910_MALDI1,19713_2017_Klebsiella pneumoniae,2017,0.0
-4a29af1d-270a-485b-bb76-37c2ac67d6fd_MALDI2,34475_2017_Klebsiella pneumoniae,2017,0.0
-4b0c3416-b7c2-43b0-8b28-3c702b6c6a50_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-4d4c2c4c-ac0e-4698-bb20-f78e89421af8_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-4e74685c-fb50-497b-97c8-371a5ab42fc8_MALDI1,2288_2017_Klebsiella pneumoniae,2017,1.0
-4fe5c0a7-6ebc-4263-9ad2-9d9d9c322de3_MALDI1,29448_2017_Klebsiella pneumoniae,2017,0.0
-59d4926f-21bd-47ef-bc1c-055ab401af1e_MALDI1,9805_2017_Klebsiella pneumoniae,2017,0.0
-5a9d6546-aab2-41d9-b8e7-5d5d387dfa89_MALDI1,34007_2017_Klebsiella pneumoniae,2017,0.0
-5bc7a68c-ded4-461b-ad3b-60191ff7e939_MALDI1,26055_2017_Klebsiella pneumoniae,2017,0.0
-5c165dbd-07c3-461c-bf96-dda0f7d5afa3_MALDI1,20366_2017_Klebsiella pneumoniae,2017,0.0
-5d6a65e8-0640-464f-bfad-3b8f83a4f5b6_MALDI1,3371_2017_Klebsiella pneumoniae,2017,0.0
-5dfae5b2-4984-4eb3-97ac-ddfc4fa15f15_MALDI1,6901_2017_Klebsiella pneumoniae,2017,0.0
-5ee1821d-8ae0-4630-9e85-d503755aed5d_MALDI1,35163_2017_Klebsiella pneumoniae,2017,0.0
-5f532caf-362c-44e7-8347-7be0882773f5_MALDI1,1786_2017_Klebsiella pneumoniae,2017,0.0
-5f6df776-8beb-47da-8220-6627a1804aa7_MALDI1,11242_2017_Klebsiella pneumoniae,2017,0.0
-601ed60e-32c3-4b43-9d52-00ba896a38dd_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-603e3276-2750-4d2b-bb11-daa258b2dc17_MALDI1,22049_2017_Klebsiella pneumoniae,2017,1.0
-61bb70ed-3763-4dc7-917e-661b2b2b45e9_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-6a262536-d7c6-421f-9cd9-a57aa7e44ba2_MALDI1,34188_2017_Klebsiella pneumoniae,2017,0.0
-6d6f264c-4ef4-4b1d-9237-4df7bbcc5ce2_MALDI1,28732_2017_Klebsiella pneumoniae,2017,0.0
-6e1941d3-f68e-4812-8486-e0c0ef527204_MALDI1,7607_2017_Klebsiella pneumoniae,2017,0.0
-700666c3-bbd1-4bcb-9c4e-90c119b229c6_MALDI1,34569_2017_Klebsiella pneumoniae,2017,0.0
-70dfa2ac-324b-4abe-a9df-0ee18c1f7cc0_MALDI1,1354_2017_Klebsiella pneumoniae,2017,1.0
-7ad13994-89c3-43b7-bf8e-97d4c58e46da_MALDI1,4526_2017_Klebsiella pneumoniae,2017,0.0
-7b0be2f1-c0a8-424c-9dbf-66e2e7f899bc_MALDI1,2731_2017_Klebsiella pneumoniae,2017,0.0
-7dfe7959-ea3f-4df0-9b03-3b72b1d5f08a_MALDI2,7301_2017_Klebsiella pneumoniae,2017,0.0
-7e639bcc-a629-43ad-9983-778a7b1c6fe9_MALDI1,25709_2017_Klebsiella pneumoniae,2017,0.0
-7f4d601e-7f4b-4a5d-bb94-4622ba3c3de9_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-82deb73e-46ed-47d5-bdc6-24b5f593da42_MALDI1,24429_2017_Klebsiella pneumoniae,2017,0.0
-8414829d-0a90-4f98-aeda-ee99f4b50c6f_MALDI1,10481_2017_Klebsiella pneumoniae,2017,0.0
-8606d241-2deb-468f-9caa-971f7fc248b6_MALDI1,28352_2017_Klebsiella pneumoniae,2017,0.0
-860ef151-07a7-4f2a-9efb-26304df59337_MALDI1,19716_2017_Klebsiella pneumoniae,2017,0.0
-8652e5a8-f428-46eb-84c9-f710bae5c586_MALDI2,21233_2017_Klebsiella pneumoniae,2017,0.0
-88225fce-722b-42c5-a88a-a5682f149169_MALDI1,14259_2017_Klebsiella pneumoniae,2017,0.0
-883ac89d-0d41-489a-86e9-a673633c8137_MALDI1,2793_2017_Klebsiella pneumoniae,2017,0.0
-8b536a29-b99d-47f6-ae96-231cdb1ad26a_MALDI1,7607_2017_Klebsiella pneumoniae,2017,0.0
-8bae26bc-7a4c-4223-8b92-3623f5dc3a14_MALDI2,1354_2017_Klebsiella pneumoniae,2017,1.0
-8c2a3bcc-6479-46b1-b376-4b36c58a7eee_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-8d579906-82bf-414c-af89-b9a6e31359e1_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-8dcc2221-47a1-4cb7-ba3c-5fd5b179374f_MALDI1,22213_2017_Klebsiella pneumoniae,2017,0.0
-90afff33-0246-4a76-8a1d-ab0fdc9e4db0_MALDI1,7382_2017_Klebsiella pneumoniae,2017,0.0
-924ba655-f0f2-41fa-85a2-f9a03d59939c_MALDI1,14259_2017_Klebsiella pneumoniae,2017,0.0
-92fde527-dbb6-4fbc-817b-d0fd8c90f71f_MALDI1,19716_2017_Klebsiella pneumoniae,2017,0.0
-938f5fc7-4942-4787-97db-1d47df05a5b1_MALDI1,20895_2017_Klebsiella pneumoniae,2017,0.0
-93b53d65-7ff6-4905-925d-f73eb41b1549_MALDI1,7313_2017_Klebsiella pneumoniae,2017,0.0
-9441bd15-5174-4e40-95c0-732fa68c5c9c_MALDI1,6266_2017_Klebsiella pneumoniae,2017,0.0
-94f9b741-fe6e-46c6-a21b-cc1ad1771406_MALDI2,1354_2017_Klebsiella pneumoniae,2017,1.0
-9519f43f-5fdc-4902-81e6-a62000925e66_MALDI1,4057_2017_Klebsiella pneumoniae,2017,0.0
-95867165-de63-4c59-b29f-4c41ea119e7b_MALDI1,3577_2017_Klebsiella pneumoniae,2017,0.0
-9bf3d264-a282-4fd3-9492-114750429b7d_MALDI1,27846_2017_Klebsiella pneumoniae,2017,0.0
-9c9a0f04-8423-47fa-bfe8-efbd7737c725_MALDI1,6901_2017_Klebsiella pneumoniae,2017,0.0
-9ce93a0b-b3e6-40a6-bc4c-0ed5ed92017a_MALDI1,8323_2017_Klebsiella pneumoniae,2017,0.0
-9e600723-6960-4e06-b8ee-0c7237f63337_MALDI2,6923_2017_Klebsiella pneumoniae,2017,1.0
-9fc7d7a3-50af-485d-85f2-87d7f8c9d66a_MALDI2,11839_2017_Klebsiella pneumoniae,2017,0.0
-a11d5a72-b711-4436-8d71-a4b7bb8d8a3c_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-a1b7c20d-f36a-494f-a6c1-53cfc74b0999_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-a25ca03c-43b9-42fc-8c7b-0c526bb893cf_MALDI1,29448_2017_Klebsiella pneumoniae,2017,0.0
-a362a2d5-c50b-4319-bd74-9d1f187c1977_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-a5c39a4f-72dc-482f-bfe6-149856cb1db8_MALDI1,9227_2017_Klebsiella pneumoniae,2017,0.0
-a89b909e-7e0c-4e5d-b614-227ef93672e0_MALDI1,19713_2017_Klebsiella pneumoniae,2017,0.0
-a9a543f2-c5d5-460f-8448-4f17da6109dd_MALDI1,3367_2017_Klebsiella pneumoniae,2017,0.0
-aca4d94f-321a-493e-9682-05965b360cef_MALDI1,22049_2017_Klebsiella pneumoniae,2017,1.0
-ae233a9e-a285-465e-9d67-bdb1bcc58dc3_MALDI1,2288_2017_Klebsiella pneumoniae,2017,1.0
-b2ee6cf4-503f-4559-92cb-1694ce809654_MALDI1,19437_2017_Klebsiella pneumoniae,2017,1.0
-b306c407-c02f-46ad-8182-509a3aa74a3c_MALDI1,4319_2017_Klebsiella pneumoniae,2017,0.0
-b4392754-51d2-456b-9df6-49f3ef0149a4_MALDI1,1786_2017_Klebsiella pneumoniae,2017,0.0
-b4d5903f-b636-411c-b783-72759574b932_MALDI1,32913_2017_Klebsiella pneumoniae,2017,0.0
-b559c87f-3916-467e-8eb2-d3548ea52468_MALDI1,16514_2017_Klebsiella pneumoniae,2017,0.0
-b7dbf57e-eab9-4390-b79e-69b1bafd35be_MALDI1,26622_2017_Klebsiella pneumoniae,2017,0.0
-b9cabfc6-bab1-47e7-ab65-8a137c9cd812_MALDI1,10481_2017_Klebsiella pneumoniae,2017,0.0
-b9d04cf0-7374-484c-98c7-b35e0614a1ea_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-bce27c50-2a74-4faa-a13f-ad2f6a8981d4_MALDI1,20895_2017_Klebsiella pneumoniae,2017,0.0
-bdc49b83-b2d7-4be0-baff-bc28bfe325cd_MALDI1,28352_2017_Klebsiella pneumoniae,2017,0.0
-be01fd82-dd93-4784-b98b-138f2843e6d7_MALDI1,7607_2017_Klebsiella pneumoniae,2017,0.0
-bee36c14-ca15-4024-a28d-a8eedd7f69c3_MALDI1,986_2017_Klebsiella pneumoniae,2017,1.0
-c099aea6-add5-4971-ab80-68b55565e867_MALDI1,6266_2017_Klebsiella pneumoniae,2017,0.0
-c240b65f-8aaa-4dca-85d8-aa2c86d9691b_MALDI1,8768_2017_Klebsiella pneumoniae,2017,0.0
-c474aa20-f98a-4f9f-93ba-5a785583ec12_MALDI2,1354_2017_Klebsiella pneumoniae,2017,1.0
-c5311373-8d51-435e-aaab-ff4abfe1f7f8_MALDI1,3371_2017_Klebsiella pneumoniae,2017,0.0
-c5fd8357-bd92-4c18-bb13-0f195b2be0eb_MALDI1,672_2017_Klebsiella pneumoniae,2017,0.0
-c6166590-0289-47e9-a5db-ceaab23a2dae_MALDI1,8323_2017_Klebsiella pneumoniae,2017,0.0
-c7c70ef1-e74e-4732-9f87-1c07af4b58c1_MALDI1,20895_2017_Klebsiella pneumoniae,2017,0.0
-c7fce638-fb5b-4a1d-b43b-f2198c0b9dfe_MALDI1,28323_2017_Klebsiella pneumoniae,2017,0.0
-c9197ad3-1575-4ef9-8ee5-b23d8ca294ad_MALDI1,8631_2017_Klebsiella pneumoniae,2017,0.0
-c97b633c-26ad-4c0f-b129-f1a829a3a08f_MALDI1,19437_2017_Klebsiella pneumoniae,2017,1.0
-cafd79ee-70de-4b0a-95bc-63c778459ee4_MALDI2,35713_2017_Klebsiella pneumoniae,2017,0.0
-cbf71cff-3d42-42b0-86d9-bd097377be9d_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-cc0dd4be-8d96-4849-a3fc-e92605fc4d87_MALDI1,31801_2017_Klebsiella pneumoniae,2017,0.0
-cc466258-d6d5-4008-ac7c-57846ce72873_MALDI1,1354_2017_Klebsiella pneumoniae,2017,0.0
-cdb98739-9a91-42bc-b4fc-1e46d2232885_MALDI1,2288_2017_Klebsiella pneumoniae,2017,1.0
-cfd207c2-388a-4790-a975-7711bd18254b_MALDI2,4428_2017_Klebsiella pneumoniae,2017,0.0
-d1cc3936-0863-45fb-9690-cc42155aedd6_MALDI1,22049_2017_Klebsiella pneumoniae,2017,1.0
-d311f1d9-9ca4-4bfd-ae13-056d834e846a_MALDI1,22049_2017_Klebsiella pneumoniae,2017,1.0
-d32aaf32-6b44-4e6c-b03e-6c50727a2a7c_MALDI1,986_2017_Klebsiella pneumoniae,2017,1.0
-d35327f4-71d1-4860-b004-4055d017c140_MALDI1,35479_2017_Klebsiella pneumoniae,2017,0.0
-d69cc55d-8190-4696-9295-4433e5149095_MALDI1,13144_2017_Klebsiella pneumoniae,2017,0.0
-d6aa8596-4aac-403b-bcd7-ab7d4b1b1841_MALDI1,6901_2017_Klebsiella pneumoniae,2017,0.0
-d6b2c0c5-4f56-4f2d-b276-48eb4049e567_MALDI1,20895_2017_Klebsiella pneumoniae,2017,0.0
-d7334d8e-545c-4dda-9a9d-5408f9027a84_MALDI1,34475_2017_Klebsiella pneumoniae,2017,0.0
-d78cedbf-c23b-4df0-a767-d399f364fd55_MALDI1,3371_2017_Klebsiella pneumoniae,2017,0.0
-d904b98b-1134-498c-acd4-f20b5d4de22f_MALDI1,23182_2017_Klebsiella pneumoniae,2017,0.0
-dada9581-1bd6-440d-a876-157523dd4bb8_MALDI1,16822_2017_Klebsiella pneumoniae,2017,0.0
-df775e1d-11de-4036-9cf1-1a4d68ac365c_MALDI1,22213_2017_Klebsiella pneumoniae,2017,0.0
-dfe7530e-7b6b-458e-98a6-2e88efd8e296_MALDI1,9304_2017_Klebsiella pneumoniae,2017,0.0
-e04750bd-4608-44c6-9844-574cf1c4a6fd_MALDI1,24429_2017_Klebsiella pneumoniae,2017,0.0
-e297917a-9990-4c76-8f0e-e954c9bd34dc_MALDI1,1354_2017_Klebsiella pneumoniae,2017,0.0
-e2a87ae9-333a-476f-8b4f-033bc87af8ac_MALDI1,9227_2017_Klebsiella pneumoniae,2017,0.0
-e311e68c-0a2d-4ad8-9516-821901dc06dc_MALDI1,9969_2017_Klebsiella pneumoniae,2017,0.0
-e350c4fa-b739-43c1-bbc2-b05bcbe4d866_MALDI1,3025_2017_Klebsiella pneumoniae,2017,0.0
-e4ccf4b7-6f60-46ac-a59e-221ce5eca862_MALDI1,28352_2017_Klebsiella pneumoniae,2017,0.0
-e5fc803c-4949-4a0d-94db-41845de4d41e_MALDI1,3371_2017_Klebsiella pneumoniae,2017,0.0
-e75fc1c0-f15d-4e40-b451-2b6bb10f8492_MALDI1,1354_2017_Klebsiella pneumoniae,2017,1.0
-eb876953-eb8b-4186-8594-2c41616916f1_MALDI1,19713_2017_Klebsiella pneumoniae,2017,0.0
-ebc4cb69-73e3-49ca-8981-9ae02627fb01_MALDI1,4365_2017_Klebsiella pneumoniae,2017,0.0
-ee33d51a-90b1-410d-96b4-ffec159e58f1_MALDI1,3577_2017_Klebsiella pneumoniae,2017,0.0
-ef8ed59e-7487-4349-bb81-f1ae0de51d5c_MALDI1,26271_2017_Klebsiella pneumoniae,2017,0.0
-ef95e799-ac8b-4d07-bad6-37f57ab5921c_MALDI1,3852_2017_Klebsiella pneumoniae,2017,0.0
-efdb5591-0698-49e9-8bd2-ccd1e680a258_MALDI1,1786_2017_Klebsiella pneumoniae,2017,0.0
-f0137472-a15b-462e-87f7-d063a204fd77_MALDI1,34206_2017_Klebsiella pneumoniae,2017,0.0
-f12aaa2f-cd55-47bc-88a8-94f94f8b95d0_MALDI1,9227_2017_Klebsiella pneumoniae,2017,0.0
-f1938ef4-c19a-4ed5-9bfd-26f425b5bd08_MALDI1,986_2017_Klebsiella pneumoniae,2017,1.0
-f55e8d9a-fa79-4501-a58b-04bf5dc8a266_MALDI1,2643_2017_Klebsiella pneumoniae,2017,0.0
-f9b82c0b-de44-4fa4-b920-1b5a81c7570d_MALDI1,33585_2017_Klebsiella pneumoniae,2017,0.0
-fbaf3b9c-d1d4-49ff-9767-d3c047b54a96_MALDI1,8206_2017_Klebsiella pneumoniae,2017,0.0
-fc319c3c-ec0c-43ca-a81e-02395ad3bac1_MALDI1,24429_2017_Klebsiella pneumoniae,2017,0.0
-ff82a5ac-6553-4028-8576-6359906afdba_MALDI1,25598_2017_Klebsiella pneumoniae,2017,0.0
-0031c566-a961-4674-9c88-0b78b7247132_MALDI1,10673_2018_Klebsiella pneumoniae,2018,0.0
-00491aa7-57dc-44d3-a4e8-10e69f11229c_MALDI2,3663_2018_Klebsiella pneumoniae,2018,0.0
-02d7ac99-4f44-4d3f-b72a-c9300980d18d_MALDI1,2874_2018_Klebsiella pneumoniae,2018,0.0
-04408f00-653d-4c80-ab25-33bc6294dfca_MALDI1,35983_2018_Klebsiella pneumoniae,2018,0.0
-0467ab5f-0899-4d2c-aafc-8ca1e5b53fd0_MALDI2,5042_2018_Klebsiella pneumoniae,2018,0.0
-06c5f62a-186d-4039-991f-905610027a76_MALDI1,35983_2018_Klebsiella pneumoniae,2018,0.0
-0b4e17e6-ae71-433b-a86c-702c948ae276_MALDI2,3663_2018_Klebsiella pneumoniae,2018,0.0
-0d11e662-0ba4-4aad-b21c-0d306cbb7d3f_MALDI2,8815_2018_Klebsiella pneumoniae,2018,0.0
-0f6abe32-4abb-4816-b798-171779174507_MALDI2,22687_2018_Klebsiella pneumoniae,2018,0.0
-145325aa-f098-4365-a1bb-fb0e55b33ffb_MALDI2,31961_2018_Klebsiella pneumoniae,2018,0.0
-16a0b595-b199-4611-9bca-eae41eca7ca2_MALDI2,8815_2018_Klebsiella pneumoniae,2018,0.0
-174a62d3-082a-4a99-a1ce-87bc99fa02c1_MALDI1,5128_2018_Klebsiella pneumoniae,2018,0.0
-18aa63b3-cc7e-43ed-8cce-73bab0433483_MALDI2,24649_2018_Klebsiella pneumoniae,2018,0.0
-1bbf1b31-1a8a-404c-9e22-4b23fc045d69_MALDI1,36969_2018_Klebsiella pneumoniae,2018,0.0
-1fb8cb48-e46c-4fd7-bfe2-9ab88af51a2d_MALDI1,14599_2018_Klebsiella pneumoniae,2018,0.0
-209f6f11-e5e2-43d3-8305-a76da98f8d2e_MALDI1,22287_2018_Klebsiella pneumoniae,2018,0.0
-21ff46a4-2801-478a-9c24-84b82c0af0d1_MALDI2,36969_2018_Klebsiella pneumoniae,2018,0.0
-222c2125-bcf9-470e-b14d-6735662201a7_MALDI1,36224_2018_Klebsiella pneumoniae,2018,0.0
-22dbb050-4526-427d-8487-1263efa5d891_MALDI1,2666_2018_Klebsiella pneumoniae,2018,0.0
-26116c7d-285c-404c-9a1b-d0dc2e40dd5c_MALDI1,13229_2018_Klebsiella pneumoniae,2018,0.0
-26ac5162-ebeb-4321-a3e3-c7a3d9fd792b_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-27e79247-041d-4890-90f6-3b2951ae50be_MALDI2,13229_2018_Klebsiella pneumoniae,2018,0.0
-29d20904-ff9a-4d81-bec2-f4c07bfc9903_MALDI1,10673_2018_Klebsiella pneumoniae,2018,0.0
-2a5aa5bb-3c1d-497b-8c46-5e8afdef2033_MALDI1,9094_2018_Klebsiella pneumoniae,2018,0.0
-2aaba172-f8aa-48ca-9f2c-040cc5bf3eff_MALDI2,4744_2018_Klebsiella pneumoniae,2018,0.0
-2ad68fbc-2f6f-422e-90d7-00e9e56fc981_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-2ba58222-a8c5-45a9-9a07-2ee95cc57306_MALDI1,10673_2018_Klebsiella pneumoniae,2018,0.0
-2bd9738a-59b3-4b7d-b7f5-350ecc501288_MALDI1,11123_2018_Klebsiella pneumoniae,2018,0.0
-2c889197-1eca-445b-b6ce-072160a1a51c_MALDI1,24649_2018_Klebsiella pneumoniae,2018,0.0
-2e3ec64d-f1a9-4b58-b9ca-39cdc5f3c1bf_MALDI1,6286_2018_Klebsiella pneumoniae,2018,1.0
-2fd2418d-926e-41af-a8b4-4759a871043e_MALDI1,7096_2018_Klebsiella pneumoniae,2018,1.0
-36cc2c9a-e868-4e97-b2f6-67868d467266_MALDI1,7339_2018_Klebsiella pneumoniae,2018,1.0
-373caba0-6e08-4b6e-aa86-7886a3be99cf_MALDI1,22386_2018_Klebsiella pneumoniae,2018,0.0
-377cb799-d36b-419f-a7dc-17d46a41b85f_MALDI1,7339_2018_Klebsiella pneumoniae,2018,1.0
-3875f960-9c1d-4f7b-a12a-d30ffc66ad2f_MALDI1,35983_2018_Klebsiella pneumoniae,2018,0.0
-393c90ad-87ae-4216-94df-8cfc69c30143_MALDI2,10103_2018_Klebsiella pneumoniae,2018,0.0
-3c8b3936-f0f8-4ac5-9c16-941e3a95bb4f_MALDI1,11405_2018_Klebsiella pneumoniae,2018,0.0
-3c8dc0e0-c1e2-4882-9ecf-4d00ab536e10_MALDI2,9094_2018_Klebsiella pneumoniae,2018,0.0
-4162e8d7-484a-443e-9eff-57ad6c8c46f2_MALDI1,23997_2018_Klebsiella pneumoniae,2018,0.0
-434e327e-5a38-4146-864c-23201392c189_MALDI1,23997_2018_Klebsiella pneumoniae,2018,0.0
-46b16b57-3e69-4677-ad0f-e7960d3d7a22_MALDI1,26709_2018_Klebsiella pneumoniae,2018,0.0
-4786e73a-e2a4-4443-bc76-977b95f54dac_MALDI2,24649_2018_Klebsiella pneumoniae,2018,0.0
-48d9d32e-85b5-48c6-abd5-b5a3fb4d1c5a_MALDI2,35419_2018_Klebsiella pneumoniae,2018,0.0
-499aabd1-c8de-48b3-94ff-d43eb79b4dac_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-4afc7edf-2e5f-482a-9342-cb7b9c70a66f_MALDI2,20689_2018_Klebsiella pneumoniae,2018,0.0
-4d56b299-a072-4cf3-92c7-8becafc86260_MALDI2,29334_2018_Klebsiella pneumoniae,2018,0.0
-4d624521-f59f-4f49-b020-ed089370bd28_MALDI2,13229_2018_Klebsiella pneumoniae,2018,0.0
-4d8160ae-9f1d-4310-8001-08d2e746a469_MALDI2,26709_2018_Klebsiella pneumoniae,2018,0.0
-4e53261f-5ae6-4d16-a072-06f87f8f6704_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-50136fa8-a3ff-4d1f-8383-a6e6e3fc49cd_MALDI1,13229_2018_Klebsiella pneumoniae,2018,0.0
-50a9e58b-127e-47f0-b0c2-e99155813099_MALDI2,5834_2018_Klebsiella pneumoniae,2018,0.0
-54b7a29a-c43d-414b-9e08-89e6ed5371fa_MALDI2,7339_2018_Klebsiella pneumoniae,2018,1.0
-55104dfb-f1f7-418e-968f-7fa2b101c20c_MALDI2,9568_2018_Klebsiella pneumoniae,2018,0.0
-574df9a6-682b-4681-9898-12ff83bbec60_MALDI2,10426_2018_Klebsiella pneumoniae,2018,0.0
-579804a4-6211-48fb-a4e6-e686ce09f7c6_MALDI2,17869_2018_Klebsiella pneumoniae,2018,0.0
-5a1ce98d-e061-46cf-aabd-a5234435d5bc_MALDI2,19898_2018_Klebsiella pneumoniae,2018,0.0
-5e28d31b-f983-4731-b01d-80e5fc597493_MALDI2,10555_2018_Klebsiella pneumoniae,2018,0.0
-61958ccc-e371-4d7e-ac28-fa0f3c599bd8_MALDI1,10673_2018_Klebsiella pneumoniae,2018,0.0
-62685183-6e36-4b7a-919c-07c1e13ec847_MALDI2,35234_2018_Klebsiella pneumoniae,2018,0.0
-63eaf142-706f-4c06-b6ac-e90ab09ed9e3_MALDI2,19382_2018_Klebsiella pneumoniae,2018,0.0
-640094d4-6dab-43ea-b7fd-f927a6f7b91c_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-64ecd9be-6c14-4e7d-bd71-992ee6e4ab06_MALDI2,13229_2018_Klebsiella pneumoniae,2018,0.0
-69163927-5a66-46a2-83c3-3b62239009c2_MALDI1,23429_2018_Klebsiella pneumoniae,2018,0.0
-6b37fcb9-776d-49eb-8b8d-cacfb69f860e_MALDI2,33625_2018_Klebsiella pneumoniae,2018,0.0
-6d333181-1a3b-46c2-8bce-0b0bb3c849e1_MALDI1,19382_2018_Klebsiella pneumoniae,2018,0.0
-6e5e7bdd-637c-4f4d-a237-5c1d9a5ed70e_MALDI1,10673_2018_Klebsiella pneumoniae,2018,0.0
-6e93b702-d055-43a5-b576-541c46bbd1cf_MALDI2,17869_2018_Klebsiella pneumoniae,2018,0.0
-6ec56e67-d41f-442d-96dc-380ad3a3ef1e_MALDI2,20041_2018_Klebsiella pneumoniae,2018,0.0
-707ef39e-6814-494b-85f1-fc46c642357d_MALDI2,36969_2018_Klebsiella pneumoniae,2018,0.0
-710105e6-6d00-4839-8197-7a9d74b6fa58_MALDI2,26709_2018_Klebsiella pneumoniae,2018,0.0
-723283ba-9183-47bf-91fe-4c223da6f5a5_MALDI2,16999_2018_Klebsiella pneumoniae,2018,0.0
-72d9f27d-e91a-4815-876c-85b19f270ed4_MALDI2,35419_2018_Klebsiella pneumoniae,2018,0.0
-74eaf47b-2da8-40a9-bb7f-e173b2168f3b_MALDI1,2666_2018_Klebsiella pneumoniae,2018,0.0
-754da796-6cd3-4409-b693-d2e16adeb144_MALDI2,36948_2018_Klebsiella pneumoniae,2018,1.0
-7570f87b-93c9-46f4-bcac-864eaa154a59_MALDI2,13558_2018_Klebsiella pneumoniae,2018,0.0
-77737dff-a104-4598-a7b8-452913f2c701_MALDI2,5872_2018_Klebsiella pneumoniae,2018,0.0
-786d6e37-40c5-4aa5-9c3c-5391ed1212a2_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-78b81a89-7870-420b-b9d7-d07637fc851f_MALDI2,21922_2018_Klebsiella pneumoniae,2018,1.0
-79502c46-edd0-49a8-beb2-5340f5ba543c_MALDI1,2058_2018_Klebsiella pneumoniae,2018,0.0
-806126c8-04f1-41dd-8548-f60e7c355acd_MALDI2,36969_2018_Klebsiella pneumoniae,2018,0.0
-82e549aa-6412-43a1-bec2-d697be499e9a_MALDI2,35955_2018_Klebsiella pneumoniae,2018,0.0
-845624e1-aea3-4399-a76b-2677cc1c78b1_MALDI2,23997_2018_Klebsiella pneumoniae,2018,0.0
-86eee043-0328-4886-a853-0d18ab94418a_MALDI2,17297_2018_Klebsiella pneumoniae,2018,0.0
-8971e75c-9679-4b7a-898c-9aad697ac800_MALDI2,8395_2018_Klebsiella pneumoniae,2018,0.0
-8aa9513d-3dab-4a6c-87c9-cae3773355c6_MALDI1,10673_2018_Klebsiella pneumoniae,2018,0.0
-8fff502d-2344-4292-809c-b1f04d60b72c_MALDI2,31961_2018_Klebsiella pneumoniae,2018,0.0
-90453fc2-25a2-4b04-b15a-3ae965223205_MALDI2,7339_2018_Klebsiella pneumoniae,2018,1.0
-90ffc832-2fc7-48ed-814e-38d08229fc44_MALDI2,17832_2018_Klebsiella pneumoniae,2018,0.0
-934a4a74-289f-439b-8ac6-1b340e055133_MALDI2,7339_2018_Klebsiella pneumoniae,2018,1.0
-963c4010-8e09-479c-ad31-14b8e081d2f6_MALDI2,12224_2018_Klebsiella pneumoniae,2018,0.0
-97080382-ce3d-4171-857e-d4f8a9a6dfa7_MALDI2,11405_2018_Klebsiella pneumoniae,2018,0.0
-977888da-7a7f-4267-9aa6-a74021345b8b_MALDI2,23772_2018_Klebsiella pneumoniae,2018,0.0
-99cd53e8-b016-4fcb-987a-c565d7766691_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-9a0be3ea-b684-4598-b274-15cbd6b64fda_MALDI2,8815_2018_Klebsiella pneumoniae,2018,0.0
-9a1604b3-a970-4d60-9ec1-a645a88f1e12_MALDI1,12002_2018_Klebsiella pneumoniae,2018,0.0
-9a18ba6f-8930-4829-b4c2-7f98c1366097_MALDI1,22092_2018_Klebsiella pneumoniae,2018,0.0
-9b49403d-a079-47cd-b04d-e39ee19ef360_MALDI1,20199_2018_Klebsiella pneumoniae,2018,0.0
-9c6c2650-4fec-4f64-a9ed-598e40dac8b2_MALDI2,22386_2018_Klebsiella pneumoniae,2018,0.0
-9e604340-3600-423c-aace-d92c90cc71c9_MALDI1,36311_2018_Klebsiella pneumoniae,2018,0.0
-a19394ed-feb2-4b2f-a1ef-0280fefcc873_MALDI2,5834_2018_Klebsiella pneumoniae,2018,0.0
-a21b53fa-8c04-4ce1-af83-7d7abdbbe18c_MALDI2,7339_2018_Klebsiella pneumoniae,2018,1.0
-a2dc3e89-ca40-4dbc-bcaa-81ef0d7ab36c_MALDI1,12002_2018_Klebsiella pneumoniae,2018,0.0
-a4b37d57-6fd0-4b9b-8a98-df6b8642bb42_MALDI1,14351_2018_Klebsiella pneumoniae,2018,0.0
-a53e9873-8268-4bd2-ad56-b31854202424_MALDI2,17968_2018_Klebsiella pneumoniae,2018,0.0
-a91265a1-d88b-4c4b-b867-e298dae81849_MALDI2,5562_2018_Klebsiella pneumoniae,2018,0.0
-aeadad9c-3d22-4772-b2a4-310b9c10ee42_MALDI1,16992_2018_Klebsiella pneumoniae,2018,0.0
-aef28810-d8ab-4755-9fea-f881109970c1_MALDI2,26709_2018_Klebsiella pneumoniae,2018,0.0
-afcb6947-a98d-4475-ac53-12f087034684_MALDI2,36224_2018_Klebsiella pneumoniae,2018,0.0
-b6131d2e-04dc-4493-bf43-bc182e10f184_MALDI2,35419_2018_Klebsiella pneumoniae,2018,0.0
-b624c330-2e64-467f-bae9-818fd84df3f9_MALDI2,7339_2018_Klebsiella pneumoniae,2018,1.0
-b62ab66f-58a2-4eb4-80c1-d4cc39964956_MALDI2,5676_2018_Klebsiella pneumoniae,2018,0.0
-b69776f3-c8ae-4f2b-be0b-2d1b37cdffb0_MALDI1,2488_2018_Klebsiella pneumoniae,2018,0.0
-ba1f8ba0-a450-4f68-8036-90b12dc14542_MALDI2,33625_2018_Klebsiella pneumoniae,2018,0.0
-bac0d739-4c56-4d73-8d08-6ca72117391d_MALDI2,18943_2018_Klebsiella pneumoniae,2018,0.0
-bb530603-785a-47ce-b73b-a366ce449bd4_MALDI2,8908_2018_Klebsiella pneumoniae,2018,0.0
-bbdba22b-46d3-467a-b2ed-f2ca495d5df8_MALDI2,36421_2018_Klebsiella pneumoniae,2018,0.0
-bd477c99-f7c4-4e94-a46a-25fdde5538ae_MALDI2,12519_2018_Klebsiella pneumoniae,2018,0.0
-c1fa2b69-c419-4838-af5c-55d8a440e3d9_MALDI1,23997_2018_Klebsiella pneumoniae,2018,0.0
-c6016e8f-b055-45a9-a94f-8fff13d377e5_MALDI2,29334_2018_Klebsiella pneumoniae,2018,0.0
-c7850488-b9fc-404f-a4e7-128c78f883dc_MALDI2,19206_2018_Klebsiella pneumoniae,2018,0.0
-ca0f1cf0-2b74-4156-a65b-ffdaf6779e23_MALDI2,35234_2018_Klebsiella pneumoniae,2018,0.0
-ca8cfffe-c045-464b-9125-fbc08b22cf03_MALDI2,16992_2018_Klebsiella pneumoniae,2018,0.0
-caac74bb-f4d3-4bcb-8d8e-73058e5c0898_MALDI1,23429_2018_Klebsiella pneumoniae,2018,0.0
-cd141f8d-193a-4b98-a829-6ebcd360ca56_MALDI2,20041_2018_Klebsiella pneumoniae,2018,0.0
-cd1cbe03-1961-44e0-a30d-e67681c1dc0d_MALDI2,29334_2018_Klebsiella pneumoniae,2018,0.0
-cdc0ebec-0886-4580-8e4c-661e35b6c60f_MALDI2,19382_2018_Klebsiella pneumoniae,2018,0.0
-cf53e31d-234a-47ad-923f-c5df5161979a_MALDI1,17634_2018_Klebsiella pneumoniae,2018,0.0
-d1a0fe1d-d8f1-4bed-bf93-21fcecd61906_MALDI2,19382_2018_Klebsiella pneumoniae,2018,0.0
-d6de1663-c338-4e4f-9dd2-9ba17e5a7a21_MALDI1,5337_2018_Klebsiella pneumoniae,2018,0.0
-d7add2dd-eef7-4061-982f-b47298572946_MALDI2,29334_2018_Klebsiella pneumoniae,2018,0.0
-d7c97b3e-e212-470c-85eb-f6278743d928_MALDI1,2874_2018_Klebsiella pneumoniae,2018,0.0
-d822c3cb-29bd-4c4f-8575-5276c6d1c5ab_MALDI2,19382_2018_Klebsiella pneumoniae,2018,0.0
-d851c837-2363-4eeb-8d77-1e8a65739a0e_MALDI1,6496_2018_Klebsiella pneumoniae,2018,1.0
-d9f2a36a-07a3-4b72-ade8-e2d8c512e5ef_MALDI1,18572_2018_Klebsiella pneumoniae,2018,0.0
-e657c2ba-1ccb-48ec-b204-c91792cb511d_MALDI2,23146_2018_Klebsiella pneumoniae,2018,0.0
-e87454ae-bf4c-44a5-be22-fac9cb3ea999_MALDI2,12002_2018_Klebsiella pneumoniae,2018,0.0
-ea6d98e1-4d38-4b19-a3a2-35de43a2567d_MALDI2,8395_2018_Klebsiella pneumoniae,2018,0.0
-eaea8ac9-c94b-4130-a8a8-c4157ab75cb9_MALDI1,16992_2018_Klebsiella pneumoniae,2018,0.0
-f245950a-b980-46c7-8b90-33e01b26b23b_MALDI1,25047_2018_Klebsiella pneumoniae,2018,0.0
-f25dc88d-a0ce-4ac5-b9df-eeff485d7d1c_MALDI2,6496_2018_Klebsiella pneumoniae,2018,1.0
-f2d21d0c-a5aa-4b96-a67a-e4f266af37c1_MALDI2,20689_2018_Klebsiella pneumoniae,2018,0.0
-f3a975f2-5606-4f0c-8136-50b096033b62_MALDI2,10019_2018_Klebsiella pneumoniae,2018,0.0
-f575cd3f-5720-4b37-b362-9da55ae30379_MALDI2,19426_2018_Klebsiella pneumoniae,2018,0.0
-f6609eb0-a43b-4529-83fd-adc8ed77eb69_MALDI2,19382_2018_Klebsiella pneumoniae,2018,0.0
-fdadd8d4-e73a-44e7-9cb3-e61430364576_MALDI2,14751_2018_Klebsiella pneumoniae,2018,0.0
+22f74b39-7fe8-426a-b1d3-b3f181016b97,24377,2015,0.0
+269ab23d-210e-4a9f-8db6-ac4557db5380,11254,2015,0.0
+276bc93c-1f05-465e-adaf-2e0159a78344,627,2015,0.0
+4128baad-1b04-4577-801e-2a28654a560b,627,2015,0.0
+43dc2b3a-070a-4e06-93a6-ba35a9351d5f,22686,2015,0.0
+523095fa-6297-46c5-813e-9af060b94614,30347,2015,1.0
+583e6630-5ff1-4309-a347-836b9a158b80,627,2015,0.0
+64cb2e76-f540-4075-ad4d-21ffd45230a8,6397,2015,0.0
+65b284af-8bb7-426c-9033-dd716c05316b,24377,2015,0.0
+7de40d3e-c037-4972-85d1-14f32629dc31,11155,2015,0.0
+85c2ad18-9f92-4f3b-85d5-2b7c3ce931a2,24377,2015,0.0
+8c4acc4d-4e2c-40b3-8b10-c9974bfa1864,6397,2015,0.0
+a61f814c-656a-4022-bfbd-b29c03d4736c,592,2015,0.0
+b55104fc-6d45-4c88-beda-87cee367c8b1,9931,2015,0.0
+bf21dd92-ea17-40c2-b803-23b31eba85b5,24377,2015,0.0
+c9651e37-7644-45f6-898e-c01b7b5a237c,11155,2015,0.0
+dac35c99-46f9-453e-b205-2a400bfad564,30347,2015,1.0
+f6efdaa4-7818-4632-ae23-8815cd94f1da,24377,2015,0.0
+0335ac9c-7ca8-4a5f-95d8-0607cae4c8b4,21866,2016,0.0
+05b43e34-afb8-4de4-8852-4b32554daa20,22491,2016,0.0
+05d4c04d-f342-4302-8b6f-4eba6d0b1618,6744,2016,0.0
+0ac05290-b0cf-4203-b557-fc937d8d4a87,11969,2016,0.0
+0ade8b9f-c740-4c4e-8361-330b93765bd0,20126,2016,1.0
+0f9889c7-330e-46fd-99df-194d2dfb9aee,776,2016,0.0
+110c3fb9-617a-4239-8c70-d31be6f53720,21163,2016,0.0
+1254e6c1-b114-4350-9cf5-669879c7e5a3,933,2016,0.0
+12a170ee-d6d3-4afd-8431-f6350f82d538,13929,2016,1.0
+19d3c693-0ec4-429c-ae97-b7f32d9f15ec,26192,2016,0.0
+1c47d1e0-e811-4046-960f-a75d7c89f255,1336,2016,0.0
+25fa45d8-a600-470d-a830-99b1248808b7,6887,2016,0.0
+28a921e0-534f-4c60-acc1-071e754f85b2,2258,2016,0.0
+2a763e67-2c7b-4f5c-9dbb-8fd0a87791cc,11969,2016,0.0
+2d622ab0-c00f-4708-b667-f06baf61a304,26192,2016,0.0
+2ff2707d-d7d3-4579-b7e0-a2c8c9094418,13573,2016,0.0
+353aa592-463c-4063-a04b-4040e40a3003,20126,2016,1.0
+370313ac-6bee-45ab-824f-015c75694b2c,26192,2016,0.0
+380c41bc-f783-49af-b009-5aae68eb04bf,20126,2016,1.0
+39b30048-a83a-4ab7-9db3-95fd715c586c,11969,2016,0.0
+3b9a7920-d081-4871-9e24-2ab205941772,1649,2016,0.0
+405ad82e-f6c3-42f5-b2bb-9313618590b7,10505,2016,0.0
+424cd539-21a2-4683-92e9-d343c5c71f2d,13929,2016,1.0
+46ffa257-ffdf-40c8-b962-eb664d4ecdbc,22491,2016,0.0
+47e2c879-f2b5-49f5-98af-c831279f10eb,20126,2016,1.0
+4aeb27c9-401b-43a1-a5a5-4fe8e4ddc8e9,12414,2016,1.0
+50dc591e-4566-4b04-ac55-57a748539e41,12414,2016,1.0
+5207bce8-7ecd-4fbb-9e61-f3020bbf348c,1312,2016,0.0
+5274eba8-c4b3-4e30-bffd-0918ae82798c,20247,2016,0.0
+5323a158-9a7e-4a94-9e70-32ca2d890a2f,22486,2016,0.0
+54bc8600-75a2-443f-8367-9afaaaf5f7e1,1108,2016,0.0
+55937782-ac68-4858-a10c-f19a16fcfd45,6887,2016,0.0
+5871a6ea-41fd-4e88-883c-26d058fb1536,9184,2016,0.0
+589b778d-f192-4ce5-972e-ff9283311583,13929,2016,1.0
+58dcaa62-0ed6-4d8b-ad62-ff34d2e01aea,26192,2016,0.0
+5942d7b7-a31c-4a7c-8346-54c1e2a6b22e,10127,2016,0.0
+5e482689-3ccd-486c-80c4-40be561723e6,29501,2016,0.0
+5e4fe244-8136-4337-bc45-93284309dcd5,26192,2016,0.0
+6247bea6-ad69-474d-9a8e-0dd7841b5921,15966,2016,0.0
+6b8bd545-0fde-4351-ae38-ee88a9e5d8ba,21163,2016,0.0
+7115afae-829d-4a9a-8161-157639500c68,9466,2016,0.0
+716d6d0d-7be1-4d6c-883a-eebd18eb1697,29501,2016,0.0
+71814abf-d69f-4e2b-a764-b3f24d68f347,6266,2016,0.0
+733718ef-9d85-4e47-b46e-27dadb08ddc4,18081,2016,0.0
+74ecaaa8-08ed-4efe-8ebb-6b7d646d9f36,2429,2016,0.0
+750d4775-e2fb-4c68-a9ed-c66863ad0ae2,22491,2016,0.0
+7573794c-a6fa-4ba7-9ee1-1a5a38ab0183,13406,2016,0.0
+7788477a-d44a-41c4-ba94-30e5b6fc38b2,122,2016,0.0
+7ad8e7a3-dd6c-49bd-a89b-aba479d6242c,21866,2016,0.0
+7b856268-3ac0-4c75-a22d-270477c08a91,28563,2016,0.0
+7cd77819-d76f-4304-b196-dedef3bacd3b,15966,2016,0.0
+7ef35e0e-9e43-4cd3-8468-0d4da0be693a,21264,2016,0.0
+7fca6221-5cd2-46a8-97f2-7ea28467372e,1336,2016,0.0
+7ffc9f1e-e001-42a6-9616-9061dc79dedd,122,2016,0.0
+835c3f6f-b50d-468e-b847-c637828762ae,2576,2016,0.0
+8470ab77-9fb2-427e-9a10-6e204168d698,26192,2016,0.0
+850e7de0-c9e1-4787-b4e9-d7d04ea5a124,1402,2016,0.0
+857b3499-6f6d-477b-abaa-400de76313e4,2429,2016,0.0
+88b7b429-73c5-4597-a8cb-661076bbe312,2576,2016,0.0
+8bfc1aeb-7f18-4668-80e6-cda4a03e650f,1631,2016,0.0
+8c79ed40-2036-4dc5-9d82-edd40da3be8e,32736,2016,0.0
+8c851f87-c3f9-41a6-ac2c-eb088f722f61,9178,2016,1.0
+8e2adf57-b87d-47aa-8805-708554bd5a64,33226,2016,0.0
+90e583ab-e168-47df-aa3f-5dc1667bc203,113,2016,1.0
+91afcce3-135d-4248-9450-e08a12a186c0,9466,2016,0.0
+93f5ea88-95fc-451c-aa5c-b00fc9d2bd58,2489,2016,0.0
+94b5565d-8699-4aee-b45b-c7023fcb7a80,20126,2016,1.0
+95e07849-58cc-4011-85ab-94069e952059,13929,2016,1.0
+98492842-a4c2-4a53-b263-519255aee303,1631,2016,0.0
+98c92e58-bf91-44bd-8518-fff5149f1045,10297,2016,0.0
+991cc337-845f-4e11-ba9d-81aa78a4d5b1,1312,2016,0.0
+9e208f78-1155-42d7-9e85-816bd1e42f0f,122,2016,0.0
+a12c742f-92ce-4a47-aef9-5885900ce55c,15966,2016,0.0
+a3d23c59-93d3-4186-9aa2-03b2f872034d,21866,2016,0.0
+a875daa4-4440-443e-b224-4de3dbe95cc9,22486,2016,0.0
+ab260a00-4224-463f-abee-b4b79371beb7,21479,2016,0.0
+ac2f451e-8934-4dc6-8ffc-6e8f153ca1b2,15966,2016,0.0
+b137dae2-e945-4cfd-99ec-d8ffc0cbc238,12414,2016,1.0
+b2391e21-a642-40b8-9c94-402d5c13aba9,11969,2016,0.0
+b742b61a-3ce2-4f32-936d-2922572bfaec,28563,2016,0.0
+b7cb534f-334e-49b6-bc65-f7adff35943c,122,2016,0.0
+b8043606-5d53-4d80-ac93-fe4feb42d089,13406,2016,0.0
+bbe4b5df-7be8-4277-a069-9588f525b206,1312,2016,0.0
+bca57268-b026-44a2-ba08-ad89ce7b96df,22491,2016,0.0
+bdac7790-b97d-4288-99ee-9bfc8e931d28,6867,2016,0.0
+c031ee53-bfc1-4d0b-bf16-7fe00da8b7dc,32736,2016,0.0
+c1b764b2-eab1-4a1b-9bdc-bc8d725f32fd,20247,2016,0.0
+c297ed9e-32dd-4bd2-9ca7-4e4e1a6cb2c5,113,2016,0.0
+c4745039-78b0-4c9b-ad2c-e3c616ae858a,8837,2016,0.0
+c57cd1bf-b5ce-403f-a626-8e895e756203,32693,2016,0.0
+c7f508fd-e6e6-47a9-a8ef-5bfa9c1d288c,20126,2016,1.0
+c8a70438-66ef-4851-85ec-d2b709422e67,13929,2016,1.0
+ca7404c2-d715-4f02-9bbf-1c019ee41ba5,15966,2016,0.0
+ca9ad64c-3c90-4806-828c-086791a75328,21866,2016,0.0
+cbef2e9c-3802-428b-92ae-c2953c7bc797,12414,2016,1.0
+d29b92a2-09e6-4ae1-ae63-41edde4cdad0,15966,2016,0.0
+d5ca46b0-587f-4f8f-9451-75fe5f644b5e,15966,2016,0.0
+d73188e6-b8ff-4933-8d24-22a26a9445a0,10297,2016,0.0
+d7486d50-56df-486e-b2a8-a143a032682a,27057,2016,0.0
+db24e2ad-9b8e-44b1-acd3-3500e63b7404,25294,2016,0.0
+dd566e83-07bf-463b-840a-74c723201fce,32693,2016,0.0
+de8fdbdd-41c6-4505-8699-dfad6bc2d754,11969,2016,0.0
+ded82577-258b-4bdc-b611-409487646fc5,25294,2016,0.0
+e1858c9c-42f0-4e76-829d-d7d7b564e6ae,8384,2016,0.0
+e2bd7c15-6578-46f5-8418-f3ec5510974d,18081,2016,0.0
+e2d467c1-e34a-46bc-8c2a-089693360179,26192,2016,0.0
+e4223c51-736f-4fa6-8ef5-40f859d0ee0f,20126,2016,1.0
+e485957e-c147-427e-93e5-f5b5e2c49533,15966,2016,0.0
+e63ab40c-d840-4ce7-8129-9a75f8b8dd19,175,2016,0.0
+e7d2689b-e36c-4574-ba1a-5e730afdcdf8,2509,2016,0.0
+ec7b92a2-eebd-48d7-9ff1-f5e11854f873,122,2016,0.0
+ee020e52-d167-4a10-8935-adbe1061f078,175,2016,0.0
+f0cb3a4c-d78d-49d9-8a7c-4dba6a7521ca,1108,2016,0.0
+f2318345-1ec5-4312-843b-8dadf04b1a95,27792,2016,0.0
+f2d80b57-2f77-4443-8eb4-541da97611c4,1853,2016,1.0
+f3b21079-3ea6-44ea-a2b8-f15aa99ed681,26192,2016,0.0
+f59bde27-447b-4567-9294-56e50e69e4bb,1853,2016,1.0
+f74a469d-98c0-46f2-9313-d40adbc52a3a,6744,2016,0.0
+f7668e96-ae2d-4c4f-af78-b8b443bc4624,113,2016,1.0
+f7d7b4d2-cf1c-446c-ac63-f8967c79290c,20126,2016,1.0
+f85b8330-ded3-404d-8ac4-6124f57f5459,113,2016,1.0
+f8be70ca-d85f-48ea-b4f9-f2a4bb2e5291,10297,2016,0.0
+fa51fecc-72ab-4a8c-bcf2-b4ad2cc66372,1312,2016,0.0
+fa58050e-e294-46b9-bd91-c6ec468623ac,10297,2016,0.0
+fc5a5a56-1053-467c-acba-b319c87aa3e2,13929,2016,1.0
+fca8c62b-82ab-4b68-867b-02c0ec8e9a0a,25,2016,0.0
+fcca7165-9360-40bc-80fe-59f80170e11c,122,2016,0.0
+fdbb4e68-09b0-452b-9f93-5f7dd06cd8b7,21163,2016,0.0
+00bbad95-70b8-40e6-84a7-19ef040a644a_MALDI1,35357,2017,0.0
+01516bb5-825a-4a8c-aee8-259a375ed94a_MALDI1,15966,2017,0.0
+0197d821-4b22-4f5f-96b4-5c792cc33b18_MALDI1,946,2017,0.0
+083eda11-d500-4af3-a8aa-3c91c294c8fa_MALDI1,6266,2017,0.0
+092e743c-b2d2-464f-8a91-5506ebfc715e_MALDI1,10664,2017,0.0
+0a56f33c-9563-4391-b990-8501c104c297_MALDI1,30906,2017,0.0
+0aa5227b-28f5-41f4-9437-909c09354f94_MALDI1,1853,2017,1.0
+0af907d4-0420-4dba-8fd9-9723c5bf0909_MALDI1,1488,2017,0.0
+0c3c4533-0c94-47e1-b5dc-d84657ca0618_MALDI1,11384,2017,0.0
+0d8fa60a-1026-4bd6-9088-fe6af87de7cb_MALDI1,4002,2017,0.0
+0ee89e92-e62c-4047-966e-56af963bc55c_MALDI1,20581,2017,0.0
+0ff79cd6-524e-4d03-97cd-4e8b90dc9468_MALDI2,28924,2017,0.0
+118cecf3-5219-4f1c-b0e8-456f8975b698_MALDI1,24843,2017,0.0
+12f6a91c-ac05-44d3-a49b-2e02856c9ddd_MALDI1,1853,2017,1.0
+15a59f7f-d48e-45ac-8ddf-2262d3f33531_MALDI1,26698,2017,0.0
+16b2847e-ef19-4262-8d26-e6cc1206a15b_MALDI1,1853,2017,1.0
+186b7f66-0f51-41ea-8634-19e27405ac8d_MALDI1,7118,2017,0.0
+18741e1c-5e11-4a41-a996-e43a405759d4_MALDI1,1853,2017,1.0
+1b7b25f2-ac48-446f-bcef-5bd7eb3cea53_MALDI1,12414,2017,1.0
+1d2a8eb6-91bd-4c6e-894c-ce72fe86d166_MALDI1,29878,2017,0.0
+20f642a1-1683-4025-b6b4-e5f823577298_MALDI2,35419,2017,0.0
+22637179-a22f-4dfe-8756-5393d4c9e387_MALDI1,1853,2017,1.0
+228818b7-2aa5-4018-8548-6929423788b4_MALDI1,20581,2017,0.0
+23931b79-35d6-4923-b448-e93059b5296e_MALDI1,34468,2017,0.0
+23fd3369-030f-4b93-9207-1469b523d6ef_MALDI2,20581,2017,0.0
+254bc16a-5f0f-4e15-b9a9-09faea1e7f7c_MALDI1,28507,2017,1.0
+254ec869-dc96-4c16-bc64-b46c0558150e_MALDI1,18778,2017,0.0
+25bc8f53-777e-4b6b-8b28-7fdcadb6234d_MALDI1,25709,2017,0.0
+261dcba7-6272-4d57-822d-87bfab2b9cb0_MALDI1,25721,2017,0.0
+29871345-04c4-43a2-aa9b-170f3810a21b_MALDI1,1429,2017,0.0
+2b4a75a1-50b4-4ac7-a8ee-b0e3c541e7ac_MALDI1,11384,2017,0.0
+2cedeae5-80f6-4c60-9fdb-280be72d2c40_MALDI1,24692,2017,0.0
+2edf7aee-dfb5-47f3-81fc-b9185f3de03d_MALDI2,11205,2017,0.0
+3196636b-c61e-48c4-a228-a95cf5ad9f25_MALDI1,1853,2017,1.0
+34c7c9f4-bf7d-4dc8-aa7b-76a057e948a0_MALDI1,2391,2017,0.0
+36252b58-cb03-4a9e-96db-9e76627f932f_MALDI1,18597,2017,0.0
+36a3cde9-98f3-4eee-8b4d-ca37e2b1d4e9_MALDI1,11384,2017,0.0
+394b9e1c-29a5-416f-a51a-3aff0fd6bc7e_MALDI1,4287,2017,1.0
+3afddf2f-a416-496c-9d14-92dd744abafd_MALDI1,4343,2017,1.0
+3b80f6ff-ced7-4f14-b80e-41544e805829_MALDI1,20581,2017,0.0
+3d577f2e-e21e-4b4c-828b-387cdc9a119b_MALDI1,4451,2017,0.0
+3e1bcdf1-b0a6-4f40-8786-686ec6e1cb99_MALDI1,12621,2017,0.0
+3e5287f3-6f6c-4531-82ca-88ff554e973e_MALDI2,11205,2017,0.0
+4264d30e-855c-411c-88f0-ba0abf23a1ae_MALDI1,1853,2017,1.0
+42ab327a-1021-4ed2-9207-991828cfc7cc_MALDI1,2067,2017,0.0
+4379c1b2-7101-4bc5-a806-8f93243004e2_MALDI1,933,2017,0.0
+44a7cdaa-2889-4f9c-aa0f-3b0a2c29fe39_MALDI1,23502,2017,0.0
+44ec76b0-385e-4c52-a67d-6b454b903443_MALDI1,947,2017,1.0
+473d97de-2343-4611-ae4c-b25bb4e5f32b_MALDI1,8457,2017,0.0
+475535fd-cf61-49e6-8b1a-0b7a1ecdae09_MALDI1,34882,2017,1.0
+48224aba-a58c-4016-9f6c-64b6d76ca0e2_MALDI1,12237,2017,0.0
+48db5ebc-de7c-4d1a-bb42-5783dc7acf10_MALDI2,20581,2017,0.0
+49da1ac8-ecba-4452-8b96-1e97e93ae910_MALDI1,19713,2017,0.0
+4a712436-d014-4d4b-bb7a-d5cdffa522cb_MALDI1,26309,2017,0.0
+4c87edf7-546d-45b4-8d18-cd15350b8307_MALDI1,23502,2017,0.0
+4eecdc1b-2fe4-47d5-b859-f88d4432a785_MALDI1,933,2017,0.0
+4f613aa9-daaa-4059-9016-f05c9766cfc5_MALDI1,3558,2017,0.0
+505e8a7f-d1b7-4ee4-8531-dff6e52427a6_MALDI1,21666,2017,0.0
+512f252a-42fc-49f7-ba00-481fddd0de33_MALDI1,34026,2017,0.0
+5390d77d-dc79-4b0a-bb5b-c7857b9d4953_MALDI1,15966,2017,0.0
+543f61e6-7c53-4ae8-949f-947407a83f36_MALDI1,26698,2017,1.0
+55a3a9dc-4d62-4020-8e00-142ffba53f11_MALDI1,6541,2017,0.0
+574a8a5a-7eb9-4444-aa04-ea6ecca6ae6c_MALDI1,20064,2017,0.0
+583762ac-34f8-434e-8aa8-be3e5fc782f3_MALDI1,6867,2017,0.0
+59d4926f-21bd-47ef-bc1c-055ab401af1e_MALDI1,9805,2017,0.0
+5afc097b-53bf-4f5e-a5fa-21b3b0bdf7f1_MALDI1,35433,2017,0.0
+5b3f6dd5-65c6-46d9-bf52-156be8c0cc48_MALDI2,28924,2017,0.0
+5d15d5e6-f54a-4535-85b6-c195af57f8cd_MALDI1,34648,2017,0.0
+5e6dac3d-d2bc-45b1-beca-6e127d9b4cbb_MALDI1,2897,2017,1.0
+6291302f-4851-4b61-a182-102ce260c071_MALDI1,34648,2017,0.0
+658f0c89-c2ef-42d5-add3-649e4afb6696_MALDI1,34257,2017,0.0
+65995e07-531a-4bd0-a052-b0000732db80_MALDI1,30123,2017,0.0
+68341ab5-0415-4ba6-a368-726fe95d3da5_MALDI1,34468,2017,1.0
+6ad4701a-882e-4739-bae2-fd2a1d157b42_MALDI1,12237,2017,0.0
+6afc6c6b-f8ae-4cd6-946d-35bc0d44c245_MALDI1,34468,2017,1.0
+6b82d238-ce2b-4900-ad07-fa424577a786_MALDI1,34468,2017,1.0
+6c26d6f4-67e7-469f-b05d-39195d373a9b_MALDI1,35433,2017,0.0
+6d4ba809-6c5a-4679-ba09-a06851bd44c5_MALDI1,20581,2017,0.0
+6f06a701-f1a7-4d73-bf3e-1ef7f458af55_MALDI1,18975,2017,0.0
+71f98c7f-4dad-438e-9375-b98bc720da37_MALDI1,20581,2017,0.0
+724db36e-eaba-4cfa-b9d8-216b702f2da8_MALDI1,15966,2017,0.0
+7913a12f-80f7-4ebf-a181-f249122c4c95_MALDI1,9178,2017,0.0
+7921ed72-8136-4b62-98f2-66afa25f8878_MALDI1,34257,2017,0.0
+79703072-8d77-4421-b894-e82ad264c16f_MALDI1,15966,2017,0.0
+7ad13994-89c3-43b7-bf8e-97d4c58e46da_MALDI1,4526,2017,0.0
+7ce9fc05-68c1-4c7d-a667-f189bbdd07fc_MALDI1,29878,2017,0.0
+7e639bcc-a629-43ad-9983-778a7b1c6fe9_MALDI1,25709,2017,0.0
+7e9055f2-e238-4978-9ca1-599dd1f91159_MALDI1,34257,2017,0.0
+8196067d-dca3-4a66-baf6-d372b2699c7d_MALDI1,34187,2017,0.0
+81ca9de3-93fa-4624-976e-136cea620df4_MALDI1,10297,2017,0.0
+82a6c1a7-e786-4d20-8bd6-d92876745a3b_MALDI1,2576,2017,0.0
+8369274d-405c-4710-8ed6-5c7a544b980e_MALDI1,1853,2017,1.0
+83e14677-191d-4fa4-825c-bbf118abcf21_MALDI1,26698,2017,1.0
+84f5e646-044c-421f-b8c6-d88bf0b3b802_MALDI1,7435,2017,0.0
+856973da-b1e7-49a6-9d4d-55fac6ca681e_MALDI1,25603,2017,0.0
+875d04b7-2421-4c32-98c3-344f8690e72d_MALDI1,9181,2017,1.0
+89413686-e05e-4503-bf1f-bdd86343540a_MALDI1,15966,2017,0.0
+8acd3dad-6f5e-4e83-9902-1fe078eb64a6_MALDI1,15966,2017,0.0
+90d729de-4262-4d4b-bb68-9d3731fc4694_MALDI1,15966,2017,0.0
+90e7ca88-c942-4db1-8772-6d21ac4ad1f1_MALDI1,15966,2017,0.0
+91d8691b-3eb2-4cb0-a8a2-19ac2bf11286_MALDI1,1853,2017,1.0
+91db742d-49e8-441a-a6d9-95a22f73177b_MALDI2,13501,2017,0.0
+91f8b0a4-3d70-4650-b7c9-ce758835c4d4_MALDI1,16812,2017,0.0
+92595f09-cc29-416c-88f0-100ef1864e91_MALDI1,10033,2017,0.0
+92ceeec4-1355-4277-b68d-a6d99c6e8f0e_MALDI1,34257,2017,0.0
+94036877-c803-4c5b-970b-d7806ad9a85b_MALDI1,34051,2017,0.0
+9441bd15-5174-4e40-95c0-732fa68c5c9c_MALDI1,6266,2017,0.0
+9496d513-002d-466e-b916-3755d7986be2_MALDI1,30906,2017,0.0
+97c9469e-4714-4de3-832b-bdaa8132685d_MALDI1,1853,2017,1.0
+9994f668-1e2c-4209-874a-bcb7d73da541_MALDI1,6541,2017,0.0
+9ad64338-d66a-400f-b72a-afef9f4f750a_MALDI1,6867,2017,0.0
+9b1913cc-99bb-4e98-8665-1d75fe1ef0c7_MALDI1,35433,2017,1.0
+9b2e678c-af03-47d2-802f-c374b87c0cb2_MALDI1,15966,2017,0.0
+9da6afaa-cfb7-4c0a-a86e-f494e86119b6_MALDI2,28924,2017,0.0
+9faaf5ce-47a4-4e3f-9c84-b279a3228e07_MALDI1,35433,2017,0.0
+a32bde2f-03ee-481c-8ffe-3935799e8f03_MALDI1,42,2017,0.0
+a7a31ce2-5bf9-48d3-8e83-fc81a7bc1bf6_MALDI1,1416,2017,0.0
+a7f279cc-71b2-4139-9ee8-99c700b29447_MALDI1,12221,2017,0.0
+a86b4072-5c57-449e-a305-8f0cd5c95a2a_MALDI1,6541,2017,0.0
+a89b909e-7e0c-4e5d-b614-227ef93672e0_MALDI1,19713,2017,0.0
+ace4e59a-b647-4dcf-b043-61b0d9ec91d2_MALDI1,3714,2017,0.0
+adf26887-7b09-4ee4-8973-7220e7ca0064_MALDI1,15966,2017,0.0
+ae511773-ef40-48e2-8378-d0892682bdac_MALDI1,25359,2017,0.0
+ae61a1c1-6151-43dd-873d-7207c16b5702_MALDI1,34648,2017,0.0
+b03a3053-8d76-4c73-8c2c-ddce49f3b4fc_MALDI1,12237,2017,0.0
+b0c23e0e-1da2-4d3e-bb53-5c4a416b38e0_MALDI1,21666,2017,0.0
+b366bd60-4ecc-47b9-a599-3255b3882b2b_MALDI1,26698,2017,1.0
+b4d5903f-b636-411c-b783-72759574b932_MALDI1,32913,2017,0.0
+b6162eeb-eeee-4bb9-b4b8-9ff231354b94_MALDI1,1416,2017,0.0
+ba808b20-1075-46b2-8e1f-0ce520ebc636_MALDI1,27198,2017,0.0
+bad18940-bd9f-4504-b505-659d41ddb5a2_MALDI2,11205,2017,0.0
+bbed412c-57d6-4453-b67e-c17b8c489cf7_MALDI1,15966,2017,0.0
+bd31ce34-0827-4eaa-9a15-e253b8607515_MALDI1,15966,2017,0.0
+be52dfad-9755-481f-b2d6-b3dec926d4d2_MALDI1,20581,2017,0.0
+beae98a1-3a52-4888-a906-07974050249c_MALDI2,14576,2017,0.0
+bf35313d-a909-4437-8931-391bddc7e2f0_MALDI1,23502,2017,0.0
+c02b9bda-442e-44d1-a4ef-3eb1152503a4_MALDI1,23502,2017,0.0
+c04eb334-82dc-49b3-8253-520cbafd5ebf_MALDI1,28507,2017,1.0
+c099aea6-add5-4971-ab80-68b55565e867_MALDI1,6266,2017,0.0
+c18ee5f0-6ebf-44bb-9886-777efd8e8bab_MALDI1,24843,2017,0.0
+c1cb10e9-8ce2-4280-a6bb-d53cde81bd5c_MALDI1,933,2017,0.0
+c5b1bde4-8c43-454c-872b-9c8b4f70d62e_MALDI1,34026,2017,0.0
+c6ae88e5-24c8-41d9-9cb8-84a7acb15f7b_MALDI1,10033,2017,0.0
+c7ab2816-6fbe-43a4-a1c7-69ce5e94a5ee_MALDI1,18975,2017,0.0
+c8043ba0-6e2a-4740-ad74-e589c270c962_MALDI1,34468,2017,1.0
+c8f02ee1-eb9c-4943-a09b-527244e0237a_MALDI1,26698,2017,1.0
+cfce3dac-9730-40c1-98f6-fdfb93bbd2fa_MALDI1,26698,2017,1.0
+d0ef44ab-df36-4d87-bec6-2930db769464_MALDI2,34076,2017,0.0
+d12f6546-8cc9-49b8-baa6-ee0a2e902d82_MALDI1,933,2017,0.0
+d1ed2b6a-8988-4daa-b0f8-5d604fa436ed_MALDI1,15966,2017,0.0
+d2c266b3-f2d8-4f23-bcbf-fbcff226e291_MALDI1,823,2017,0.0
+d3b6c60e-8441-4960-9469-c456b4292b0d_MALDI1,30123,2017,0.0
+d4c0dfd3-c43c-4c9e-a5c5-d32181e00f7f_MALDI1,35433,2017,0.0
+d542c6ee-7c94-4e43-9052-db0a67e55fc3_MALDI1,3303,2017,0.0
+d78b3d72-547c-42df-b5d8-2d5ef788d83a_MALDI1,22098,2017,0.0
+d78dc03d-88cf-422a-92f8-ebb58bfdebb8_MALDI1,34468,2017,1.0
+d87c6133-59d1-47df-b12d-ecc9bc66d215_MALDI1,15966,2017,0.0
+d9c91ea8-1c80-491c-97ad-e0c986287428_MALDI2,20581,2017,0.0
+da8f8d6a-b856-4145-b005-6ac5f90a3f85_MALDI2,20581,2017,0.0
+db7998c4-9877-44ea-b46b-a2ce5a200456_MALDI1,34468,2017,1.0
+dc45be42-4450-4bde-aa28-671668bf94da_MALDI1,9398,2017,0.0
+dca367b6-9b61-496c-b63a-06161fcac68d_MALDI1,34468,2017,1.0
+dde5f996-6a5d-4a5d-b1b1-58c63aec0247_MALDI1,34468,2017,0.0
+e02c003b-cc82-49d2-82d1-8e162b3120ab_MALDI1,3096,2017,1.0
+e034cad3-e2a8-4adb-a34b-f3ec06da1755_MALDI1,24843,2017,0.0
+e1bb468a-693c-42c6-8bb8-d45220ba0a67_MALDI1,21666,2017,0.0
+e4bfb3bf-037e-4f67-8905-440a031d5cf3_MALDI1,3815,2017,0.0
+e4caa304-acc6-4f3e-9bd6-1adadcdee1ef_MALDI1,14531,2017,0.0
+e4ede7de-a2f3-44df-bbde-345382bde7fd_MALDI1,4254,2017,0.0
+e641b536-bf44-43b2-b994-a999957103c9_MALDI1,21666,2017,0.0
+e654dd39-3e20-4acb-ae8c-9f079ced72fc_MALDI1,13151,2017,0.0
+e6ce7d80-8331-4b98-8f55-5ceee3b189a7_MALDI1,14477,2017,0.0
+e7cc126b-bdf8-4ab6-91ee-5f0bd469a53e_MALDI1,23502,2017,0.0
+e9192ead-eb6d-42e8-9ee2-069df9cc537d_MALDI2,14576,2017,0.0
+ea06fd79-eb54-47ee-bfdf-630f921821d4_MALDI1,34468,2017,0.0
+ea5e27c2-dfca-44ec-b434-aecf20f52369_MALDI1,933,2017,0.0
+ead35d3c-75ee-4066-90ec-f30b86b18b4c_MALDI1,933,2017,0.0
+eb171ea6-9c2d-4f2f-9d09-9fd2084bc92b_MALDI1,34468,2017,1.0
+eb876953-eb8b-4186-8594-2c41616916f1_MALDI1,19713,2017,0.0
+ecc4435f-7af3-4f24-a221-a5726b358b6b_MALDI1,11257,2017,0.0
+ed024cd4-88ab-47fd-8d39-127faeab0468_MALDI1,15966,2017,0.0
+ef8b9243-012a-4333-9482-d5b3db152a4b_MALDI1,18975,2017,0.0
+ef95e799-ac8b-4d07-bad6-37f57ab5921c_MALDI1,3852,2017,0.0
+f144f7cf-cd7e-4ccd-8df6-f02668205aa9_MALDI2,28924,2017,0.0
+f2dffb8a-afe5-4e7b-96c6-aaddf2410c4f_MALDI1,20581,2017,0.0
+f38eba01-a6fd-46a0-93b7-41068d402a12_MALDI1,23502,2017,0.0
+f6136e74-eddf-407c-9ff1-bf97ba1a76bc_MALDI1,26315,2017,0.0
+f6ac8851-b36f-4894-97c8-6d2a402c2a7e_MALDI1,15966,2017,0.0
+f75ab84c-7782-4552-85d0-c7e9c445d8d9_MALDI1,933,2017,0.0
+f9328652-2c62-4b6c-8881-eb55a5647d0f_MALDI2,9181,2017,1.0
+fbaf3b9c-d1d4-49ff-9767-d3c047b54a96_MALDI1,8206,2017,0.0
+fc84e428-1df0-430a-880b-0c10adab97ba_MALDI1,9178,2017,0.0
+fea23a7d-9b50-468d-828b-bdcb0c3a7c25_MALDI1,24843,2017,0.0
+02d7ac99-4f44-4d3f-b72a-c9300980d18d_MALDI1,2874,2018,0.0
+032d7989-c976-4c24-b809-48d80c4f1571_MALDI2,27057,2018,0.0
+04408f00-653d-4c80-ab25-33bc6294dfca_MALDI1,35983,2018,0.0
+052416ec-46ee-49b6-b696-33bb770d9eca_MALDI2,12414,2018,1.0
+0555a31a-bada-441e-9813-36558500ced1_MALDI2,23594,2018,0.0
+06c5f62a-186d-4039-991f-905610027a76_MALDI1,35983,2018,0.0
+070045c0-1cab-43d2-83ac-09a2c5d7dbf8_MALDI1,21866,2018,0.0
+0a6ae5b1-7110-4acd-9829-dc9fceb66101_MALDI2,13698,2018,0.0
+0ca1ff7e-8ef9-473e-b0a6-d605be607554_MALDI2,28585,2018,0.0
+106bd82d-0f19-42c6-92da-ae0b63e5710a_MALDI2,5419,2018,0.0
+133518b8-b84e-44f7-80e1-1e5e181aed8a_MALDI1,10795,2018,0.0
+15999755-b77b-4208-8dd3-759431e47f18_MALDI2,26852,2018,0.0
+1757c1ba-4d87-425a-93a4-1522e5aa89d6_MALDI2,5836,2018,0.0
+17ceebf9-87d6-441b-9bad-c19ed6a66892_MALDI1,35416,2018,0.0
+18aa63b3-cc7e-43ed-8cce-73bab0433483_MALDI2,24649,2018,0.0
+1ac2fdc2-06c2-40ce-9a37-e073c02f9634_MALDI2,28536,2018,0.0
+216695d3-0726-4853-8980-9456a7999895_MALDI1,35945,2018,0.0
+26f45e7b-b8f3-4fd8-bd2d-e2f91d0de393_MALDI2,1336,2018,0.0
+279fe747-4d61-4646-a518-af13a7cf5acf_MALDI1,1336,2018,0.0
+2a5daf9a-6d87-4bc6-8a0e-82078070f313_MALDI1,5223,2018,0.0
+2bd9738a-59b3-4b7d-b7f5-350ecc501288_MALDI1,11123,2018,0.0
+2c889197-1eca-445b-b6ce-072160a1a51c_MALDI1,24649,2018,0.0
+2fc9bbb7-c64e-4319-9205-5ad50664a44a_MALDI2,5693,2018,0.0
+30f69bdb-3b25-4d5e-9065-100a6912dc84_MALDI2,30868,2018,0.0
+316e3226-f66e-4bbd-8ce0-c44541bfa133_MALDI2,11665,2018,0.0
+31936b83-ed48-41c1-a336-a48e40d9aed2_MALDI1,9125,2018,0.0
+31be6865-5ea7-4c3a-8a92-3ce51c87f4d6_MALDI1,11959,2018,0.0
+3875f960-9c1d-4f7b-a12a-d30ffc66ad2f_MALDI1,35983,2018,0.0
+39294dfe-5082-46f5-bf90-512807ea0ea6_MALDI2,28536,2018,0.0
+3d1cee06-814b-4fa7-ab74-35f2bafae37c_MALDI1,11959,2018,0.0
+3f515b54-e549-4834-be8e-43a505a6c3bb_MALDI2,37227,2018,1.0
+40a53942-64d6-4253-8ed1-84e9c13f63da_MALDI2,11769,2018,0.0
+4140b955-6a85-45d8-9cb0-9ccdd289a779_MALDI2,669,2018,0.0
+4162e8d7-484a-443e-9eff-57ad6c8c46f2_MALDI1,23997,2018,0.0
+42684d3e-a133-47bd-b696-99fc810d2b37_MALDI1,35945,2018,0.0
+427c0ad5-4103-40d8-b3d2-05243ae6ca0d_MALDI2,36553,2018,0.0
+434e327e-5a38-4146-864c-23201392c189_MALDI1,23997,2018,0.0
+4786e73a-e2a4-4443-bc76-977b95f54dac_MALDI2,24649,2018,0.0
+48d9d32e-85b5-48c6-abd5-b5a3fb4d1c5a_MALDI2,35419,2018,0.0
+4d6f2a6d-1c0a-4a3b-8b9c-43fff01b70d6_MALDI2,10812,2018,0.0
+4e699a81-2fe7-461a-a8d8-13e5bb733172_MALDI2,11205,2018,0.0
+4f3add61-48de-411d-96be-eaeef771d671_MALDI1,4769,2018,0.0
+5250722a-b8ce-4522-8750-d43a511aebf9_MALDI2,6316,2018,0.0
+533232e4-54db-4045-a9be-699277f0fd1f_MALDI2,36305,2018,0.0
+55104dfb-f1f7-418e-968f-7fa2b101c20c_MALDI2,9568,2018,0.0
+5bdfa5a5-e55c-4725-b3cd-c5f3a08734b5_MALDI2,33157,2018,0.0
+5bfc6825-94a3-495c-9c66-a8b542489294_MALDI1,2524,2018,0.0
+603c7050-75d7-4017-99b1-07188329f183_MALDI1,9125,2018,0.0
+65a92b98-af40-4e65-998c-511de219b3cf_MALDI1,2524,2018,0.0
+65c55a2c-fc1b-4f86-b570-2c3c0412870e_MALDI1,14627,2018,0.0
+6b39c1b6-c45c-46d2-9ff5-3aeeec373448_MALDI1,11769,2018,0.0
+6cdae6ed-2a4c-43c9-b283-da84b420240d_MALDI1,21866,2018,0.0
+6efb9e0b-d9db-4fd3-acc7-70c23e97a3bc_MALDI2,36497,2018,0.0
+705b23ac-03f5-432e-9c9b-c4137ba28874_MALDI2,11665,2018,0.0
+72d9f27d-e91a-4815-876c-85b19f270ed4_MALDI2,35419,2018,0.0
+7480df1f-b79c-40c4-bbd0-a531106bdda6_MALDI2,5223,2018,0.0
+79502c46-edd0-49a8-beb2-5340f5ba543c_MALDI1,2058,2018,0.0
+7e2742d4-eb9e-434b-b905-e9eb383c5312_MALDI1,19283,2018,1.0
+822c36ee-03a1-4d96-99b4-2bea2506b627_MALDI1,5223,2018,0.0
+82e549aa-6412-43a1-bec2-d697be499e9a_MALDI2,35955,2018,0.0
+845624e1-aea3-4399-a76b-2677cc1c78b1_MALDI2,23997,2018,0.0
+88950210-8ed4-4413-8c6e-550083783121_MALDI2,16993,2018,0.0
+89453205-c57f-4fa8-bd3f-aac36a211b24_MALDI1,7536,2018,0.0
+8b8d1d78-6695-415e-b6db-68113b67a3dd_MALDI2,30868,2018,0.0
+8e722856-9832-4641-8be8-d82b4557124b_MALDI1,22116,2018,0.0
+8f11e9d3-3fbb-4047-a940-8c15962f6a5b_MALDI2,35304,2018,1.0
+8fdc2c52-e4f6-4862-8790-39971793bc13_MALDI2,8303,2018,0.0
+977888da-7a7f-4267-9aa6-a74021345b8b_MALDI2,23772,2018,0.0
+977f02c5-fef7-4838-9fce-e393cc1cef65_MALDI2,30868,2018,0.0
+989a68fc-ce24-4266-84aa-3a787e6985a2_MALDI2,36497,2018,0.0
+9c9f6b99-841e-4d7a-af8b-51c69909231e_MALDI2,30868,2018,0.0
+a3fd56c4-40f0-48a6-abfd-cd3e37384155_MALDI2,36415,2018,0.0
+a65075e2-5877-4e58-a713-6afa638a604b_MALDI2,11205,2018,0.0
+a84af6a6-28e3-49cc-a483-911bab4722fd_MALDI2,35982,2018,0.0
+a91265a1-d88b-4c4b-b867-e298dae81849_MALDI2,5562,2018,0.0
+b04c7602-f65f-46e8-aed0-592d3de9903b_MALDI1,931,2018,0.0
+b1f692a3-1a60-43a3-9089-9b91d558b430_MALDI1,11769,2018,0.0
+b6131d2e-04dc-4493-bf43-bc182e10f184_MALDI2,35419,2018,0.0
+b62ab66f-58a2-4eb4-80c1-d4cc39964956_MALDI2,5676,2018,0.0
+b66a05e8-c984-4a36-b78a-c8b47f8989cb_MALDI2,4923,2018,0.0
+b69776f3-c8ae-4f2b-be0b-2d1b37cdffb0_MALDI1,2488,2018,0.0
+b881aafc-247a-4952-8be7-41b69eaac932_MALDI1,19283,2018,1.0
+b9485bb3-8f7d-426e-b756-141bedb41abc_MALDI2,6587,2018,1.0
+c1d74d99-0dab-435d-a3f7-0e971e03a78a_MALDI2,1488,2018,0.0
+c1d9ca31-cfe6-4d4d-bf92-2d944afca00c_MALDI1,9603,2018,0.0
+c1fa2b69-c419-4838-af5c-55d8a440e3d9_MALDI1,23997,2018,0.0
+c49e9f6a-b756-4096-9534-aa17395912f9_MALDI2,19283,2018,0.0
+c9f11960-44b5-43ee-b6a2-13d5c83077ed_MALDI1,9603,2018,0.0
+cb949798-9fc1-4b3e-8006-259bfcf6d266_MALDI1,19283,2018,1.0
+cced155e-9210-4368-b320-576ea771a51f_MALDI1,22116,2018,0.0
+cdedc5d6-e937-4f0f-893e-2d554fbf1a87_MALDI2,12414,2018,1.0
+d034c396-5f69-4400-89bf-242f9b26f537_MALDI1,26375,2018,0.0
+d1f4898c-bccc-41fe-8587-e52ffc0597c8_MALDI1,17904,2018,0.0
+d294f0df-d338-4f8e-b5ea-68275a025d07_MALDI1,19283,2018,1.0
+d4572b67-99b1-4726-a681-7757976653a4_MALDI2,30868,2018,0.0
+d49a83f2-5e93-42b6-b10d-8dc1013c8215_MALDI2,29647,2018,0.0
+d526de0d-c5c7-4a92-b240-420990e77335_MALDI2,5836,2018,0.0
+d6b79570-130a-4825-a091-a4abe472f8cc_MALDI2,24298,2018,0.0
+d6de1663-c338-4e4f-9dd2-9ba17e5a7a21_MALDI1,5337,2018,0.0
+d78b0e42-6797-4158-860b-bc1aeab0053a_MALDI2,30868,2018,0.0
+d7c97b3e-e212-470c-85eb-f6278743d928_MALDI1,2874,2018,0.0
+d873897b-f9f7-4f26-a143-f416d2b218fa_MALDI2,5223,2018,0.0
+daf0abe5-af35-4475-8421-71999a7a7100_MALDI1,28007,2018,0.0
+df8b22b6-37dd-4cc6-83f7-1d009e71dade_MALDI2,6316,2018,0.0
+dfaf946b-dacb-418b-9ddf-332324632949_MALDI2,10812,2018,0.0
+e07f2173-43c5-402b-9314-fe938ececc65_MALDI1,5223,2018,0.0
+e482deaf-037d-4bcc-b92d-f2a9a6bee8b9_MALDI2,37227,2018,1.0
+e4f8f2b3-fa77-425f-a52e-1c7eb1162a0b_MALDI1,36497,2018,0.0
+e5ea02f0-a778-4317-9992-69a45ce60bcd_MALDI2,11971,2018,1.0
+ea38128c-ed0f-4233-b19d-b7c8711378d5_MALDI1,35416,2018,0.0
+ee6604c5-da99-4eb4-9ae6-3dc9d893090d_MALDI2,17104,2018,0.0
+ee908f58-f16d-42c3-b362-cb2c58c9f3f3_MALDI2,19283,2018,1.0
+eefe73b9-f6d3-4da0-bfdb-5a34170e2599_MALDI1,26375,2018,0.0
+f09a858e-f2de-407d-9370-bccf0bba1eb9_MALDI2,4923,2018,0.0
+f782c88b-b57e-4cb9-91bf-b9cdc6e90f15_MALDI2,4697,2018,0.0
+f8e72e32-93cc-482b-b955-7362d8da529a_MALDI2,19283,2018,0.0
+f92e8a03-4109-4f4c-bc22-967aed658313_MALDI1,22116,2018,0.0
+faacbc11-a3ed-4a8f-a510-1928955530aa_MALDI2,19047,2018,0.0
+fafac41b-6f21-4f3c-9528-48c59aec70a7_MALDI2,30868,2018,0.0
+fb9bb2e8-9759-42df-8061-9b2368865578_MALDI2,941,2018,0.0
+fc78fde0-80ab-493d-8d25-af2729386f35_MALDI2,14376,2018,0.0
+fc894e8a-e82f-4762-8841-05ed3ecfed5b_MALDI2,17486,2018,0.0
+fd265d5d-de2b-4311-8ba7-0f39ab65b79b_MALDI1,6867,2018,0.0
+fdf98a4d-6bd2-4260-96f2-42219f6649f1_MALDI1,36415,2018,0.0
+fe8269b6-4fcd-4197-b6c9-75a5689fd427_MALDI2,1488,2018,0.0

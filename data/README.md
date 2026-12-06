@@ -50,15 +50,17 @@ Each CSV contains four columns: `code` (spectrum UUID), `group` (patient key; se
 
 ### Pairs generated
 
-| Species | Drug | Labelled spectra | Train | Test |
-|---------|------|-----------------|-------|------|
-| Staphylococcus aureus | Oxacillin | 3790 | ~3032 | ~758 |
-| Escherichia coli | Ceftriaxone | 4961 | ~3969 | ~992 |
-| Klebsiella pneumoniae | Ceftriaxone | 2860 | ~2288 | ~572 |
+Regenerated on 2026-12-06 with the numeric-patient-base grouping (spectra / patients):
 
-Exact counts are in each `metadata.json`.
+| Species | Drug | Labelled spectra | Holdout train | Holdout test | Temporal train (2015-2017) | Temporal test (2018) |
+|---------|------|-----------------|---------------|--------------|----------------------------|----------------------|
+| Staphylococcus aureus | Oxacillin | 3790 | 3011 / 1355 | 779 / 338 | 2275 / 1107 | 1204 / 586 |
+| Escherichia coli | Ceftriaxone | 4961 | 3941 / 1836 | 1020 / 459 | 3366 / 1585 | 1386 / 710 |
+| Klebsiella pneumoniae | Ceftriaxone | 2860 | 2320 / 1058 | 540 / 265 | 1929 / 916 | 775 / 407 |
 
-### Cross-year patients (fixed in code, splits pending regeneration)
+Exact counts (and resistant counts for the non-test partitions) are in each `metadata.json`.
+
+### Cross-year patients (fixed and regenerated on 2026-12-06)
 
 `patient_no` encodes year+species (`{num}_{year}_{species}`). The splits committed on
 2026-11-28 used the full `patient_no` as group key, so the same patient seen in two
@@ -67,10 +69,18 @@ share 47 / 29 / 40 numeric bases for E. coli / K. pneumoniae / S. aureus). The s
 applies to the temporal split: a patient seen in 2016 and again in 2018 stayed in train
 (66 / 45 / 72 shared bases between temporal train and the 2018 test).
 
-`scripts/generate_splits.py` now groups by the numeric base. The committed CSVs must
-be regenerated with DRIAMS data (`python scripts/generate_splits.py`) and every CV
-result rerun. Until then `tests/test_splits_real.py::test_zero_patient_base_overlap`
-reports them as xfail; after regeneration it enforces zero overlap.
+`scripts/generate_splits.py` now groups by the numeric base, and the committed CSVs
+were regenerated with it on 2026-12-06 (logbook Session 16). The `group` column now
+holds the numeric base. `tests/test_splits_real.py::test_zero_patient_base_overlap`
+enforces zero overlap between train and test (holdout and temporal). Every result
+produced before this date used the old splits and must be rerun.
+
+Measured on the DRIAMS-A id tables (2015-2018): no `patient_no` of the three labelled
+pairs breaks the `{num}_{year}_{species}` format (the 27,604 `nan_{year}_{species}`
+rows of the full table belong to other species/unlabelled rows). Bases seen in more
+than one year: 155 / 159 / 88 (S. aureus / E. coli / K. pneumoniae). Their resistance
+label agrees across consecutive years in 95% / 89% / 95% of cases (shuffled null:
+57% / 53% / 58%), which supports reading the base as a patient identifier.
 
 ### Hospital split
 

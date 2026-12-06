@@ -5,128 +5,128 @@
   },
   "seed": 42,
   "label_rules": "R=1,S=0,I=1,discard=-/NaN/mixed",
-  "group_def": "patient_no (format: {num}_{year}_{species}; year already embedded)",
+  "group_def": "numeric patient base of patient_no (format {num}_{year}_{species}); the same patient is kept in one partition across years",
   "temporal_test_year": 2018,
-  "note_residual_leakage": "patient_no embeds year+species. The same underlying patient appearing in multiple years gets different patient_no values and may land in different CV folds. This is documented and DEFAULT pending team validation.",
+  "cv": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)",
   "hospital_split": "not generated \u2014 B/C/D data not downloaded",
-  "generated_date": "2026-11-28",
+  "generated_date": "2026-12-06",
   "sha256": {
-    "holdout_train.csv": "7f7fe8e6dcfa551a492a26c6aafab6044c8e4af0f4007e4c1e6d14adc5dc3be1",
-    "holdout_test.csv": "0ca2e3801e88a8c161c18cbbe20c2dc8e3f611637aaecd47af8738f4439d7107",
-    "cv_fold0_train.csv": "375bb51ed611bbc8e2e1c4e30c643986c51afa2f3242984ac45648ca8d717532",
-    "cv_fold0_val.csv": "3e6b9ef11c0933b73a1e8deb27e03d2fdc543cc12ec9ea012450c9f25374167d",
-    "cv_fold1_train.csv": "e74cc112b30b256c26039a96fd6efffe623ec183aa3a12a9320d7c9342be69f7",
-    "cv_fold1_val.csv": "451a6f967e68bffa48a232bf3134a946ce5f1fdefe815313df31abd142e767a6",
-    "cv_fold2_train.csv": "60c20f4b1691119dec76b978fd557ca8b868e4e70bf7cc27790c134c38bb9ed9",
-    "cv_fold2_val.csv": "2837de1596ead3016ff0f8364f21320364bce05b3153d1a252aa7aa5b2910bc8",
-    "cv_fold3_train.csv": "3824579b0881640d9f0b4798135488922b0ada4a7ea4a3a002423eab4f81949d",
-    "cv_fold3_val.csv": "841b9a0266d458dfa4ff6101588aea61f46bae7492c258be7f5d9bd846ed977a",
-    "cv_fold4_train.csv": "5398a08beccf9e31d38a36ff3feae04d2e17bd3409de91295d573155a760e513",
-    "cv_fold4_val.csv": "63aa00713170b9448137f384a5ecaf6ec2a3e7a3893d394ad13b6595c1530e6f",
-    "temporal_train.csv": "cb2397a07f2fc43a234aa81e7f230e9e0aa108801c66538fca4cb5e53b47bd9c",
-    "temporal_test.csv": "fdc2add4b895603f90467aa4478206429995fdf371f5ff550ec5dfadccb52da9"
+    "holdout_train.csv": "45c054f4e71245befd6f32bb3483f4ffc16326b9474d335f5c6ee8d1c611769a",
+    "holdout_test.csv": "4f2a6aaedaefe5f1d0e8b349a10cdefb05bfaece3038797408cd51029bec6ef6",
+    "cv_fold0_train.csv": "dc8189a1709807a9e5d5e8f85bf411d19764c108c4eaae6b21af6b37d11dd4f1",
+    "cv_fold0_val.csv": "3c60aa7d9c7b0796cd73160156a47d1c34e3bd0ca6ae11b64bfe609601135c4d",
+    "cv_fold1_train.csv": "b746b64f5f086048d8b5f7eb2b93b4c28cea87593120f8886e721f9f844eca14",
+    "cv_fold1_val.csv": "f88fc15d96a0726b32881aff3c10a8bfe950b756a164760352b9f418064b3ed6",
+    "cv_fold2_train.csv": "0de87202badd3ecae3c5ec465e44ceacb3cefc3f0479ad195381ab8f582d6104",
+    "cv_fold2_val.csv": "b82d76398f30b88464579712d0eeca02992553e89e5b6d349164b3cfd201845b",
+    "cv_fold3_train.csv": "b398f9e125b92a6d023340be93d638975adc9edd41fb92dc1cc0a0a9e99b0e4f",
+    "cv_fold3_val.csv": "d62652687e5520eb9601a8ccc38fd6996736dd878cc79c6887416f438293b3d7",
+    "cv_fold4_train.csv": "ce8aa0b59dc297ebd25e39e32198b3a490851584d72f8c95c4cbc8159f3c6fb1",
+    "cv_fold4_val.csv": "94984ff1be04b99ed0cc6c77b1b480fa3945a680804155a13a6376d383e9363e",
+    "temporal_train.csv": "e6d3613391203fde374a637c1df183cb5ac81338aa7878ce87f96531738cf402",
+    "temporal_test.csv": "4fb1c98d96f207bc1cdac1413ffcbc7dfbebab5ebff18aefabce70ef60fea2a5"
   },
   "partitions": {
     "holdout_train": {
-      "n_spectra": 4010,
-      "n_patients": 1953,
-      "n_positive": 867,
-      "n_negative": 3143,
-      "prevalence": 0.21620947630922693
+      "n_spectra": 3941,
+      "n_patients": 1836,
+      "n_positive": 860,
+      "n_negative": 3081,
+      "prevalence": 0.21821872621162142
     },
     "cv_folds": [
       {
         "fold": 0,
         "train": {
-          "n_spectra": 3208,
-          "n_patients": 1563,
-          "n_positive": 690,
-          "n_negative": 2518,
-          "prevalence": 0.21508728179551123
+          "n_spectra": 3152,
+          "n_patients": 1470,
+          "n_positive": 688,
+          "n_negative": 2464,
+          "prevalence": 0.2182741116751269
         },
         "val": {
-          "n_spectra": 802,
-          "n_patients": 390,
-          "n_positive": 177,
-          "n_negative": 625,
-          "prevalence": 0.22069825436408977
+          "n_spectra": 789,
+          "n_patients": 366,
+          "n_positive": 172,
+          "n_negative": 617,
+          "prevalence": 0.21799746514575413
         }
       },
       {
         "fold": 1,
         "train": {
-          "n_spectra": 3208,
-          "n_patients": 1563,
-          "n_positive": 688,
-          "n_negative": 2520,
-          "prevalence": 0.2144638403990025
+          "n_spectra": 3150,
+          "n_patients": 1471,
+          "n_positive": 687,
+          "n_negative": 2463,
+          "prevalence": 0.2180952380952381
         },
         "val": {
-          "n_spectra": 802,
-          "n_patients": 390,
-          "n_positive": 179,
-          "n_negative": 623,
-          "prevalence": 0.2231920199501247
+          "n_spectra": 791,
+          "n_patients": 365,
+          "n_positive": 173,
+          "n_negative": 618,
+          "prevalence": 0.21871049304677623
         }
       },
       {
         "fold": 2,
         "train": {
-          "n_spectra": 3208,
-          "n_patients": 1563,
-          "n_positive": 751,
-          "n_negative": 2457,
-          "prevalence": 0.23410224438902744
+          "n_spectra": 3155,
+          "n_patients": 1468,
+          "n_positive": 689,
+          "n_negative": 2466,
+          "prevalence": 0.21838351822503962
         },
         "val": {
-          "n_spectra": 802,
-          "n_patients": 390,
-          "n_positive": 116,
-          "n_negative": 686,
-          "prevalence": 0.14463840399002495
+          "n_spectra": 786,
+          "n_patients": 368,
+          "n_positive": 171,
+          "n_negative": 615,
+          "prevalence": 0.21755725190839695
         }
       },
       {
         "fold": 3,
         "train": {
-          "n_spectra": 3208,
-          "n_patients": 1562,
-          "n_positive": 682,
-          "n_negative": 2526,
-          "prevalence": 0.2125935162094763
+          "n_spectra": 3153,
+          "n_patients": 1473,
+          "n_positive": 688,
+          "n_negative": 2465,
+          "prevalence": 0.2182048842372344
         },
         "val": {
-          "n_spectra": 802,
-          "n_patients": 391,
-          "n_positive": 185,
-          "n_negative": 617,
-          "prevalence": 0.23067331670822944
+          "n_spectra": 788,
+          "n_patients": 363,
+          "n_positive": 172,
+          "n_negative": 616,
+          "prevalence": 0.2182741116751269
         }
       },
       {
         "fold": 4,
         "train": {
-          "n_spectra": 3208,
-          "n_patients": 1561,
-          "n_positive": 657,
-          "n_negative": 2551,
-          "prevalence": 0.2048004987531172
+          "n_spectra": 3154,
+          "n_patients": 1462,
+          "n_positive": 688,
+          "n_negative": 2466,
+          "prevalence": 0.21813570069752694
         },
         "val": {
-          "n_spectra": 802,
-          "n_patients": 392,
-          "n_positive": 210,
-          "n_negative": 592,
-          "prevalence": 0.26184538653366585
+          "n_spectra": 787,
+          "n_patients": 374,
+          "n_positive": 172,
+          "n_negative": 615,
+          "prevalence": 0.21855146124523506
         }
       }
     ],
     "temporal_train": {
-      "n_spectra": 3575,
-      "n_patients": 1731,
-      "n_positive": 830,
-      "n_negative": 2745,
-      "prevalence": 0.23216783216783216
+      "n_spectra": 3366,
+      "n_patients": 1585,
+      "n_positive": 742,
+      "n_negative": 2624,
+      "prevalence": 0.22043969102792632
     }
   }
 }
