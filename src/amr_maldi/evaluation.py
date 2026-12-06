@@ -51,3 +51,45 @@ def summarize(per_fold: pd.DataFrame, group_cols: Sequence[str] = ()) -> pd.Data
     out = per_fold.groupby(list(group_cols))[metric_cols].agg(["mean", "std"])
     out.columns = [f"{m}_{s}" for m, s in out.columns]
     return out.reset_index()
+
+
+def bootstrap_metrics(
+    y_true: np.ndarray,
+    y_prob: np.ndarray,
+    groups: np.ndarray | None = None,
+    n_boot: int = 1000,
+    seed: int = 0,
+) -> pd.DataFrame:
+    """Bootstrap distribution of every metric in `metrics.evaluate`.
+
+    If `groups` is given, whole groups (patients) are resampled; otherwise single
+    spectra (used for DRIAMS-B/C/D, which have no patient id; may underestimate
+    variance). Resamples with a single class are skipped. One row per resample.
+    """
+    y_true = np.asarray(y_true)
+    y_prob = np.asarray(y_prob)
+    rng = np.random.default_rng(seed)
+    if groups is None:
+        units = [np.array([i]) for i in range(len(y_true))]
+    else:
+        groups = np.asarray(groups)
+        units = [np.flatnonzero(groups == g) for g in np.unique(groups)]
+    rows = []
+    for _ in range(n_boot):
+        pick = rng.integers(len(units), size=len(units))
+        idx = np.concatenate([units[k] for k in pick])
+        if len(np.unique(y_true[idx])) < 2:
+            continue
+        rows.append(evaluate(y_true[idx], y_prob[idx]))
+    return pd.DataFrame(rows)
+
+
+def summarize_bootstrap(boot: pd.DataFrame, point: dict[str, float]) -> dict[str, float]:
+    """Point estimate plus bootstrap std and 95 % percentile interval per metric."""
+    out = {}
+    for m, v in point.items():
+        out[m] = v
+        out[f"{m}_std"] = float(boot[m].std(ddof=1))
+        out[f"{m}_lo"] = float(boot[m].quantile(0.025))
+        out[f"{m}_hi"] = float(boot[m].quantile(0.975))
+    return out

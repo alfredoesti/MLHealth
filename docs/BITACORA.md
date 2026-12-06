@@ -304,3 +304,41 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m3-cnn-pike` (stacked on `feat/m2-tuning`): `src/amr_maldi/models/{__init__,cnn,pike}.py`, `src/amr_maldi/run.py`, `configs/m3_tuned.yaml`, `tests/test_m3_models.py`, `tests/test_m2_pipeline.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - M4 temporal development experiment (2015-2016 -> 2017) for all five methods.
+
+---
+
+### 2026-12-01 · Alfredo · Session 10 · Milestone: M4 (temporal development experiment, final evaluation prepared)
+**Session goal:** Measure what is lost when data move forward in time, using development data only, and prepare (not run) the final evaluation on the frozen 2018 temporal test and on DRIAMS-B/C/D.
+**What was done:**
+- `evaluation.py`: `bootstrap_metrics` (patient-level bootstrap when groups are given, spectrum-level otherwise; single-class resamples skipped) and `summarize_bootstrap` (point value + std + 2.5/97.5% percentiles).
+- `tuning.py`: `select_and_fit` factored out of `tune_and_cross_validate` (behaviour-preserving; same `seed + i` per fold) so the temporal and final experiments reuse the exact same tuning protocol.
+- `src/amr_maldi/generalisation.py`: development experiment on `temporal_train` restricted to `holdout_train` codes (A's internal hold-out test never touched). Train = 2015-2016 minus an in-time patient hold-out (one stratified grouped fold, ~20%); the same tuned model is scored in-time (held-out 2015-2016 patients) and out-of-time (2017). Degradation = out-of-time minus in-time with bootstrap intervals. `configs/m4_temporal_dev.yaml` (methods, spaces and budget identical to `baseline_tuned` + `m3_tuned`, enforced by a test).
+- `src/amr_maldi/final_eval.py` + `scripts/final_evaluation.py`: final evaluation (train on all of `temporal_train` -> 2018 temporal test; train on A `holdout_train` -> B/C/D with spectrum-level bootstrap and the low-power flag). Every function that reads a frozen test file raises `PermissionError` unless called with `confirm=True`, and the script refuses to run without `--confirm-final-evaluation`. `configs/m4_final.yaml`. **Not run.**
+- `tests/test_m4.py`: synthetic fake-project tests only (bootstrap, grouped disjointness, delta definition, the dev experiment never opens a file with "test" in its name, final evaluation refuses without confirmation, end-to-end on synthetic data).
+**Decisions (and why):**
+- The development experiment uses 2017 as the out-of-time year so that method choices and the analysis of "what is lost" are made without touching the frozen 2018 test.
+- In-time and out-of-time are scored by the same fitted model, so the delta isolates the time shift (not training-set differences).
+- The final evaluation is gated in code, not only by convention: it requires Alfredo's explicit go-ahead.
+**Results / numbers (with config and seed):** `configs/m4_temporal_dev.yaml`, seed 42, 1000 bootstrap resamples. Train n = 736 / 940 / 534 spectra (S. aureus / E. coli / K. pneumoniae); in-time n = 184 / 235 / 133; out-of-time (2017) n = 1159 / 1697 / 986. Delta AUROC (out-of-time minus in-time) [95% CI]:
+
+| Pair | LR | LightGBM | MLP | PIKE-GP | 1D-CNN |
+|---|---|---|---|---|---|
+| S. aureus / Oxacillin | -0.020 [-0.118, 0.068] | -0.024 [-0.143, 0.107] | +0.028 [-0.102, 0.149] | -0.030 [-0.106, 0.048] | -0.050 [-0.158, 0.064] |
+| E. coli / Ceftriaxone | -0.056 [-0.137, 0.032] | -0.018 [-0.114, 0.082] | -0.050 [-0.136, 0.045] | -0.071 [-0.145, 0.017] | -0.028 [-0.134, 0.079] |
+| K. pneumoniae / Ceftriaxone | +0.002 [-0.167, 0.130] | -0.002 [-0.142, 0.133] | -0.116 [-0.231, 0.033] | -0.059 [-0.234, 0.065] | +0.075 [-0.144, 0.233] |
+
+- Out-of-time AUROC (2017), S. aureus / E. coli / K. pneumoniae: PIKE-GP 0.870 / 0.807 / 0.765; LightGBM 0.787 / 0.829 / 0.712; LR 0.856 / 0.773 / 0.770; MLP 0.802 / 0.712 / 0.662; CNN 0.670 / 0.620 / 0.654.
+- AUROC drops in 12 of 15 method-pair combinations, but **every 95% CI includes 0**: with ~130-235 in-time spectra the experiment cannot detect drops much below ~0.1.
+- Delta AUPRC is negative in 14/15 cases (e.g. E. coli PIKE-GP -0.138 [-0.265, 0.013]), but AUPRC depends on prevalence, which falls over time in the development data: S. aureus 23% (2016) -> 20% (2017), E. coli 26% -> 22%, K. pneumoniae 19% -> 13%. Part of the AUPRC loss is label shift, not worse ranking.
+- With less training data (2015-2016 only), PIKE-GP has the best out-of-time AUROC on S. aureus and is competitive on the others; the CNN stays the weakest. PIKE-GP ECE rises to ~0.2 here (vs 0.05-0.07 in CV): its calibration is not stable with a smaller training set / under shift (input for M5).
+**Problems / open questions:**
+- Low power of the in-time hold-out; a repeated-split design (several seeds) would narrow the intervals.
+- Cross-year patients: groups are year-specific `patient_no`, so a patient seen in 2015-2016 and again in 2017 is not detected. Spectra in the evaluation sets whose numeric patient base also appears in training: 2017 out-of-time 105/1159 (S. aureus), 108/1697 (E. coli), 85/986 (K. pneumoniae); in-time 0/184, 4/235, 0/133. If these are the same patients, out-of-time scores are inflated and the measured drop is biased towards zero. Depends on the pending cross-year grouping decision.
+- In the output CSV, the delta row now has `n` empty and `n_boot_pairs` = number of paired bootstrap resamples (the run above wrote 1000 into `n`).
+- The delta CI combines independent in-time and out-of-time resamples (unpaired), which is correct for two disjoint evaluation sets.
+- The tuned-baseline CV run (Session 8) was launched from this branch (commit `942b992`), after the `select_and_fit` refactor; behaviour is identical.
+- The final evaluation (2018 temporal test and B/C/D) needs Alfredo's explicit go-ahead. Pending team decisions (cross-year patient grouping, INTRINSIC_RESISTANCE, S. aureus proxy at D) should be settled first because they change the training data.
+**Files, branches and PRs touched:**
+- Branch `feat/m4-generalisation` (stacked on `feat/m3-cnn-pike`): `src/amr_maldi/{evaluation,tuning,generalisation,final_eval}.py`, `scripts/final_evaluation.py`, `configs/m4_{temporal_dev,final}.yaml`, `tests/test_m4.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- Team review of the stacked PRs; then, only with Alfredo's go-ahead, `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation` (and `--mode external`). Meanwhile M5 (calibration/abstention) can start on CV predictions.

@@ -4,9 +4,9 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## Current state (update at the end of every session)
 
-- **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges (PR #1, PR #2, both CI green)
-- **In progress:** M2 — evaluation pipeline (PR #3), external test sets (PR #4), equal-effort tuning (PR #5) and M3 methods (branch `feat/m3-cnn-pike`), all stacked; retarget to `main` once M1 is merged
-- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3 -> #4 -> #5 -> M3 PR; (2) M4 temporal development experiment; (3) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Tuned baselines: `python -m amr_maldi.run --config configs/baseline_tuned.yaml` (outputs in `results/baseline_tuned/`).
+- **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges (PR #1, PR #2, both CI green); M2 baselines and M3 methods done pending review (#5, #6)
+- **In progress:** stacked PRs: evaluation pipeline (#3), external test sets (#4), equal-effort tuning (#5), M3 methods (#6), M4 temporal development + gated final evaluation (branch `feat/m4-generalisation`); retarget to `main` once M1 is merged
+- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3 -> #4 -> #5 -> #6 -> M4 PR; (2) settle the pending decisions below; (3) only with Alfredo's explicit go-ahead: `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation` and `--mode external`; (4) M5 calibration/abstention on CV predictions; (5) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Tuned baselines: `python -m amr_maldi.run --config configs/baseline_tuned.yaml` (outputs in `results/baseline_tuned/`).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
 - **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable — currently none available either).
 - **Last updated:** 2026-12-01 · Alfredo
@@ -41,8 +41,8 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 **Done when:** both methods run from YAML on the shared pipeline (`python -m amr_maldi.run --config configs/m3_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M4 · RQ-c · Temporal and cross-hospital generalisation
-- [ ] Train on early years -> test on the final year (all methods)
-- [ ] Train on DRIAMS-A -> test on B/C/D — external test sets frozen in `data/splits/*/external/` (B/C/D, 2018, no patient_no -> spectrum bootstrap; low power: S. aureus@B, K. pneumoniae@B; S. aureus@D not available). Evaluation not run yet (needs Alfredo's go-ahead).
+- [ ] Train on early years -> test on the final year (all methods) — development version done (2015-2016 -> 2017, `configs/m4_temporal_dev.yaml`, all 5 methods, bootstrap CIs; all CIs include 0, logbook Session 10). Final 2018 evaluation prepared (`scripts/final_evaluation.py`, gated) but **not run** (needs Alfredo's go-ahead)
+- [ ] Train on DRIAMS-A -> test on B/C/D — external test sets frozen in `data/splits/*/external/` (B/C/D, 2018, no patient_no -> spectrum bootstrap; low power: S. aureus@B, K. pneumoniae@B; S. aureus@D not available). Evaluation code ready (`--mode external`), not run (needs Alfredo's go-ahead).
 - [ ] What is lost and why; simple adaptation or fine-tuning
 **Done when:** a degradation figure/table per method with uncertainty exists.
 
