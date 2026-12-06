@@ -270,3 +270,37 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m2-tuning` (stacked on `feat/m4-external-splits`): `src/amr_maldi/tuning.py`, `src/amr_maldi/run.py`, `configs/baseline_tuned.yaml`, `tests/test_tuning.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - M3 methods with the same tuning budget; comparison with Weis 2022.
+
+---
+
+### 2026-12-01 · Alfredo · Session 9 · Milestone: M3 (additional methods)
+**Session goal:** Add two methods motivated by the problem and run them with exactly the same tuning budget and protocol as the baselines.
+**What was done:**
+- `src/amr_maldi/models/cnn.py`: `CNN1DClassifier`, a small 1D-CNN (three conv layers with batch norm and max pooling, adaptive max pooling to 16 positions, linear head) with an sklearn-like API; per-bin standardisation fitted on the training rows; early stopping on a seeded 10% split of the training rows.
+- `src/amr_maldi/models/pike.py`: `HeatSmoother` + `build_pike_gp`, a PIKE-style GP classifier: Gaussian smoothing with variance 2t (equivalent to PIKE heat diffusion on a regular bin grid), L2 normalisation, `GaussianProcessClassifier` with a fixed scaled linear kernel (`t` and `amplitude` are tuned, not optimised by marginal likelihood).
+- Both registered in `models.MODELS`; `configs/m3_tuned.yaml` uses the same `tuning` block as `baseline_tuned.yaml` (8 random configurations, one patient-grouped inner split, selection by inner AUPRC). `tests/test_m3_models.py`.
+**Decisions (and why):**
+- PIKE-style GP: designed for MALDI-TOF (Weis et al. 2020); heat diffusion makes similarity tolerant to small m/z shifts between instruments and periods (RQ-c), and a GP gives probabilistic outputs relevant to calibration/abstention (RQ-d). Implemented on binned spectra, not peak lists, so it is "PIKE-style", not the original peak-based kernel.
+- 1D-CNN: convolutions learn local peak patterns with some translation tolerance, the deep-learning counterpart to the hand-designed diffusion; tests whether learned features beat binned features with ~2-3k spectra per pair.
+- Same budget as the baselines (fair comparison rule); no extra tuning for the new methods.
+**Results / numbers (with config and seed):** `configs/m3_tuned.yaml`, seed 42, 5 outer folds over `holdout_train`, mean +- std (runtime ~3 h on 16 CPUs):
+
+| Pair | Model | AUROC | AUPRC | Sens@Spec90 | ECE | Brier |
+|---|---|---|---|---|---|---|
+| S. aureus / Oxacillin | PIKE-GP | 0.876 +- 0.045 | 0.762 +- 0.068 | 0.723 +- 0.055 | 0.060 +- 0.038 | 0.089 +- 0.009 |
+|  | 1D-CNN | 0.784 +- 0.042 | 0.598 +- 0.056 | 0.511 +- 0.049 | 0.061 +- 0.017 | 0.117 +- 0.013 |
+| E. coli / Ceftriaxone | PIKE-GP | 0.852 +- 0.029 | 0.743 +- 0.034 | 0.644 +- 0.061 | 0.052 +- 0.020 | 0.102 +- 0.020 |
+|  | 1D-CNN | 0.753 +- 0.029 | 0.616 +- 0.057 | 0.529 +- 0.046 | 0.056 +- 0.014 | 0.124 +- 0.023 |
+| K. pneumoniae / Ceftriaxone | PIKE-GP | 0.791 +- 0.072 | 0.612 +- 0.061 | 0.575 +- 0.077 | 0.069 +- 0.013 | 0.093 +- 0.021 |
+|  | 1D-CNN | 0.713 +- 0.037 | 0.448 +- 0.067 | 0.398 +- 0.048 | 0.059 +- 0.015 | 0.109 +- 0.021 |
+
+- PIKE-GP is on par with tuned LightGBM (Session 8) in discrimination (AUROC +0.011 / -0.023 / -0.004 for S. aureus / E. coli / K. pneumoniae, all within one std) and better calibrated (ECE 0.05-0.07 vs 0.09-0.11; best Brier on all pairs).
+- The 1D-CNN is the weakest method on every pair (AUROC 0.08-0.12 below LightGBM).
+**Problems / open questions:**
+- The CNN picks the largest width (16 channels) in 13/15 folds: the search space may cap its capacity. Widening it would break the equal-budget comparison unless done for all methods; left as is and noted.
+- PIKE `t` is mostly 0.8-3.5 bins (up to 16 for K. pneumoniae): little smoothing is preferred in-distribution; the shift-robustness hypothesis has to be tested in M4, not assumed.
+- `inner_splits: 5` comment added to `m3_tuned.yaml` (same meaning as in `baseline_tuned.yaml`).
+**Files, branches and PRs touched:**
+- Branch `feat/m3-cnn-pike` (stacked on `feat/m2-tuning`): `src/amr_maldi/models/{__init__,cnn,pike}.py`, `src/amr_maldi/run.py`, `configs/m3_tuned.yaml`, `tests/test_m3_models.py`, `tests/test_m2_pipeline.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- M4 temporal development experiment (2015-2016 -> 2017) for all five methods.

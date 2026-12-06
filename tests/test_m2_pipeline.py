@@ -121,7 +121,7 @@ def test_load_binned_spectra_length_mismatch():
         load_binned_spectra(["a"], [2016, 2017], cache_dir=None)
 
 
-@pytest.mark.parametrize("name", MODELS)
+@pytest.mark.parametrize("name", ["logreg", "lightgbm", "mlp"])
 def test_build_model_fits(name):
     rng = np.random.default_rng(0)
     X = rng.normal(size=(60, 5))
