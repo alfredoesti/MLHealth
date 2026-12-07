@@ -266,3 +266,12 @@ def test_threshold_guards_refuse_wrong_mode_missing_groups_and_2018():
     check_no_year(pd.DataFrame({"year": [2015, 2017]}), 2018)
     with pytest.raises(ValueError):
         check_no_year(pd.DataFrame({"year": [2017, 2018]}), 2018)
+
+
+def test_threshold_coverage_checked_against_config():
+    from amr_maldi.selective import check_threshold_coverage
+
+    t = pd.DataFrame({"species": ["S", "S"], "drug": ["D", "D"], "model": ["a", "b"]})
+    check_threshold_coverage(t, [{"species": "S", "drug": "D"}], ["a", "b"])
+    with pytest.raises(KeyError):
+        check_threshold_coverage(t, [{"species": "S", "drug": "D"}], ["a", "c"])

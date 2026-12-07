@@ -16,7 +16,11 @@ import pandas as pd
 import yaml
 
 from amr_maldi.final_eval import final_external, final_temporal, write_results
-from amr_maldi.selective import apply_thresholds, check_threshold_source
+from amr_maldi.selective import (
+    apply_thresholds,
+    check_threshold_coverage,
+    check_threshold_source,
+)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -33,6 +37,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.abstention_thresholds:  # checked before any test data is touched
         thresholds = pd.read_csv(args.abstention_thresholds)
         check_threshold_source(thresholds, args.mode)
+        check_threshold_coverage(thresholds, cfg["pairs"], cfg["models"])
     run = final_temporal if args.mode == "temporal" else final_external
     df, preds = run(cfg, confirm=True, return_predictions=True)
     out = write_results(df, cfg, args.mode, predictions=preds)

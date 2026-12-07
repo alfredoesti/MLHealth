@@ -188,3 +188,16 @@ def check_no_year(preds: pd.DataFrame, year: int) -> None:
     """Refuse development predictions that contain spectra from `year` or later."""
     if (preds["year"] >= year).any():
         raise ValueError(f"development predictions contain spectra from {year} or later")
+
+
+def check_threshold_coverage(thresholds: pd.DataFrame, pairs: list[dict], models) -> None:
+    """Refuse, before any test data is read, thresholds missing a (pair, model) of a config."""
+    have = set(zip(thresholds["species"], thresholds["drug"], thresholds["model"], strict=True))
+    missing = [
+        (p["species"], p["drug"], m)
+        for p in pairs
+        for m in models
+        if (p["species"], p["drug"], m) not in have
+    ]
+    if missing:
+        raise KeyError(f"no abstention thresholds for {missing}")
