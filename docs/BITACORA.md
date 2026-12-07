@@ -526,3 +526,29 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - `docs/BITACORA.md` on `fix/adaptation-mlp-small-n`.
 **Concrete next step:**
 - Merge the integration PR; run `scripts/weis_comparison.py`; split the adaptation configs and fix the hyper-parameters.
+
+---
+
+### 2026-12-07 · Alfredo · Session 20 · Milestone(s): M2 (Weis comparison), M4/M6 (fixed hyper-parameters per pair)
+**Session goal:** Run the Weis 2022 comparison; split the temporal and hospital adaptation configs and fix the hyper-parameters of the fixed-parameter runs with the rule of Session 19.
+**What was done:**
+- `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv --out results/weis_comparison` (tables on branch `exp/dev-results-integration`).
+- New `amr_maldi.fixed_params`: per-pair selection from tuning results (`select_from_cv`, `select_from_temporal`), config `models` entries with `by_pair`, `resolve_models`. `adaptation` and `interpret_run` now resolve their fixed parameters per pair; in M6 the explained LightGBM uses the `lightgbm` entry of `models` unless `importance.lightgbm` is given.
+- `configs/m4_adaptation.yaml` split into `configs/m4_adaptation_temporal.yaml` (`mode: temporal`) and `configs/m4_adaptation_hospital.yaml` (`mode: hospital`); `adaptation.check_mode` refuses a config run in the other mode.
+- New `scripts/select_fixed_params.py` writes the `models` block of a config (provenance comment included). Commands used:
+  - temporal: `--temporal results/m4_temporal_dev/temporal_dev.csv --tuning-config configs/m4_temporal_dev.yaml --config configs/m4_adaptation_temporal.yaml`
+  - hospital and M6: `--cv results/baseline_tuned/cv_per_fold.csv results/m3_tuned/cv_per_fold.csv --tuning-config configs/baseline_tuned.yaml configs/m3_tuned.yaml --config configs/m4_adaptation_hospital.yaml configs/m6_interpret.yaml`
+- Adaptation metrics now carry an `early_stopping_off` column (review note, Session 18). `check_mode` is also called inside `run_temporal_adaptation` / `run_hospital_adaptation`, not only from the CLI.
+- Tests: `tests/test_fixed_params.py` (5), 2 new in `test_m4_adaptation.py`, 1 new in `test_m6_interpret.py`. Full suite: 239 passed.
+**Decisions (and why):**
+- "Best mean inner AUPRC" cannot be computed from the saved CV results: each outer fold sampled its own 8 candidates (seed + fold), so every configuration has a single inner score. Implemented rule: per pair and model, the outer-fold winner with the highest inner AUPRC. Re-scoring every winner on every inner split would cost about as much as the original tuning; not done. Needs team sign-off (deviation from the wording of Session 19). Review note: M6 shift-robustness is scored on the same holdout_train CV folds that chose these parameters (development data, mild optimism).
+- Temporal parameters come only from the m4_temporal_dev tuning on the 2015-2016 pool (one tuning per pair and model, so no choice is needed). `holdout_train` contains 607-1105 spectra from 2018 per pair, all of which are in `temporal_test`, so its CV must not choose parameters for anything evaluated on 2018.
+- The L1 logistic regression of M6 (`importance.lr_l1_C: 0.05`) is an explanation model, not a tuned one; left as is.
+**Results / numbers (with config and seed):**
+- Weis 2022 comparison (CV on holdout_train, ours vs reported): AUROC higher by +0.07 to +0.13 for every model except K. pneumoniae MLP (+0.01); AUPRC higher by +0.18 to +0.45 (e.g. E. coli LightGBM 0.753 vs 0.30, S. aureus LightGBM 0.796 vs 0.49). Not explained yet. Candidate causes: different year range or preprocessing, the reference numbers themselves (the config has a TODO to double-check them against the published Fig. 2), or a residual shortcut (spectra predict the year with AUROC 0.94-0.98 and prevalence falls by year; checked in the next session). Must be resolved before the poster.
+**Problems / open questions:**
+- Reference values in `configs/weis2022_reference.yaml` still need checking against the published article.
+**Files, branches and PRs touched:**
+- Branch `feat/fixed-params-per-pair`: `src/amr_maldi/fixed_params.py`, `src/amr_maldi/adaptation.py`, `src/amr_maldi/interpret_run.py`, `scripts/select_fixed_params.py`, `scripts/smoke_synthetic.py`, `configs/m4_adaptation_{temporal,hospital}.yaml`, `configs/m6_interpret.yaml`, tests, docs.
+**Concrete next step:**
+- Rerun `adaptation --mode temporal` and `interpret_run` with the fixed parameters; temporal-shortcut check.

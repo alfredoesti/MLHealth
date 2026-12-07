@@ -152,3 +152,14 @@ def test_run_interpret_on_synthetic_project(tmp_path, monkeypatch):
     assert s[False] > s[True]
     with pytest.raises(PermissionError):
         site_shortcut(cfg)
+
+
+def test_explained_lightgbm_uses_per_pair_models_entry_by_default():
+    from amr_maldi.interpret_run import pair_config
+
+    pair = {"species": "Staphylococcus aureus", "drug": "Oxacillin"}
+    models = {"lightgbm": {"by_pair": {"Staphylococcus aureus|Oxacillin": {"num_leaves": 7}}}}
+    cfg = {"importance": {"top_k": 5}, "models": models}
+    assert pair_config(cfg, pair)["importance"]["lightgbm"] == {"num_leaves": 7}
+    cfg["importance"]["lightgbm"] = {"num_leaves": 3}
+    assert pair_config(cfg, pair)["importance"]["lightgbm"] == {"num_leaves": 3}

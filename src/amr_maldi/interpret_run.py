@@ -36,6 +36,7 @@ from amr_maldi.data import (
     load_partition,
     pair_dirname,
 )
+from amr_maldi.fixed_params import resolve_models
 from amr_maldi.interpret import (
     PSM_MEC_MZ,
     bin_to_mz,
@@ -65,12 +66,17 @@ def _fit(name, params, seed, X, y):
     return model
 
 
-def _models(cfg: dict) -> dict[str, dict]:
-    out = {}
-    for name, spec in (cfg.get("models") or {}).items():
-        spec = spec or {}
-        out[name] = dict(spec.get("fixed", spec) if "space" in spec else spec)
-    return out
+def _models(cfg: dict, pair: dict | None = None) -> dict[str, dict]:
+    return resolve_models(cfg.get("models"), pair)
+
+
+def pair_config(cfg: dict, pair: dict) -> dict:
+    """Config for one pair: if `importance.lightgbm` is not given, the explained LightGBM
+    uses the same fixed parameters as the `lightgbm` entry of `models` for this pair."""
+    imp = dict(cfg["importance"])
+    if "lightgbm" not in imp:
+        imp["lightgbm"] = _models(cfg, pair).get("lightgbm", {})
+    return {**cfg, "importance": imp}
 
 
 def fold_importances(cfg, X, y, groups, tr, va, seed) -> tuple[dict, list[dict]]:
@@ -111,6 +117,7 @@ def _normalise(v: np.ndarray) -> np.ndarray:
 
 
 def analyse_pair(cfg: dict, pair: dict, splits_dir, cache_dir) -> dict[str, pd.DataFrame]:
+    cfg = pair_config(cfg, pair)
     seed = int(cfg["seed"])
     k, tol = (
         int(cfg["importance"].get("top_k", 50)),
@@ -138,7 +145,7 @@ def analyse_pair(cfg: dict, pair: dict, splits_dir, cache_dir) -> dict[str, pd.D
             {**tag, "fold": i, **r}
             for r in explanation_stability(lgb, X[va_shap], shifts).to_dict("records")
         ]
-        for name, params in _models(cfg).items():
+        for name, params in _models(cfg, pair).items():
             model = _fit(name, params, seed, X[tr], y[tr])
             shift_rows += [
                 {**tag, "fold": i, "model": name, **r}

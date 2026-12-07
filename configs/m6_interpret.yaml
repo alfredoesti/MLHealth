@@ -3,7 +3,9 @@
 #   python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml
 # Gated extra (hospital shortcut, reads B/C/D test spectra but not their labels):
 #   python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation
-# TODO(team): replace fixed hyper-parameters with the most frequently selected tuned values.
+# Fixed hyper-parameters per pair from the CV on holdout_train (baseline_tuned, m3_tuned);
+# rule: best inner AUPRC (logbook Session 19). The explained LightGBM uses the `lightgbm`
+# entry of `models`. Regenerate the models block with scripts/select_fixed_params.py.
 name: m6_interpret
 seed: 42
 site: A
@@ -13,7 +15,6 @@ pairs:
 - {species: Klebsiella pneumoniae, drug: Ceftriaxone}
 importance:
   lr_l1_C: 0.05            # L1 strength (smaller = sparser)
-  lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, colsample_bytree: 0.3}
   shap_max_samples: 300    # validation spectra used for mean |SHAP| per fold
   top_k: 50                # bins compared between folds / methods / permuted labels
   tolerance_bins: 2        # +-2 bins (+-6 Da) counts as the same region
@@ -27,12 +28,54 @@ shortcut:
     logreg: {C: 0.01, max_iter: 2000}
   n_splits: 5
   site_max_per_class: 500
-# Models scored on shifted spectra (same fixed params as configs/m4_adaptation.yaml)
-models:
-  logreg: {C: 0.01, max_iter: 2000}
-  lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, colsample_bytree: 0.3}
-  mlp: {hidden_layer_sizes: [256], alpha: 0.001, max_iter: 200, early_stopping: true}
-  pike_gp: {t: 4.0, amplitude: 100.0}
-  cnn1d: {channels: 8, kernel_size: 9, dropout: 0.3, lr: 0.001, max_epochs: 30, patience: 4}
 # Optional reduced mode (same for every model):
 # budget: {train_fraction: 0.5, max_epochs: 10}
+# Models scored on shifted spectra (fixed per pair, see header)
+# Fixed per-pair parameters written by scripts/select_fixed_params.py from results/baseline_tuned/cv_per_fold.csv, results/m3_tuned/cv_per_fold.csv
+models:
+  logreg:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {max_iter: 2000, C: 0.00029572411409066154}
+      Klebsiella pneumoniae|Ceftriaxone: {max_iter: 2000, C: 0.00029572411409066154}
+      Staphylococcus aureus|Oxacillin: {max_iter: 2000, C: 0.00029572411409066154}
+  lightgbm:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {colsample_bytree: 0.675933129289581, learning_rate: 0.16060129742439297,
+        min_child_samples: 34, n_estimators: 325, num_leaves: 52}
+      Klebsiella pneumoniae|Ceftriaxone: {colsample_bytree: 0.3595586169628069, learning_rate: 0.014678432463691061,
+        min_child_samples: 43, n_estimators: 459, num_leaves: 52}
+      Staphylococcus aureus|Oxacillin: {colsample_bytree: 0.14467207927292275, learning_rate: 0.019753515305207584,
+        min_child_samples: 9, n_estimators: 373, num_leaves: 33}
+  mlp:
+    by_pair:
+      Escherichia coli|Ceftriaxone:
+        max_iter: 200
+        early_stopping: true
+        alpha: 3.254277104330505e-05
+        hidden_layer_sizes: [256, 64]
+        learning_rate_init: 0.0007957412573105524
+      Klebsiella pneumoniae|Ceftriaxone:
+        max_iter: 200
+        early_stopping: true
+        alpha: 0.010166444339727269
+        hidden_layer_sizes: [256, 64]
+        learning_rate_init: 0.00033680954832273084
+      Staphylococcus aureus|Oxacillin:
+        max_iter: 200
+        early_stopping: true
+        alpha: 3.254277104330505e-05
+        hidden_layer_sizes: [256, 64]
+        learning_rate_init: 0.0007957412573105524
+  pike_gp:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {amplitude: 22.4826653356991, t: 1.059401409654027}
+      Klebsiella pneumoniae|Ceftriaxone: {amplitude: 63.32041485861788, t: 0.9019807515033932}
+      Staphylococcus aureus|Oxacillin: {amplitude: 63.32041485861788, t: 0.9019807515033932}
+  cnn1d:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {max_epochs: 30, patience: 4, batch_size: 64, channels: 16, dropout: 0.42910464530833203,
+        kernel_size: 9, lr: 0.0008327899078552592, weight_decay: 4.805251969157454e-05}
+      Klebsiella pneumoniae|Ceftriaxone: {max_epochs: 30, patience: 4, batch_size: 64, channels: 16, dropout: 0.12206891568148306,
+        kernel_size: 15, lr: 0.001612428392581667, weight_decay: 0.002083090784196954}
+      Staphylococcus aureus|Oxacillin: {max_epochs: 30, patience: 4, batch_size: 64, channels: 16, dropout: 0.46030207538124546,
+        kernel_size: 15, lr: 0.0010022684843984293, weight_decay: 3.9038045572812784e-05}
