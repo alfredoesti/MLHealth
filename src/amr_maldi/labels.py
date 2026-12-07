@@ -8,31 +8,61 @@ import numpy as np
 import pandas as pd
 
 # Species-drug combinations with intrinsic (expected) resistance, excluded from modelling.
-# Source: EUCAST Expected Resistant Phenotypes v1.2 (2023), tables for Enterobacterales
-# and Staphylococcus aureus. Drug names follow the DRIAMS-A id-table column names; an
-# entry whose column does not exist simply never matches.
-# Fix (2026-12): the previous list had E. coli / ampicillin, which is NOT intrinsic
-# (E. coli is usually ampicillin-susceptible); K. pneumoniae is the intrinsically
-# ampicillin-resistant one (chromosomal SHV-1 penicillinase).
+# Source: EUCAST Expected Resistant Phenotypes v1.2 (13 January 2023), reviewed against the
+# PDF on 2026-12-07 (logbook Session 21):
+# - Table 1 header: all Enterobacterales are expected resistant to benzylpenicillin,
+#   glycopeptides, lipoglycopeptides, fusidic acid, macrolides (with some exceptions:
+#   azithromycin for typhoid/paratyphoid, erythromycin for travellers' diarrhoea),
+#   lincosamides, streptogramins, rifampicin and oxazolidinones.
+# - Rule 1.7 (Klebsiella pneumoniae complex): ampicillin/amoxicillin and ticarcillin.
+# - Escherichia coli has no species row: only the Enterobacterales header applies.
+# - Table 4 header: all Gram-positive bacteria are expected resistant to aztreonam,
+#   temocillin, polymyxin B/colistin and nalidixic acid; rule 4.5 (S. aureus and other
+#   coagulase-negative staphylococci): ceftazidime.
+# Drug names follow the DRIAMS id-table column names (variants such as
+# "Penicillin_with_meningitis" are listed too); an entry whose column does not exist simply
+# never matches. Azithromycin is kept out because of EUCAST's footnote. Daptomycin is not in
+# the EUCAST table but has no activity against Gram-negative bacteria; it is kept.
 # None of the three project pairs (S. aureus-oxacillin, E. coli-ceftriaxone,
-# K. pneumoniae-ceftriaxone) is affected.
+# K. pneumoniae-ceftriaxone) is an expected-resistant combination, so the frozen splits are
+# unaffected.
+# Fix (2026-12): the earlier list had E. coli / ampicillin, which is NOT intrinsic.
 _ENTEROBACTERALES_EXPECTED_R = (
     "Penicillin",
+    "Penicillin_with_endokarditis",
+    "Penicillin_with_meningitis",
+    "Penicillin_with_other_infections",
+    "Penicillin_with_pneumonia",
+    "Penicillin_without_endokarditis",
+    "Penicillin_without_meningitis",
     "Vancomycin",
+    "Vancomycin_GRD",
     "Teicoplanin",
+    "Teicoplanin_GRD",
+    "Dalbavancin",
+    "Oritavancin",
+    "Telavancin",
     "Fusidic acid",
+    "Erythromycin",
+    "Clarithromycin",
     "Clindamycin",
-    "Daptomycin",
+    "Quinupristin-Dalfopristin",
+    "Rifampicin",
+    "Rifampicin_1mg-l",
     "Linezolid",
+    "Tedizolid",
+    "Daptomycin",
 )
+_GRAM_POSITIVE_EXPECTED_R = ("Aztreonam", "Temocillin", "Polymyxin B", "Colistin", "Nalidixic acid")
+
 INTRINSIC_RESISTANCE: frozenset[tuple[str, str]] = frozenset(
     {
         ("Klebsiella pneumoniae", "Ampicillin-Amoxicillin"),
         ("Klebsiella pneumoniae", "Ampicillin"),
         ("Klebsiella pneumoniae", "Amoxicillin"),
         ("Klebsiella pneumoniae", "Ticarcillin"),
-        ("Staphylococcus aureus", "Aztreonam"),
-        ("Staphylococcus aureus", "Colistin"),
+        ("Staphylococcus aureus", "Ceftazidime"),
+        *(("Staphylococcus aureus", d) for d in _GRAM_POSITIVE_EXPECTED_R),
         *(
             (sp, d)
             for sp in ("Escherichia coli", "Klebsiella pneumoniae")

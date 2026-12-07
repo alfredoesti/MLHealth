@@ -1,0 +1,73 @@
+# M4 (RQ-c): adaptation curves ACROSS HOSPITALS. How much of the performance lost at a new
+# site can be recovered with a few labelled spectra from that site?
+#   FINAL, gated (uses part of the frozen B/C/D test sets for adaptation):
+#     python -m amr_maldi.adaptation --config configs/m4_adaptation_hospital.yaml --mode hospital --confirm-final-evaluation
+# Source: DRIAMS-A holdout_train. B/C/D have no patient id: the target split is per spectrum.
+# Hyper-parameters are FIXED per pair, identical for every strategy, from the CV on
+# holdout_train (baseline_tuned, m3_tuned); rule: best inner AUPRC (logbook Session 19).
+# Regenerate the models block with scripts/select_fixed_params.py.
+name: m4_adaptation_hospital
+mode: hospital
+seed: 42
+site: A
+sites: [B, C, D]
+adaptation:
+  sizes: [0, 10, 25, 50, 100, 200]   # labelled target spectra
+  n_repeats: 5                       # random target splits; mean +- std over repeats
+  eval_fraction: 0.5                 # target spectra kept apart for evaluation
+  target_weight: 5                   # 'pooled': target spectra repeated this many times
+  strategies: [source_only, align_means, recalibrate, pooled, target_only]
+# Optional reduced mode (same reduction for every model), e.g.:
+# budget: {train_fraction: 0.5, max_epochs: 10}
+pairs:
+- {species: Staphylococcus aureus, drug: Oxacillin}
+- {species: Escherichia coli, drug: Ceftriaxone}
+- {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+# Fixed per-pair parameters written by scripts/select_fixed_params.py from results/baseline_tuned/cv_per_fold.csv, results/m3_tuned/cv_per_fold.csv
+models:
+  logreg:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {max_iter: 2000, C: 0.00029572411409066154}
+      Klebsiella pneumoniae|Ceftriaxone: {max_iter: 2000, C: 0.00029572411409066154}
+      Staphylococcus aureus|Oxacillin: {max_iter: 2000, C: 0.00029572411409066154}
+  lightgbm:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {colsample_bytree: 0.675933129289581, learning_rate: 0.16060129742439297,
+        min_child_samples: 34, n_estimators: 325, num_leaves: 52}
+      Klebsiella pneumoniae|Ceftriaxone: {colsample_bytree: 0.3595586169628069, learning_rate: 0.014678432463691061,
+        min_child_samples: 43, n_estimators: 459, num_leaves: 52}
+      Staphylococcus aureus|Oxacillin: {colsample_bytree: 0.14467207927292275, learning_rate: 0.019753515305207584,
+        min_child_samples: 9, n_estimators: 373, num_leaves: 33}
+  mlp:
+    by_pair:
+      Escherichia coli|Ceftriaxone:
+        max_iter: 200
+        early_stopping: true
+        alpha: 3.254277104330505e-05
+        hidden_layer_sizes: [256, 64]
+        learning_rate_init: 0.0007957412573105524
+      Klebsiella pneumoniae|Ceftriaxone:
+        max_iter: 200
+        early_stopping: true
+        alpha: 0.010166444339727269
+        hidden_layer_sizes: [256, 64]
+        learning_rate_init: 0.00033680954832273084
+      Staphylococcus aureus|Oxacillin:
+        max_iter: 200
+        early_stopping: true
+        alpha: 3.254277104330505e-05
+        hidden_layer_sizes: [256, 64]
+        learning_rate_init: 0.0007957412573105524
+  pike_gp:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {amplitude: 22.4826653356991, t: 1.059401409654027}
+      Klebsiella pneumoniae|Ceftriaxone: {amplitude: 63.32041485861788, t: 0.9019807515033932}
+      Staphylococcus aureus|Oxacillin: {amplitude: 63.32041485861788, t: 0.9019807515033932}
+  cnn1d:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {max_epochs: 30, patience: 4, batch_size: 64, channels: 16, dropout: 0.42910464530833203,
+        kernel_size: 9, lr: 0.0008327899078552592, weight_decay: 4.805251969157454e-05}
+      Klebsiella pneumoniae|Ceftriaxone: {max_epochs: 30, patience: 4, batch_size: 64, channels: 16, dropout: 0.12206891568148306,
+        kernel_size: 15, lr: 0.001612428392581667, weight_decay: 0.002083090784196954}
+      Staphylococcus aureus|Oxacillin: {max_epochs: 30, patience: 4, batch_size: 64, channels: 16, dropout: 0.46030207538124546,
+        kernel_size: 15, lr: 0.0010022684843984293, weight_decay: 3.9038045572812784e-05}

@@ -106,3 +106,23 @@ def test_mlp_target_only_with_ten_labelled_spectra_does_not_crash():
         "mlp", params, Xs, ys, Xt, yt, gt, [0, 10, 50], ["target_only"], n_repeats=1, seed=0
     )
     assert set(m["n_target_labelled"]) == {10, 50}
+
+
+def test_config_mode_must_match_cli_mode():
+    from amr_maldi.adaptation import check_mode
+
+    check_mode({"name": "x"}, "temporal")
+    check_mode({"name": "x", "mode": "hospital"}, "hospital")
+    with pytest.raises(ValueError):
+        check_mode({"name": "x", "mode": "hospital"}, "temporal")
+
+
+def test_metrics_flag_fits_without_early_stopping():
+    Xs, ys, Xt, yt, gt = _shifted_task(n=120, d=10)
+    params = {"hidden_layer_sizes": [8], "max_iter": 50, "early_stopping": True}
+    m, _ = adaptation_curve(
+        "mlp", params, Xs, ys, Xt, yt, gt, [0, 10, 50], ["target_only", "pooled"], 1, seed=0
+    )
+    flagged = m[m["early_stopping_off"]]
+    pairs = set(zip(flagged["strategy"], flagged["n_target_labelled"], strict=True))
+    assert pairs == {("target_only", 10)}

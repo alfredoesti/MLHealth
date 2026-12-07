@@ -29,7 +29,7 @@ from amr_maldi.data import (
     pair_dirname,
 )
 from amr_maldi.evaluation import bootstrap_metrics, summarize_bootstrap
-from amr_maldi.external import EXTERNAL_YEAR
+from amr_maldi.external import EXTERNAL_YEAR, label_columns, site_labels
 from amr_maldi.labels import apply_labels
 from amr_maldi.metrics import evaluate
 from amr_maldi.models import build_model
@@ -68,7 +68,10 @@ def attach_labels(
         frames = [pd.read_csv(clean_csv(EXTERNAL_YEAR, site), low_memory=False)]
     table = pd.concat(frames, ignore_index=True)
     table = table[table["species"] == species].copy()
-    table["label"] = apply_labels(table, "species", drug, species).astype(float).to_numpy()
+    if site == "A":
+        table["label"] = apply_labels(table, "species", drug, species).astype(float).to_numpy()
+    else:  # the drug, or its proxy at this site (external.PROXY_LABELS)
+        table["label"] = site_labels(table, species, label_columns(species, drug, site))
     lookup = table.dropna(subset=["label"]).drop_duplicates("code").set_index("code")["label"]
     out = test.copy()
     out["label"] = out["code"].map(lookup)
@@ -219,6 +222,7 @@ def final_external(
                         "n": len(test),
                         "n_resistant": int(test["label"].sum()),
                         "low_power": bool(info["low_power"]),
+                        "label_source": info.get("label_source", pair["drug"]),
                         "best_params": json.dumps(params, default=str, sort_keys=True),
                         **_score(
                             test["label"].astype(int).to_numpy(),

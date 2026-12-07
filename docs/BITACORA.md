@@ -526,3 +526,74 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - `docs/BITACORA.md` on `fix/adaptation-mlp-small-n`.
 **Concrete next step:**
 - Merge the integration PR; run `scripts/weis_comparison.py`; split the adaptation configs and fix the hyper-parameters.
+
+---
+
+### 2026-12-07 · Alfredo · Session 20 · Milestone(s): M2 (Weis comparison), M4/M6 (fixed hyper-parameters per pair)
+**Session goal:** Run the Weis 2022 comparison; split the temporal and hospital adaptation configs and fix the hyper-parameters of the fixed-parameter runs with the rule of Session 19.
+**What was done:**
+- `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv --out results/weis_comparison` (tables on branch `exp/dev-results-integration`).
+- New `amr_maldi.fixed_params`: per-pair selection from tuning results (`select_from_cv`, `select_from_temporal`), config `models` entries with `by_pair`, `resolve_models`. `adaptation` and `interpret_run` now resolve their fixed parameters per pair; in M6 the explained LightGBM uses the `lightgbm` entry of `models` unless `importance.lightgbm` is given.
+- `configs/m4_adaptation.yaml` split into `configs/m4_adaptation_temporal.yaml` (`mode: temporal`) and `configs/m4_adaptation_hospital.yaml` (`mode: hospital`); `adaptation.check_mode` refuses a config run in the other mode.
+- New `scripts/select_fixed_params.py` writes the `models` block of a config (provenance comment included). Commands used:
+  - temporal: `--temporal results/m4_temporal_dev/temporal_dev.csv --tuning-config configs/m4_temporal_dev.yaml --config configs/m4_adaptation_temporal.yaml`
+  - hospital and M6: `--cv results/baseline_tuned/cv_per_fold.csv results/m3_tuned/cv_per_fold.csv --tuning-config configs/baseline_tuned.yaml configs/m3_tuned.yaml --config configs/m4_adaptation_hospital.yaml configs/m6_interpret.yaml`
+- Adaptation metrics now carry an `early_stopping_off` column (review note, Session 18). `check_mode` is also called inside `run_temporal_adaptation` / `run_hospital_adaptation`, not only from the CLI.
+- Tests: `tests/test_fixed_params.py` (5), 2 new in `test_m4_adaptation.py`, 1 new in `test_m6_interpret.py`. Full suite: 239 passed.
+**Decisions (and why):**
+- "Best mean inner AUPRC" cannot be computed from the saved CV results: each outer fold sampled its own 8 candidates (seed + fold), so every configuration has a single inner score. Implemented rule: per pair and model, the outer-fold winner with the highest inner AUPRC. Re-scoring every winner on every inner split would cost about as much as the original tuning; not done. Needs team sign-off (deviation from the wording of Session 19). Review note: M6 shift-robustness is scored on the same holdout_train CV folds that chose these parameters (development data, mild optimism).
+- Temporal parameters come only from the m4_temporal_dev tuning on the 2015-2016 pool (one tuning per pair and model, so no choice is needed). `holdout_train` contains 607-1105 spectra from 2018 per pair, all of which are in `temporal_test`, so its CV must not choose parameters for anything evaluated on 2018.
+- The L1 logistic regression of M6 (`importance.lr_l1_C: 0.05`) is an explanation model, not a tuned one; left as is.
+**Results / numbers (with config and seed):**
+- Weis 2022 comparison (CV on holdout_train, ours vs reported): AUROC higher by +0.07 to +0.13 for every model except K. pneumoniae MLP (+0.01); AUPRC higher by +0.18 to +0.45 (e.g. E. coli LightGBM 0.753 vs 0.30, S. aureus LightGBM 0.796 vs 0.49). Not explained yet. Candidate causes: different year range or preprocessing, the reference numbers themselves (the config has a TODO to double-check them against the published Fig. 2), or a residual shortcut (spectra predict the year with AUROC 0.94-0.98 and prevalence falls by year; checked in the next session). Must be resolved before the poster.
+**Problems / open questions:**
+- Reference values in `configs/weis2022_reference.yaml` still need checking against the published article.
+**Files, branches and PRs touched:**
+- Branch `feat/fixed-params-per-pair`: `src/amr_maldi/fixed_params.py`, `src/amr_maldi/adaptation.py`, `src/amr_maldi/interpret_run.py`, `scripts/select_fixed_params.py`, `scripts/smoke_synthetic.py`, `configs/m4_adaptation_{temporal,hospital}.yaml`, `configs/m6_interpret.yaml`, tests, docs.
+**Concrete next step:**
+- Rerun `adaptation --mode temporal` and `interpret_run` with the fixed parameters; temporal-shortcut check.
+
+---
+
+### 2026-12-07 · Alfredo · Session 21 · Milestone(s): M1/M4 (preparation of the final evaluation)
+**Session goal:** Apply the Session 19 decisions on expected resistance and on the S. aureus proxy at DRIAMS-D before the final evaluation.
+**What was done:**
+- `INTRINSIC_RESISTANCE` reviewed against the EUCAST Expected Resistant Phenotypes v1.2 PDF (13 January 2023; text extracted from the official file): Enterobacterales header (benzylpenicillin, glycopeptides, lipoglycopeptides, fusidic acid, macrolides with exceptions, lincosamides, streptogramins, rifampicin, oxazolidinones), rule 1.7 K. pneumoniae complex (ampicillin/amoxicillin, ticarcillin), no E. coli row, Gram-positive header (aztreonam, temocillin, polymyxin B/colistin, nalidixic acid) and rule 4.5 S. aureus (ceftazidime). Added the missing entries with every DRIAMS column variant; azithromycin left out (EUCAST footnote); daptomycin kept for Enterobacterales (not in EUCAST, no Gram-negative activity). Test `test_intrinsic_list_follows_eucast_v1_2_for_the_three_species`.
+- Cefoxitin proxy for S. aureus / oxacillin at DRIAMS-D (`external.PROXY_LABELS`: `Cefoxitin_screen`, then `Cefoxitin`; `final_eval.attach_labels` uses it; external results get a `label_source` column). Sufficiency rule committed before running the generator (commit a7cd40a): at least 30 resistant and 30 susceptible proxy-labelled spectra, otherwise "not available". This was not a blind pre-registration: an earlier entry already noted that D reports no oxacillin/cefoxitin for S. aureus. `python scripts/generate_external_splits.py --add-proxy` only touches cells recorded as not available.
+**Decisions (and why):**
+- Proxy order: the cefoxitin screen first, because EUCAST uses cefoxitin as the surrogate to detect methicillin (oxacillin) resistance in S. aureus.
+**Results / numbers (with config and seed):**
+- DRIAMS-D 2018 has 2,174 S. aureus rows and **none** has a value in `Cefoxitin_screen`, `Cefoxitin` or `Oxacillin` (checked the distinct values only). The S. aureus / D cell stays **not available**; `external/metadata.json` records the reason. No external test CSV changed.
+- None of the three pairs is affected by the expected-resistance list, so the frozen splits do not change.
+**Problems / open questions:**
+- None.
+**Files, branches and PRs touched:**
+- Branch `feat/final-eval-prep`: `src/amr_maldi/labels.py`, `src/amr_maldi/external.py`, `src/amr_maldi/final_eval.py`, `scripts/generate_external_splits.py`, tests, `data/splits/Staphylococcus_aureus_Oxacillin/external/metadata.json`, docs.
+**Concrete next step:**
+- Temporal-shortcut check; then freeze the commit and configs and run the final evaluation.
+
+---
+
+### 2026-12-07 · Alfredo · Session 22 · Milestone(s): M4/M6 (temporal-shortcut check), M5 (thresholds for the final run)
+**Session goal:** Check whether the year signal in the spectra invalidates M4 (stop condition before the final evaluation), and fix the abstention thresholds for the final run with the Session 19 rule.
+**What was done:**
+- New `amr_maldi.shortcut_check` + `scripts/temporal_shortcut_check.py` (saved development predictions only): pooled vs within-year AUROC, AUROC of a year-only score (out-of-fold year prevalence), and in-time vs out-of-time AUPRC with the in-time set subsampled to the out-of-time prevalence. Outputs `results/temporal_shortcut/cv_within_year.csv`, `temporal_prevalence_matched.csv`.
+- New `selective.thresholds_from_predictions` / `apply_thresholds`, `scripts/abstention_thresholds.py` and `scripts/final_evaluation.py --abstention-thresholds`: thresholds are fitted on the full development predictions (raw probabilities) and applied unchanged to the final predictions. External sites: thresholds from the holdout_train CV predictions; temporal 2018: from the m4_temporal_dev predictions (2015-2017 only; the script refuses 2018 rows). Written to `results/m5_trust/final_thresholds_{external,temporal}.csv` **before** the final evaluation.
+- Tests: `tests/test_shortcut_check.py` (4), 1 new in `tests/test_m5_trust.py`. Full suite: 247 passed.
+**Decisions (and why):**
+- The shortcut does **not** invalidate M4, so the final evaluation goes ahead (stop condition of Alfredo's plan not met).
+- Final abstention uses raw probabilities (no recalibrator is carried into the final run).
+- Review: thresholds files carry a `mode` column and `final_evaluation.py` refuses a file fitted for the other mode before touching test data (an external file used for the 2018 final would leak 2018 DRIAMS-A labels); `apply_thresholds` raises if a (pair, model) has no thresholds; the "no 2018" guard is a tested library function (`selective.check_no_year`).
+- Temporal thresholds pool the in-time CV predictions (2015-2016, ~2.3k rows) and the out-of-time 2017 predictions (~17.5k rows) of models trained on 2015-2016; neither is the final model trained on 2015-2017. Defensible (development data only) but stated as a limitation.
+- The shortcut check runs from CLI arguments with seed 42 (subsampling seed of the matched AUPRC; its std reflects subsampling only, 200 repetitions), not from a YAML.
+**Results / numbers (with config and seed):**
+- CV on holdout_train (OOF predictions pooled over folds, 5 models x 3 pairs): pooled AUROC minus within-year AUROC = 0.000 to 0.014; a score that only knows the year reaches AUROC 0.48 (E. coli), 0.52 (K. pneumoniae), 0.55 (S. aureus). The year signal (M6: year predictable with AUROC 0.94-0.98) is not what the resistance models exploit. This also means the gap with Weis 2022 (Session 20) is not explained by a year shortcut.
+- Temporal dev (train 2015-2016, in-time CV vs out-of-time 2017): prevalence falls from 0.23 / 0.21 / 0.17 to 0.18 / 0.20 / 0.15 (S. aureus / E. coli / K. pneumoniae). Matching prevalence shrinks the AUPRC drops by 0.01-0.05: after matching, E. coli shows no drop for LR/LightGBM/CNN (-0.03 to -0.01) and 0.04-0.07 for GP/MLP; S. aureus 0.01-0.09; K. pneumoniae from -0.09 (MLP) to +0.12 (GP). M4 should report AUROC (prevalence-free) and prevalence-matched AUPRC next to the raw values.
+- Thresholds with no feasible call on development data (`t_lo=-inf`, `t_hi=inf`, coverage 0): 1 of 45 external rows and 7 of 45 temporal rows; the final report must say so.
+- Final thresholds, in-sample development coverage (mean over pairs/models): policy 2%/10%: 0.10 external, 0.06 temporal; 5%/10%: 0.26 / 0.23; 10%/20%: 0.87 / 0.76.
+**Problems / open questions:**
+- None blocking.
+**Files, branches and PRs touched:**
+- Branch `feat/pre-final-checks`: `src/amr_maldi/shortcut_check.py`, `src/amr_maldi/selective.py`, `scripts/temporal_shortcut_check.py`, `scripts/abstention_thresholds.py`, `scripts/final_evaluation.py`, tests, result tables, docs.
+**Concrete next step:**
+- Integrate the development results; pre-register and run the final evaluation once.

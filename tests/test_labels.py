@@ -202,3 +202,42 @@ def test_project_pairs_are_not_intrinsic():
         ("Klebsiella pneumoniae", "Ceftriaxone"),
     ]:
         assert pair not in INTRINSIC_RESISTANCE
+
+
+def test_intrinsic_list_follows_eucast_v1_2_for_the_three_species():
+    from amr_maldi.labels import INTRINSIC_RESISTANCE as IR
+
+    sa, ec, kp = "Staphylococcus aureus", "Escherichia coli", "Klebsiella pneumoniae"
+    # Gram-positive header and rule 4.5
+    for d in (
+        "Aztreonam",
+        "Temocillin",
+        "Colistin",
+        "Polymyxin B",
+        "Nalidixic acid",
+        "Ceftazidime",
+    ):
+        assert (sa, d) in IR
+    # Enterobacterales header (macrolides except azithromycin)
+    for d in (
+        "Penicillin",
+        "Vancomycin",
+        "Fusidic acid",
+        "Erythromycin",
+        "Clindamycin",
+        "Rifampicin",
+        "Linezolid",
+    ):
+        assert (ec, d) in IR and (kp, d) in IR
+    assert (ec, "Azithromycin") not in IR
+    # rule 1.7 only for K. pneumoniae
+    assert (kp, "Ticarcillin") in IR and (ec, "Ticarcillin") not in IR
+    # none of the project pairs is excluded
+    for pair in (
+        (sa, "Oxacillin"),
+        (ec, "Ceftriaxone"),
+        (kp, "Ceftriaxone"),
+        (sa, "Cefoxitin"),
+        (sa, "Cefoxitin_screen"),
+    ):
+        assert pair not in IR

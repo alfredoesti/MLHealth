@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> None:
 
     from amr_maldi.adaptation import run_temporal_adaptation
 
-    adapt = small_config("configs/m4_adaptation.yaml", ("logreg",))
+    adapt = small_config("configs/m4_adaptation_temporal.yaml", ("logreg",))
     adapt["adaptation"].update(sizes=[0, 10, 25], n_repeats=2)
     print(run_temporal_adaptation(adapt, splits, results, None))
 
