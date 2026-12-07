@@ -552,3 +552,22 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/fixed-params-per-pair`: `src/amr_maldi/fixed_params.py`, `src/amr_maldi/adaptation.py`, `src/amr_maldi/interpret_run.py`, `scripts/select_fixed_params.py`, `scripts/smoke_synthetic.py`, `configs/m4_adaptation_{temporal,hospital}.yaml`, `configs/m6_interpret.yaml`, tests, docs.
 **Concrete next step:**
 - Rerun `adaptation --mode temporal` and `interpret_run` with the fixed parameters; temporal-shortcut check.
+
+---
+
+### 2026-12-07 · Alfredo · Session 21 · Milestone(s): M1/M4 (preparation of the final evaluation)
+**Session goal:** Apply the Session 19 decisions on expected resistance and on the S. aureus proxy at DRIAMS-D before the final evaluation.
+**What was done:**
+- `INTRINSIC_RESISTANCE` reviewed against the EUCAST Expected Resistant Phenotypes v1.2 PDF (13 January 2023; text extracted from the official file): Enterobacterales header (benzylpenicillin, glycopeptides, lipoglycopeptides, fusidic acid, macrolides with exceptions, lincosamides, streptogramins, rifampicin, oxazolidinones), rule 1.7 K. pneumoniae complex (ampicillin/amoxicillin, ticarcillin), no E. coli row, Gram-positive header (aztreonam, temocillin, polymyxin B/colistin, nalidixic acid) and rule 4.5 S. aureus (ceftazidime). Added the missing entries with every DRIAMS column variant; azithromycin left out (EUCAST footnote); daptomycin kept for Enterobacterales (not in EUCAST, no Gram-negative activity). Test `test_intrinsic_list_follows_eucast_v1_2_for_the_three_species`.
+- Cefoxitin proxy for S. aureus / oxacillin at DRIAMS-D (`external.PROXY_LABELS`: `Cefoxitin_screen`, then `Cefoxitin`; `final_eval.attach_labels` uses it; external results get a `label_source` column). Sufficiency rule fixed and committed **before counting** (commit a7cd40a): at least 30 resistant and 30 susceptible proxy-labelled spectra, otherwise "not available". `python scripts/generate_external_splits.py --add-proxy` only touches cells recorded as not available.
+**Decisions (and why):**
+- Proxy order: the cefoxitin screen first, because EUCAST uses cefoxitin as the surrogate to detect methicillin (oxacillin) resistance in S. aureus.
+**Results / numbers (with config and seed):**
+- DRIAMS-D 2018 has 2,174 S. aureus rows and **none** has a value in `Cefoxitin_screen`, `Cefoxitin` or `Oxacillin` (checked the distinct values only). The S. aureus / D cell stays **not available**; `external/metadata.json` records the reason. No external test CSV changed.
+- None of the three pairs is affected by the expected-resistance list, so the frozen splits do not change.
+**Problems / open questions:**
+- None.
+**Files, branches and PRs touched:**
+- Branch `feat/final-eval-prep`: `src/amr_maldi/labels.py`, `src/amr_maldi/external.py`, `src/amr_maldi/final_eval.py`, `scripts/generate_external_splits.py`, tests, `data/splits/Staphylococcus_aureus_Oxacillin/external/metadata.json`, docs.
+**Concrete next step:**
+- Temporal-shortcut check; then freeze the commit and configs and run the final evaluation.
