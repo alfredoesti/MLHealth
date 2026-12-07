@@ -12,9 +12,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import pandas as pd
 import yaml
 
 from amr_maldi.final_eval import final_external, final_temporal, write_results
+from amr_maldi.selective import apply_thresholds
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -22,6 +24,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--config", required=True)
     parser.add_argument("--mode", choices=["temporal", "external"], required=True)
     parser.add_argument("--confirm-final-evaluation", action="store_true")
+    parser.add_argument("--abstention-thresholds", help="thresholds CSV (development only)")
     args = parser.parse_args(argv)
     if not args.confirm_final_evaluation:
         parser.error("refusing to touch test data without --confirm-final-evaluation")
@@ -29,6 +32,10 @@ def main(argv: list[str] | None = None) -> None:
     run = final_temporal if args.mode == "temporal" else final_external
     df, preds = run(cfg, confirm=True, return_predictions=True)
     out = write_results(df, cfg, args.mode, predictions=preds)
+    if args.abstention_thresholds:
+        thresholds = pd.read_csv(args.abstention_thresholds)
+        ab = apply_thresholds(preds, thresholds)
+        ab.to_csv(out / f"final_{args.mode}_abstention.csv", index=False, lineterminator="\n")
     print(f"Wrote {out}")
 
 

@@ -571,3 +571,25 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/final-eval-prep`: `src/amr_maldi/labels.py`, `src/amr_maldi/external.py`, `src/amr_maldi/final_eval.py`, `scripts/generate_external_splits.py`, tests, `data/splits/Staphylococcus_aureus_Oxacillin/external/metadata.json`, docs.
 **Concrete next step:**
 - Temporal-shortcut check; then freeze the commit and configs and run the final evaluation.
+
+---
+
+### 2026-12-07 · Alfredo · Session 22 · Milestone(s): M4/M6 (temporal-shortcut check), M5 (thresholds for the final run)
+**Session goal:** Check whether the year signal in the spectra invalidates M4 (stop condition before the final evaluation), and fix the abstention thresholds for the final run with the Session 19 rule.
+**What was done:**
+- New `amr_maldi.shortcut_check` + `scripts/temporal_shortcut_check.py` (saved development predictions only): pooled vs within-year AUROC, AUROC of a year-only score (out-of-fold year prevalence), and in-time vs out-of-time AUPRC with the in-time set subsampled to the out-of-time prevalence. Outputs `results/temporal_shortcut/cv_within_year.csv`, `temporal_prevalence_matched.csv`.
+- New `selective.thresholds_from_predictions` / `apply_thresholds`, `scripts/abstention_thresholds.py` and `scripts/final_evaluation.py --abstention-thresholds`: thresholds are fitted on the full development predictions (raw probabilities) and applied unchanged to the final predictions. External sites: thresholds from the holdout_train CV predictions; temporal 2018: from the m4_temporal_dev predictions (2015-2017 only; the script refuses 2018 rows). Written to `results/m5_trust/final_thresholds_{external,temporal}.csv` **before** the final evaluation.
+- Tests: `tests/test_shortcut_check.py` (4), 1 new in `tests/test_m5_trust.py`. Full suite: 247 passed.
+**Decisions (and why):**
+- The shortcut does **not** invalidate M4, so the final evaluation goes ahead (stop condition of Alfredo's plan not met).
+- Final abstention uses raw probabilities (no recalibrator is carried into the final run).
+**Results / numbers (with config and seed):**
+- CV on holdout_train (OOF predictions pooled over folds, 5 models x 3 pairs): pooled AUROC minus within-year AUROC = 0.000 to 0.014; a score that only knows the year reaches AUROC 0.48 (E. coli), 0.52 (K. pneumoniae), 0.55 (S. aureus). The year signal (M6: year predictable with AUROC 0.94-0.98) is not what the resistance models exploit. This also means the gap with Weis 2022 (Session 20) is not explained by a year shortcut.
+- Temporal dev (train 2015-2016, in-time CV vs out-of-time 2017): prevalence falls from 0.23 / 0.21 / 0.17 to 0.18 / 0.20 / 0.15 (S. aureus / E. coli / K. pneumoniae). Matching prevalence shrinks the AUPRC drops by 0.01-0.05: after matching, E. coli shows no drop for LR/LightGBM/CNN (-0.03 to -0.01) and 0.04-0.07 for GP/MLP; S. aureus 0.01-0.09; K. pneumoniae from -0.09 (MLP) to +0.12 (GP). M4 should report AUROC (prevalence-free) and prevalence-matched AUPRC next to the raw values.
+- Final thresholds, in-sample development coverage (mean over pairs/models): policy 2%/10%: 0.10 external, 0.06 temporal; 5%/10%: 0.26 / 0.23; 10%/20%: 0.87 / 0.76.
+**Problems / open questions:**
+- None blocking.
+**Files, branches and PRs touched:**
+- Branch `feat/pre-final-checks`: `src/amr_maldi/shortcut_check.py`, `src/amr_maldi/selective.py`, `scripts/temporal_shortcut_check.py`, `scripts/abstention_thresholds.py`, `scripts/final_evaluation.py`, tests, result tables, docs.
+**Concrete next step:**
+- Integrate the development results; pre-register and run the final evaluation once.

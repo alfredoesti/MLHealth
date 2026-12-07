@@ -214,3 +214,25 @@ def test_run_trust_refuses_test_predictions(tmp_path):
     cfg = {**CFG, "sources": [{"name": "x", "kind": "temporal", "path": str(t)}]}
     with pytest.raises(PermissionError):
         run_trust(cfg, tmp_path / "results")
+
+
+def test_thresholds_from_full_predictions_applied_unchanged_to_new_data():
+    from amr_maldi.selective import apply_thresholds, thresholds_from_predictions
+
+    rng = np.random.default_rng(0)
+
+    def frame(n, eval_set=None):
+        y = (rng.random(n) < 0.3).astype(int)
+        p = np.clip(0.3 + 0.4 * (y - 0.3) + rng.normal(0, 0.15, n), 0, 1)
+        d = pd.DataFrame({"species": "S", "drug": "D", "model": "m", "y_true": y, "y_prob": p})
+        return d if eval_set is None else d.assign(eval_set=eval_set)
+
+    pol = [{"max_false_susceptible": 0.05, "max_false_resistant": 0.1}]
+    t = thresholds_from_predictions(frame(2000), pol, min_calls=10)
+    assert len(t) == 1 and t["t_lo"].iloc[0] < t["t_hi"].iloc[0]
+    assert t["dev_false_susceptible_rate"].iloc[0] <= 0.05
+    new = pd.concat([frame(500, "external_B"), frame(500, "external_C")])
+    out = apply_thresholds(new, t)
+    assert set(out["eval_set"]) == {"external_B", "external_C"}
+    assert (out["t_lo"] == t["t_lo"].iloc[0]).all()
+    assert out["coverage"].between(0, 1).all()

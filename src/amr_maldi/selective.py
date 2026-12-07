@@ -103,3 +103,66 @@ def apply_abstention(
         out["patients_with_early_call"] = int(len(np.unique(groups[decided])))
         out["patient_coverage"] = out["patients_with_early_call"] / out["n_patients"]
     return out
+
+
+def thresholds_from_predictions(
+    preds: pd.DataFrame,
+    policies: list[dict],
+    min_calls: int = 10,
+    keys: tuple[str, ...] = ("species", "drug", "model"),
+) -> pd.DataFrame:
+    """Abstention thresholds per (pair, model, policy) fitted on ALL given predictions.
+
+    Team decision (logbook Session 19): for the final evaluation the thresholds are chosen
+    on the full development predictions (raw probabilities) and applied unchanged to the
+    final test predictions, reporting the error actually obtained. The returned rows also
+    carry the in-sample outcome on the development predictions.
+    """
+    rows = []
+    for key, g in preds.groupby(list(keys), sort=True):
+        y, p = g["y_true"].to_numpy(), g["y_prob"].to_numpy()
+        for pol in policies:
+            t_lo, t_hi = fit_abstention_thresholds(
+                y, p, pol["max_false_susceptible"], pol["max_false_resistant"], min_calls
+            )
+            dev = apply_abstention(y, p, t_lo, t_hi)
+            rows.append(
+                {
+                    **dict(zip(keys, key, strict=True)),
+                    **pol,
+                    "t_lo": t_lo,
+                    "t_hi": t_hi,
+                    **{f"dev_{k}": v for k, v in dev.items()},
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def apply_thresholds(
+    preds: pd.DataFrame,
+    thresholds: pd.DataFrame,
+    keys: tuple[str, ...] = ("species", "drug", "model"),
+) -> pd.DataFrame:
+    """Apply saved thresholds to new predictions, per eval_set (if present) and policy."""
+    by = list(keys) + (["eval_set"] if "eval_set" in preds.columns else [])
+    rows = []
+    for key, g in preds.groupby(by, sort=True):
+        meta = dict(zip(by, key, strict=True))
+        sel = thresholds
+        for k in keys:
+            sel = sel[sel[k] == meta[k]]
+        for _, t in sel.iterrows():
+            out = apply_abstention(
+                g["y_true"].to_numpy(), g["y_prob"].to_numpy(), t["t_lo"], t["t_hi"]
+            )
+            rows.append(
+                {
+                    **meta,
+                    "max_false_susceptible": t["max_false_susceptible"],
+                    "max_false_resistant": t["max_false_resistant"],
+                    "t_lo": t["t_lo"],
+                    "t_hi": t["t_hi"],
+                    **out,
+                }
+            )
+    return pd.DataFrame(rows)
