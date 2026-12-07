@@ -214,3 +214,64 @@ def test_run_trust_refuses_test_predictions(tmp_path):
     cfg = {**CFG, "sources": [{"name": "x", "kind": "temporal", "path": str(t)}]}
     with pytest.raises(PermissionError):
         run_trust(cfg, tmp_path / "results")
+
+
+def test_thresholds_from_full_predictions_applied_unchanged_to_new_data():
+    from amr_maldi.selective import apply_thresholds, thresholds_from_predictions
+
+    rng = np.random.default_rng(0)
+
+    def frame(n, eval_set=None):
+        y = (rng.random(n) < 0.3).astype(int)
+        p = np.clip(0.3 + 0.4 * (y - 0.3) + rng.normal(0, 0.15, n), 0, 1)
+        d = pd.DataFrame({"species": "S", "drug": "D", "model": "m", "y_true": y, "y_prob": p})
+        return d if eval_set is None else d.assign(eval_set=eval_set)
+
+    pol = [{"max_false_susceptible": 0.05, "max_false_resistant": 0.1}]
+    t = thresholds_from_predictions(frame(2000), pol, min_calls=10)
+    assert len(t) == 1 and t["t_lo"].iloc[0] < t["t_hi"].iloc[0]
+    assert t["dev_false_susceptible_rate"].iloc[0] <= 0.05
+    new = pd.concat([frame(500, "external_B"), frame(500, "external_C")])
+    out = apply_thresholds(new, t)
+    assert set(out["eval_set"]) == {"external_B", "external_C"}
+    assert (out["t_lo"] == t["t_lo"].iloc[0]).all()
+    assert out["coverage"].between(0, 1).all()
+
+
+def test_threshold_guards_refuse_wrong_mode_missing_groups_and_2018():
+    from amr_maldi.selective import apply_thresholds, check_no_year, check_threshold_source
+
+    t = pd.DataFrame(
+        {
+            "species": ["S"],
+            "drug": ["D"],
+            "model": ["m"],
+            "max_false_susceptible": [0.05],
+            "max_false_resistant": [0.1],
+            "t_lo": [0.2],
+            "t_hi": [0.8],
+            "mode": ["external"],
+        }
+    )
+    check_threshold_source(t, "external")
+    with pytest.raises(ValueError):
+        check_threshold_source(t, "temporal")
+    with pytest.raises(ValueError):
+        check_threshold_source(t.drop(columns="mode"), "external")
+    preds = pd.DataFrame(
+        {"species": "S", "drug": "D", "model": "other", "y_true": [0, 1], "y_prob": [0.1, 0.9]}
+    )
+    with pytest.raises(KeyError):
+        apply_thresholds(preds, t)
+    check_no_year(pd.DataFrame({"year": [2015, 2017]}), 2018)
+    with pytest.raises(ValueError):
+        check_no_year(pd.DataFrame({"year": [2017, 2018]}), 2018)
+
+
+def test_threshold_coverage_checked_against_config():
+    from amr_maldi.selective import check_threshold_coverage
+
+    t = pd.DataFrame({"species": ["S", "S"], "drug": ["D", "D"], "model": ["a", "b"]})
+    check_threshold_coverage(t, [{"species": "S", "drug": "D"}], ["a", "b"])
+    with pytest.raises(KeyError):
+        check_threshold_coverage(t, [{"species": "S", "drug": "D"}], ["a", "c"])
