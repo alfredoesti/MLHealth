@@ -32,25 +32,25 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## M2 · Evaluation pipeline and reproduced baseline
 - [x] Shared evaluation (AUROC, AUPRC, sens@spec, ECE, Brier, mean +- std) — `evaluation.py` + `run.py`, CV folds inside holdout_train only
-- [x] LR, LightGBM and MLP on binned spectra for the 3 pairs, with equal-effort nested tuning (`configs/baseline_tuned.yaml`, 8 random configurations per method, selection by inner AUPRC). LightGBM best: AUROC 0.865 / 0.875 / 0.795 (S. aureus / E. coli / K. pneumoniae)
-- [ ] Comparison with Weis 2022; if not reproducible, a documented explanation — script ready (`scripts/weis_comparison.py`, reference in `configs/weis2022_reference.yaml`), to run after the rerun
+- [x] LR, LightGBM and MLP on binned spectra for the 3 pairs, with equal-effort nested tuning (`configs/baseline_tuned.yaml`, 8 random configurations per method, selection by inner AUPRC). Rerun on the regenerated splits (2026-12-06, Session 17): LightGBM best of the three, AUROC 0.885 / 0.869 / 0.772, AUPRC 0.796 / 0.753 / 0.598 (S. aureus / E. coli / K. pneumoniae; mean over 5 CV folds)
+- [x] Comparison with Weis 2022 (`results/weis_comparison/`, Session 20): ours higher by +0.07 to +0.13 AUROC and +0.18 to +0.45 AUPRC; NOT explained yet (not a year shortcut, Session 22; reference numbers still to be checked against the published Fig. 2)
 **Done when:** a `results/baseline_tuned/` table regenerates with a single command (`python -m amr_maldi.run --config configs/baseline_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M3 · Additional methods (>=2)
-- [x] Method A: 1D-CNN (`models/cnn.py`) with the same tuning effort as the baselines — AUROC 0.784 / 0.753 / 0.713, weakest method
-- [x] Method B: PIKE-style heat-kernel GP (`models/pike.py`) — AUROC 0.876 / 0.852 / 0.791, on par with LightGBM, best Brier on all pairs and lower ECE than LightGBM
+- [x] Method A: 1D-CNN (`models/cnn.py`) with the same tuning effort as the baselines — AUROC 0.820 / 0.747 / 0.722, AUPRC 0.679 / 0.597 / 0.420 (regenerated splits), weakest method
+- [x] Method B: PIKE-style heat-kernel GP (`models/pike.py`) — AUROC 0.902 / 0.859 / 0.804, AUPRC 0.799 / 0.729 / 0.644 (regenerated splits), on par with LightGBM (best on K. pneumoniae), best Brier on all pairs and lower ECE than LightGBM
 - [x] Justification of the choice against the problem (shift tolerance for RQ-c, probabilistic output for RQ-d; logbook Session 9)
 **Done when:** both methods run from YAML on the shared pipeline (`python -m amr_maldi.run --config configs/m3_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M4 · RQ-c · Temporal and cross-hospital generalisation
-- [ ] Train on early years -> test on the final year (all methods) — development version done (2015-2016 -> 2017, `configs/m4_temporal_dev.yaml`, all 5 methods, bootstrap CIs; all CIs include 0, logbook Session 10). Final 2018 evaluation prepared (`scripts/final_evaluation.py`, gated) but **not run** (needs Alfredo's go-ahead)
+- [ ] Train on early years -> test on the final year (all methods) — development version done on the regenerated splits (2015-2016 -> 2017, `configs/m4_temporal_dev.yaml`, all 5 methods, bootstrap CIs; all CIs of the in-time vs out-of-time difference include 0; prevalence-matched AUPRC in `results/temporal_shortcut/`, Session 22). Final 2018 evaluation prepared (`scripts/final_evaluation.py`, gated) but **not run** (needs Alfredo's go-ahead)
 - [ ] Train on DRIAMS-A -> test on B/C/D — external test sets frozen in `data/splits/*/external/` (B/C/D, 2018, no patient_no -> spectrum bootstrap; low power: S. aureus@B, K. pneumoniae@B; S. aureus@D not available). Evaluation code ready (`--mode external`), not run (needs Alfredo's go-ahead).
 - [ ] What is lost and why; simple adaptation or fine-tuning
 **Done when:** a degradation figure/table per method with uncertainty exists.
 
 ## M5 · RQ-d · Calibration and abstention
-- [ ] Reliability diagrams, ECE, Brier; recalibration (temperature scaling / isotonic)
-- [ ] Coverage-risk curve: patients treatable earlier at a fixed error rate
+- [x] Reliability diagrams, ECE, Brier; recalibration (temperature scaling / isotonic / Platt) — development (`results/m5_trust/`): ECE 0.07 -> ~0.04 in CV and 0.11 -> 0.04-0.05 on 2017; temperature keeps AUPRC and slope ~1
+- [ ] Coverage-risk curve: patients treatable earlier at a fixed error rate — development done (thresholds fitted on one half miss the target on the other: 4.5-7.6% false-susceptible for a 2% target); final thresholds frozen (Session 22), final run pending
 **Done when:** a coverage-error figure per method and pair exists.
 
 ## M6 · Interpretability (>=2 analyses)
