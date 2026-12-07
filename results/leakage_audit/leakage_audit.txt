@@ -1,0 +1,33 @@
+
+=== Staphylococcus aureus / Oxacillin: n=3011 patients=1355
+duplicate codes: 0
+spectra with an exact duplicate vector: 0
+ fold  exact_duplicates  nn_cos_median  nn_cos_p99  frac_nn_ge_0.99  frac_nn_ge_0.999  nn1_label_agreement  majority_rate
+    0                 0         0.9450      0.9793              0.0               0.0               0.8256         0.8106
+    1                 0         0.9450      0.9759              0.0               0.0               0.8355         0.8106
+    2                 0         0.9467      0.9783              0.0               0.0               0.8073         0.8090
+    3                 0         0.9467      0.9759              0.0               0.0               0.7990         0.8106
+    4                 0         0.9454      0.9757              0.0               0.0               0.8408         0.8093
+cosine, same patient: n=5425 median=0.8517 p90=0.9524 | different patients: median=0.7625 p99=0.9313 p99.9=0.9511
+
+=== Escherichia coli / Ceftriaxone: n=3941 patients=1836
+duplicate codes: 0
+spectra with an exact duplicate vector: 0
+ fold  exact_duplicates  nn_cos_median  nn_cos_p99  frac_nn_ge_0.99  frac_nn_ge_0.999  nn1_label_agreement  majority_rate
+    0                 0         0.9450      0.9779              0.0               0.0               0.7452         0.7820
+    1                 0         0.9451      0.9796              0.0               0.0               0.7484         0.7813
+    2                 0         0.9474      0.9796              0.0               0.0               0.7723         0.7824
+    3                 0         0.9490      0.9776              0.0               0.0               0.7665         0.7817
+    4                 0         0.9446      0.9776              0.0               0.0               0.7675         0.7814
+cosine, same patient: n=5423 median=0.8267 p90=0.9594 | different patients: median=0.7222 p99=0.9263 p99.9=0.9501
+
+=== Klebsiella pneumoniae / Ceftriaxone: n=2320 patients=1058
+duplicate codes: 0
+spectra with an exact duplicate vector: 0
+ fold  exact_duplicates  nn_cos_median  nn_cos_p99  frac_nn_ge_0.99  frac_nn_ge_0.999  nn1_label_agreement  majority_rate
+    0                 0         0.9448      0.9811           0.0000               0.0               0.8168         0.8427
+    1                 0         0.9436      0.9814           0.0000               0.0               0.8254         0.8427
+    2                 0         0.9444      0.9815           0.0022               0.0               0.7888         0.8427
+    3                 0         0.9461      0.9808           0.0000               0.0               0.8229         0.8423
+    4                 0         0.9461      0.9810           0.0022               0.0               0.8258         0.8430
+cosine, same patient: n=4314 median=0.7668 p90=0.9465 | different patients: median=0.6650 p99=0.9260 p99.9=0.9539

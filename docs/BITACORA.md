@@ -619,6 +619,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Problems / open questions:**
 - Someone with journal access must read the published Fig. 2 / Extended Data and Methods (years, split, repetitions, AUPRC positive class) and correct `configs/weis2022_reference.yaml`.
 **Files, branches and PRs touched:**
-- `scripts/leakage_audit.py`, `docs/BITACORA.md` on branch `exp/dev-results-integration`.
+- Branch `exp/dev-results-integration`: `scripts/leakage_audit.py` (output in `results/leakage_audit/leakage_audit.txt`), `docs/BITACORA.md`, `docs/MILESTONES.md`, and the integrated development results from `exp/dev-runs-2026-12-06`: `results/{baseline_tuned,m3_tuned,m4_temporal_dev,m5_trust,weis_comparison}/`, `logs/dev_chain_2026-12-06_1804/` (its `05_m4_adaptation.log` is the provisional run that crashed with the MLP early-stopping error fixed in Session 18; those results are not integrated) and `scripts/run_dev_chain.ps1`.
 **Concrete next step:**
 - Wait for the go-ahead; then pre-registration and the single final evaluation.
+- **Update, 2026-12-07 (same day, after this entry was shown to him):** Alfredo gave the go-ahead ("si está todo bien, sigue con la evaluación final y termina el trabajo entero"). No test data has been read yet; the final evaluation is pre-registered in the next entry before it is launched.

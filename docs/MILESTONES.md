@@ -33,7 +33,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## M2 · Evaluation pipeline and reproduced baseline
 - [x] Shared evaluation (AUROC, AUPRC, sens@spec, ECE, Brier, mean +- std) — `evaluation.py` + `run.py`, CV folds inside holdout_train only
 - [x] LR, LightGBM and MLP on binned spectra for the 3 pairs, with equal-effort nested tuning (`configs/baseline_tuned.yaml`, 8 random configurations per method, selection by inner AUPRC). Rerun on the regenerated splits (2026-12-06, Session 17): LightGBM best of the three, AUROC 0.885 / 0.869 / 0.772, AUPRC 0.796 / 0.753 / 0.598 (S. aureus / E. coli / K. pneumoniae; mean over 5 CV folds)
-- [x] Comparison with Weis 2022 (`results/weis_comparison/`, Session 20): ours higher by +0.07 to +0.13 AUROC and +0.18 to +0.45 AUPRC; NOT explained yet (not a year shortcut, Session 22; reference numbers still to be checked against the published Fig. 2)
+- [x] Comparison with Weis 2022 (`results/weis_comparison/`, Session 20): ours higher by +0.01 to +0.13 AUROC and +0.18 to +0.45 AUPRC; no leakage found (Session 23) and not a year shortcut (Session 22); most likely the reference values or the evaluation scheme (the reference numbers come from the preprint and could not be checked against the published article)
 **Done when:** a `results/baseline_tuned/` table regenerates with a single command (`python -m amr_maldi.run --config configs/baseline_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M3 · Additional methods (>=2)
