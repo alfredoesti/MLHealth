@@ -324,6 +324,7 @@ def run_temporal_adaptation(
     """
     from amr_maldi.generalisation import development_temporal_frame, temporal_dev_split
 
+    check_mode(cfg, "temporal")
     cfg = apply_budget(cfg)
     t = cfg["temporal"]
     metrics, preds = [], []
@@ -376,6 +377,7 @@ def run_hospital_adaptation(
     from amr_maldi.final_eval import _require, attach_labels, load_frozen_test
 
     _require(confirm)
+    check_mode(cfg, "hospital")
     cfg = apply_budget(cfg)
     metrics, preds = [], []
     for pair in cfg["pairs"]:

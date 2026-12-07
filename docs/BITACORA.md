@@ -538,10 +538,10 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - New `scripts/select_fixed_params.py` writes the `models` block of a config (provenance comment included). Commands used:
   - temporal: `--temporal results/m4_temporal_dev/temporal_dev.csv --tuning-config configs/m4_temporal_dev.yaml --config configs/m4_adaptation_temporal.yaml`
   - hospital and M6: `--cv results/baseline_tuned/cv_per_fold.csv results/m3_tuned/cv_per_fold.csv --tuning-config configs/baseline_tuned.yaml configs/m3_tuned.yaml --config configs/m4_adaptation_hospital.yaml configs/m6_interpret.yaml`
-- Adaptation metrics now carry an `early_stopping_off` column (review note, Session 18).
+- Adaptation metrics now carry an `early_stopping_off` column (review note, Session 18). `check_mode` is also called inside `run_temporal_adaptation` / `run_hospital_adaptation`, not only from the CLI.
 - Tests: `tests/test_fixed_params.py` (5), 2 new in `test_m4_adaptation.py`, 1 new in `test_m6_interpret.py`. Full suite: 239 passed.
 **Decisions (and why):**
-- "Best mean inner AUPRC" cannot be computed from the saved CV results: each outer fold sampled its own 8 candidates (seed + fold), so every configuration has a single inner score. Implemented rule: per pair and model, the outer-fold winner with the highest inner AUPRC. Re-scoring every winner on every inner split would cost about as much as the original tuning; not done.
+- "Best mean inner AUPRC" cannot be computed from the saved CV results: each outer fold sampled its own 8 candidates (seed + fold), so every configuration has a single inner score. Implemented rule: per pair and model, the outer-fold winner with the highest inner AUPRC. Re-scoring every winner on every inner split would cost about as much as the original tuning; not done. Needs team sign-off (deviation from the wording of Session 19). Review note: M6 shift-robustness is scored on the same holdout_train CV folds that chose these parameters (development data, mild optimism).
 - Temporal parameters come only from the m4_temporal_dev tuning on the 2015-2016 pool (one tuning per pair and model, so no choice is needed). `holdout_train` contains 607-1105 spectra from 2018 per pair, all of which are in `temporal_test`, so its CV must not choose parameters for anything evaluated on 2018.
 - The L1 logistic regression of M6 (`importance.lr_l1_C: 0.05`) is an explanation model, not a tuned one; left as is.
 **Results / numbers (with config and seed):**
