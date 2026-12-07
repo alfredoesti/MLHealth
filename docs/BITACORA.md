@@ -623,3 +623,29 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Concrete next step:**
 - Wait for the go-ahead; then pre-registration and the single final evaluation.
 - **Update, 2026-12-07 (same day, after this entry was shown to him):** Alfredo gave the go-ahead ("if everything is fine, continue with the final evaluation and finish the whole work"; translated from Spanish). No test data has been read yet; the final evaluation is pre-registered in the next entry before it is launched.
+
+---
+
+### 2026-12-07 · Alfredo · Session 24 · Milestone(s): M4/M5/M6 — PRE-REGISTRATION of the final evaluation
+**Session goal:** Freeze code, configs and decisions before the single final evaluation (go-ahead recorded at the end of Session 23).
+**What was done (frozen before any test label is read):**
+- **Code:** `main` at the merge commit of this pre-registration PR. `src/` and `configs/` are identical to `e62bbdd` (and to `0206103`; this PR only adds docs). The exact merge SHA is written in the final-results entry, and every run records its git commit in its `*_run_info.json`.
+- **Frozen inputs (git blob ids, unchanged since `0206103`):** `configs/m4_final.yaml` b9477fad1fa7877132542eafa997adddc035020a; `configs/m4_adaptation_hospital.yaml` 1503e294f0d606dcc36a8c45e64022d5a0c76041; `configs/m6_interpret.yaml` b7f0a8c192b2eb3caacff73b9d101883b6a1ff1a; `results/m5_trust/final_thresholds_temporal.csv` ea56640e975c8a9f4ea40a3d69cd6fbf1e09ee3b; `results/m5_trust/final_thresholds_external.csv` d1b38d1f7d1183ab6f5247fdc3e32c5412da86d8. These blob ids are checked again in the detached run worktree before launching. Frozen splits: `data/splits/*` as committed in Session 16 (SHA-256 in each `metadata.json`) and `external/` (Sessions 7 and 21).
+- **Runs, each executed once, in this order** (seed 42, `MLSALUD_DATA_DIR=D:\DRIAMS`, `OMP_NUM_THREADS=1`), from a detached worktree at the frozen commit, logs in `logs/final_eval_2026-12-07/`:
+  1. `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_temporal.csv` (tune + fit on `temporal_train` 2015-2017, score `temporal_test` 2018) -> `results/m4_final/final_temporal.csv`, `final_temporal_abstention.csv`, `final_temporal_run_info.json` (+ `final_temporal_predictions.csv`, not committed).
+  2. `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode external --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_external.csv` (tune + fit on DRIAMS-A `holdout_train`, score B, C, D) -> `results/m4_final/final_external.csv`, `final_external_abstention.csv`, `final_external_run_info.json` (+ predictions, not committed).
+  3. `python -m amr_maldi.adaptation --config configs/m4_adaptation_hospital.yaml --mode hospital --confirm-final-evaluation` -> `results/m4_adaptation_hospital/adaptation_summary.csv`, `adaptation_metrics.csv`, `run_info.json` (+ predictions and figures, not committed).
+  4. `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation` -> `results/m6_interpret/site_shortcut.csv`.
+- **What is reported (all models, all cells; no model or threshold is chosen on test results):** AUROC, AUPRC, sensitivity at 90% specificity, ECE and Brier with 95% bootstrap intervals (1000 resamples, 2.5/97.5 percentiles): patient-level for 2018, spectrum-level for B/C/D (no patient id; may underestimate variance). Low-power cells (S. aureus@B, K. pneumoniae@B: < 30 resistant) are reported as low power, not as evidence of (non-)transfer. S. aureus@D is not available (Session 21). Because AUPRC depends on prevalence (Session 22), the development-vs-final comparison is reported with AUROC, raw AUPRC and the development AUPRC after subsampling the development predictions to the final set's prevalence (`shortcut_check.prevalence_matched_auprc`, 200 repetitions, seed 42). Development predictions used: holdout_train CV out-of-fold predictions for B/C/D, and the 2017 out-of-time predictions of the 2015-2016 models for 2018; computed after the runs from saved predictions (one-off analysis, code recorded in the final-results entry). Abstention: coverage, false-susceptible and false-resistant rates at the frozen thresholds (raw probabilities), stating the rows with no feasible thresholds (7/45 temporal, 1/45 external) and the error actually obtained even when it misses the target (Session 19). Hospital adaptation: AUROC/AUPRC vs number of labelled site spectra per strategy (mean +- std over 5 repeats). Site shortcut: AUROC of A-vs-site classifiers from the spectrum alone.
+- **Comparisons stated in advance:** development (CV on holdout_train; 2017 temporal dev) vs final per pair and model; 2018 vs B/C/D; whether `pooled` adaptation recovers performance at the external sites. Development numbers are not revised after seeing the test results.
+**Decisions (and why):**
+- All decisions of Sessions 19-23 apply (hyper-parameter rule as an accepted, documented deviation; hospital adaptation and site shortcut only inside this single final evaluation).
+- If a run crashes, only the crashed part is fixed and rerun, and the logbook says so; nothing is rerun after looking at metrics.
+**Results / numbers (with config and seed):**
+- None yet (pre-registration).
+**Problems / open questions:**
+- Weis 2022 reference values unverified (Session 23).
+**Files, branches and PRs touched:**
+- `docs/BITACORA.md`, `docs/MILESTONES.md` on `docs/preregistration-final-v2` (supersedes the closed PR #12, which preceded the integration of Session 23).
+**Concrete next step:**
+- Merge this entry, verify the blob ids in the run worktree, then launch the four runs once.
