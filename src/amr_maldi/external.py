@@ -27,6 +27,16 @@ from amr_maldi.splits import hospital_split
 EXTERNAL_SITES = ("B", "C", "D")
 EXTERNAL_YEAR = 2018
 LOW_POWER_MIN_POSITIVES = 30
+# Proxy labels where a site has no result for the project drug (team decision, logbook
+# Session 19). Methicillin resistance in S. aureus is detected with the cefoxitin screen
+# test (EUCAST recommends cefoxitin as the surrogate for oxacillin), and DRIAMS-D reports no
+# oxacillin. Columns are tried in order: the first valid label of a spectrum is used.
+PROXY_LABELS: dict[tuple[str, str, str], tuple[str, ...]] = {
+    ("Staphylococcus aureus", "Oxacillin", "D"): ("Cefoxitin_screen", "Cefoxitin"),
+}
+# A proxy cell is evaluated only with at least this many resistant AND susceptible spectra;
+# otherwise it is recorded as not available. Fixed before counting (logbook Session 21).
+PROXY_MIN_PER_CLASS = 30
 GROUP_NOTE = (
     "No patient_no in DRIAMS-B/C/D (no *_strat.csv); spectra cannot be grouped by patient. "
     "External uncertainty is reported with a spectrum-level bootstrap, which may "
@@ -34,19 +44,47 @@ GROUP_NOTE = (
 )
 
 
+def label_columns(species: str, drug: str, site: str) -> tuple[str, ...]:
+    """AST columns that define the label of a pair at a site (the drug, or its proxy)."""
+    return PROXY_LABELS.get((species, drug, site), (drug,))
+
+
+def site_labels(table: pd.DataFrame, species: str, columns: Iterable[str]) -> pd.Series:
+    """Label per row from the first column (in order) that gives a valid label."""
+    out = pd.Series(np.nan, index=table.index, dtype=float)
+    for col in columns:
+        if col in table.columns:
+            lab = apply_labels(table, "species", col, species).astype(float)
+            out = out.fillna(pd.Series(lab.to_numpy(), index=table.index))
+    return out
+
+
+def proxy_sufficient(summary: dict) -> bool:
+    return (
+        summary["n_resistant"] >= PROXY_MIN_PER_CLASS
+        and summary["n_susceptible"] >= PROXY_MIN_PER_CLASS
+    )
+
+
 def labelled_site_spectra(
-    clean: pd.DataFrame, binned_codes: Iterable[str], species: str, drug: str
+    clean: pd.DataFrame,
+    binned_codes: Iterable[str],
+    species: str,
+    drug: str,
+    columns: Iterable[str] | None = None,
 ) -> pd.DataFrame:
     """Rows of a site's clean.csv for one pair that have a binned spectrum and a valid label.
 
     Same rules as DRIAMS-A: exact species match (MIX! rows excluded), R=1, S=0, I->1,
-    '-'/NaN/mixed discarded, intrinsic resistance excluded. Returns columns code, label.
+    '-'/NaN/mixed discarded, intrinsic resistance excluded. `columns` (default: the drug)
+    are the AST columns tried in order (proxy labels). Returns columns code, label.
     """
+    columns = tuple(columns) if columns is not None else (drug,)
     binned = {str(c) for c in binned_codes}
     sub = clean[(clean["species"] == species) & clean["code"].astype(str).isin(binned)].copy()
-    if drug not in sub.columns:
+    if not any(c in sub.columns for c in columns):
         return pd.DataFrame({"code": pd.Series(dtype=str), "label": pd.Series(dtype=float)})
-    sub["label"] = apply_labels(sub, "species", drug, species).astype(float).to_numpy()
+    sub["label"] = site_labels(sub, species, columns).to_numpy()
     sub = sub.dropna(subset=["label"])
     if sub["code"].duplicated().any():
         raise ValueError(f"Duplicate spectrum codes for {species}/{drug}")
