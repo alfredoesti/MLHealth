@@ -503,3 +503,26 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `fix/adaptation-mlp-small-n` (from `fix/regenerate-splits-patient-base`): `src/amr_maldi/adaptation.py`, `tests/test_m4_adaptation.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - Review the adaptation curves on `exp/dev-runs-2026-12-06`; replace the placeholder hyper-parameters; open PRs for Javier's stacked branches and this fix.
+
+---
+
+### 2026-12-07 · Alfredo · Session 19 · Milestone(s): M4-M6 (team decisions before the final evaluation)
+**Session goal:** Record the decisions Alfredo communicated on 2026-12-07 (stated as agreed with Javier) before integrating the development code and before the final evaluation.
+**What was done:**
+- Decisions recorded below. They are part of the pre-registration of the final evaluation; the frozen commit and configs are added in a later entry, before launching it.
+**Decisions (and why):**
+- **Integration as one PR:** Alfredo asked for `feat/m6-interpretability` + `fix/regenerate-splits-patient-base` + `fix/adaptation-mlp-small-n` in a single PR to `main`, instead of a dedicated PR for the `splits.py` change (the change and the split regeneration were already reviewed in Sessions 11 and 16).
+- **Final evaluation:** one single run with `--confirm-final-evaluation` on 2018 and on B, C and D, only after the temporal-shortcut check (Session 20 or later) does not invalidate M4.
+- **Abstention (M5):** the threshold is chosen with the full CV on development data, and the real error obtained is reported even if it misses the target.
+- **S. aureus at site D:** use cefoxitin as a proxy for oxacillin and explain it; if there are not enough data, mark the cell as "not available".
+- **INTRINSIC_RESISTANCE:** review it against EUCAST for the three pairs, complete and document it.
+- **Hyper-parameters for fixed-parameter runs:** temporal ones only from fits on 2015-2016 or `temporal_train`; hospital and M6 ones from the CV on `holdout_train`. Rule: the configuration with the best mean inner AUPRC.
+- **Not changed, documented as limitations:** `patient_base` turns `nan_{year}_{species}` patient numbers into one group per species-year (0 such rows in the three pairs); `stratified_group_holdout` assigns a group with exactly 50% resistant spectra to S (rounding).
+**Results / numbers (with config and seed):**
+- None (decisions only).
+**Problems / open questions:**
+- The review flagged that `adaptation --mode hospital` and `interpret_run --site-shortcut` read the frozen external test sets outside `scripts/final_evaluation.py` (both gated). Whether they are part of the final run is not yet an explicit team decision; until it is, they are not run.
+**Files, branches and PRs touched:**
+- `docs/BITACORA.md` on `fix/adaptation-mlp-small-n`.
+**Concrete next step:**
+- Merge the integration PR; run `scripts/weis_comparison.py`; split the adaptation configs and fix the hyper-parameters.
