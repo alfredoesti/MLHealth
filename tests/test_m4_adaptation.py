@@ -8,6 +8,7 @@ import pytest
 from amr_maldi.adaptation import (
     STRATEGIES,
     adaptation_curve,
+    fit_params,
     run_hospital_adaptation,
     split_target,
     summarise_curve,
@@ -83,3 +84,25 @@ def test_unknown_strategy():
 def test_hospital_adaptation_is_gated():
     with pytest.raises(PermissionError):
         run_hospital_adaptation({"pairs": []})
+
+
+def test_fit_params_turns_off_mlp_early_stopping_only_when_split_impossible():
+    mlp = {"hidden_layer_sizes": [8], "early_stopping": True}
+    small = np.array([0, 1] * 5)  # n=10 -> 1 validation sample < 2 classes
+    assert fit_params("mlp", mlp, small)["early_stopping"] is False
+    assert fit_params("mlp", mlp, small)["hidden_layer_sizes"] == [8]
+    assert fit_params("mlp", mlp, np.array([0] * 30 + [1]))["early_stopping"] is False
+    big = np.array([0, 1] * 25)
+    assert fit_params("mlp", mlp, big) is mlp
+    assert fit_params("logreg", {"C": 1.0}, small) == {"C": 1.0}
+
+
+def test_mlp_target_only_with_ten_labelled_spectra_does_not_crash():
+    # regression: m4_adaptation crashed at target_only/size 10 with
+    # "test_size = 1 should be greater or equal to the number of classes = 2"
+    Xs, ys, Xt, yt, gt = _shifted_task(n=120, d=10)
+    params = {"hidden_layer_sizes": [8], "max_iter": 50, "early_stopping": True}
+    m, _ = adaptation_curve(
+        "mlp", params, Xs, ys, Xt, yt, gt, [0, 10, 50], ["target_only"], n_repeats=1, seed=0
+    )
+    assert set(m["n_target_labelled"]) == {10, 50}

@@ -80,8 +80,31 @@ def split_target(
     return eval_idx, np.asarray(pool_idx, dtype=int)
 
 
+def fit_params(model_name: str, params: dict, y: np.ndarray) -> dict:
+    """Parameters for one fit, with the MLP's internal early stopping turned off when
+    its stratified validation split cannot be drawn from `y`.
+
+    sklearn's MLPClassifier(early_stopping=True) holds out ceil(validation_fraction * n)
+    samples with a stratified split, which needs at least one sample per class on each
+    side and two samples in every class. With only a few labelled target spectra
+    (e.g. `target_only` at size 10) that split is impossible and the fit crashes.
+    Every other parameter is left unchanged.
+    """
+    if model_name != "mlp" or not params.get("early_stopping", False):
+        return params
+    _, counts = np.unique(np.asarray(y), return_counts=True)
+    n, n_classes = int(counts.sum()), len(counts)
+    n_val = int(np.ceil(params.get("validation_fraction", 0.1) * n))
+    if n_val < n_classes or n - n_val < n_classes or counts.min() < 2:
+        return {**params, "early_stopping": False}
+    return params
+
+
 def _fit(model_name, params, seed, X, y):
-    model = build_model(model_name, params, seed)
+    used = fit_params(model_name, params, y)
+    if used is not params:
+        print(f"[m4_adaptation] {model_name}: early_stopping off for n={len(y)} (split impossible)")
+    model = build_model(model_name, used, seed)
     model.fit(X, y)
     return model
 

@@ -483,3 +483,23 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - `main` (merges of PRs #1-#7). Branch `fix/regenerate-splits-patient-base`: `data/splits/*/` (45 files), `data/README.md`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - Rerun the development chain on the new splits (`scripts/run_dev_chain.ps1`): baseline_tuned, m3_tuned, m4_temporal_dev, trust, adaptation (temporal), interpret_run.
+
+---
+
+### 2026-12-07 · Alfredo · Session 18 · Milestone(s): M4 (adaptation fix)
+**Session goal:** Fix the crash of `amr_maldi.adaptation --mode temporal` seen in the dev chain (Session 17, branch `exp/dev-runs-2026-12-06`) and rerun that step.
+**What was done:**
+- Diagnosis: the chain failed at S. aureus -> 2017 / `mlp`, strategy `target_only`, size 10 with `ValueError: The test_size = 1 should be greater or equal to the number of classes = 2`. `configs/m4_adaptation.yaml` sets `mlp: {early_stopping: true}`; sklearn then holds out ceil(0.1 * n) = 1 sample with a stratified split, which is impossible with 10 labelled spectra.
+- New `adaptation.fit_params`: for the MLP only, turns `early_stopping` off for a single fit when that stratified validation split cannot be drawn (fewer validation or training samples than classes, or a class with fewer than 2 samples). Every other parameter and every other model is unchanged; the config is not edited. Each fit where it happens prints a line to the log.
+- Tests: `test_fit_params_turns_off_mlp_early_stopping_only_when_split_impossible` and the regression `test_mlp_target_only_with_ten_labelled_spectra_does_not_crash` (fails with the old code with the same error). Full suite: 231 passed.
+**Decisions (and why):**
+- Turn early stopping off only where it cannot run, instead of skipping the MLP at small sizes: keeps the MLP curve complete and comparable with the other models, and changes nothing where the original setting works (in practice only `target_only` at size 10 is affected; `pooled` always includes the source set).
+**Results / numbers (with config and seed):**
+- Rerun of `python -m amr_maldi.adaptation --config configs/m4_adaptation.yaml --mode temporal` (seed 42, development only: train 2015-2016, adapt/evaluate on 2017) launched on this branch; its summary is committed on `exp/dev-runs-2026-12-06`.
+**Problems / open questions:**
+- At size 10 the MLP `target_only` point is fitted without early stopping (max_iter 200), so it is not strictly the same procedure as at larger sizes; flag it on the plot.
+- Fixed hyper-parameters in `m4_adaptation.yaml` are still placeholders (TODO team).
+**Files, branches and PRs touched:**
+- Branch `fix/adaptation-mlp-small-n` (from `fix/regenerate-splits-patient-base`): `src/amr_maldi/adaptation.py`, `tests/test_m4_adaptation.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- Review the adaptation curves on `exp/dev-runs-2026-12-06`; replace the placeholder hyper-parameters; open PRs for Javier's stacked branches and this fix.
