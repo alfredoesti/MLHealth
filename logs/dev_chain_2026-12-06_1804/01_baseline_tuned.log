@@ -1,0 +1,35 @@
+[2026-12-06 18:04:53] STEP 01 baseline_tuned
+[2026-12-06 18:04:53] command: .venv\Scripts\python.exe -m amr_maldi.run --config configs/baseline_tuned.yaml
+[2026-12-06 18:04:53] env: MLSALUD_DATA_DIR=D:\DRIAMS OMP_NUM_THREADS=1; git 2271f5c
+[2026-12-06 18:04:53] START baseline_tuned
+[baseline_tuned] Staphylococcus aureus / Oxacillin / logreg: done
+[baseline_tuned] Staphylococcus aureus / Oxacillin / lightgbm: done
+[baseline_tuned] Staphylococcus aureus / Oxacillin / mlp: done
+[baseline_tuned] Escherichia coli / Ceftriaxone / logreg: done
+[baseline_tuned] Escherichia coli / Ceftriaxone / lightgbm: done
+[baseline_tuned] Escherichia coli / Ceftriaxone / mlp: done
+[baseline_tuned] Klebsiella pneumoniae / Ceftriaxone / logreg: done
+[baseline_tuned] Klebsiella pneumoniae / Ceftriaxone / lightgbm: done
+[baseline_tuned] Klebsiella pneumoniae / Ceftriaxone / mlp: done
+                 species         drug     model  auroc_mean  auroc_std  auprc_mean  auprc_std  sens_at_spec90_mean  sens_at_spec90_std  ece_mean  ece_std  brier_mean  brier_std  inner_auprc_mean  \
+0       Escherichia coli  Ceftriaxone  lightgbm       0.869      0.022       0.753      0.025                0.676               0.051     0.114    0.021       0.119      0.015             0.711
+1       Escherichia coli  Ceftriaxone    logreg       0.818      0.035       0.649      0.043                0.578               0.050     0.074    0.029       0.127      0.013             0.619
+2       Escherichia coli  Ceftriaxone       mlp       0.803      0.031       0.630      0.028                0.558               0.042     0.104    0.019       0.133      0.011             0.608
+3  Klebsiella pneumoniae  Ceftriaxone  lightgbm       0.772      0.038       0.598      0.073                0.548               0.084     0.105    0.011       0.109      0.005             0.718
+4  Klebsiella pneumoniae  Ceftriaxone    logreg       0.785      0.034       0.569      0.032                0.529               0.034     0.056    0.023       0.107      0.003             0.629
+5  Klebsiella pneumoniae  Ceftriaxone       mlp       0.751      0.035       0.505      0.034                0.468               0.030     0.097    0.027       0.119      0.013             0.571
+6  Staphylococcus aureus    Oxacillin  lightgbm       0.885      0.045       0.796      0.072                0.725               0.102     0.085    0.020       0.089      0.015             0.795
+7  Staphylococcus aureus    Oxacillin    logreg       0.865      0.038       0.739      0.051                0.699               0.071     0.046    0.028       0.091      0.011             0.731
+8  Staphylococcus aureus    Oxacillin       mlp       0.855      0.026       0.717      0.045                0.663               0.040     0.077    0.020       0.099      0.013             0.731
+
+   inner_auprc_std
+0            0.044
+1            0.060
+2            0.055
+3            0.094
+4            0.128
+5            0.078
+6            0.043
+7            0.047
+8            0.042
+[2026-12-06 20:16:46] END baseline_tuned: OK (exit 0, 02:11:53)

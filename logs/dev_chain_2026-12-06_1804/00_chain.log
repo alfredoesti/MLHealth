@@ -1,0 +1,129 @@
+[2026-12-06 18:04:53] dev chain started on branch fix/regenerate-splits-patient-base (2271f5c); logs in C:\dev\MLSalud\logs\dev_chain_2026-12-06_1804
+[2026-12-06 18:04:53] sleep prevention ON (SetThreadExecutionState ES_CONTINUOUS|ES_SYSTEM_REQUIRED)
+[2026-12-06 18:04:53] START baseline_tuned: .venv\Scripts\python.exe -m amr_maldi.run --config configs/baseline_tuned.yaml
+[2026-12-06 20:16:46] END baseline_tuned: OK (exit 0, 02:11:53)
+[2026-12-06 20:16:46] START m3_tuned: .venv\Scripts\python.exe -m amr_maldi.run --config configs/m3_tuned.yaml
+[2026-12-06 23:29:43] END m3_tuned: OK (exit 0, 03:12:56)
+[2026-12-06 23:29:43] START m4_temporal_dev: .venv\Scripts\python.exe -m amr_maldi.generalisation --config configs/m4_temporal_dev.yaml
+[2026-12-06 23:45:55] END m4_temporal_dev: OK (exit 0, 00:16:12)
+[2026-12-06 23:45:55] START m5_trust: .venv\Scripts\python.exe -m amr_maldi.trust --config configs/m5_trust.yaml
+[2026-12-06 23:54:48] END m5_trust: OK (exit 0, 00:08:53)
+[2026-12-06 23:54:48] START m4_adaptation: .venv\Scripts\python.exe -m amr_maldi.adaptation --config configs/m4_adaptation.yaml --mode temporal
+[2026-12-07 00:01:55] END m4_adaptation: FAILED (exit 1, 00:07:06) exit code 1; outputs not written: results/m4_adaptation/adaptation_summary.csv
+[2026-12-07 00:01:55] START m6_interpret: .venv\Scripts\python.exe -m amr_maldi.interpret_run --config configs/m6_interpret.yaml
+[2026-12-07 01:04:34] END m6_interpret: OK (exit 0, 01:02:39)
+[2026-12-07 01:04:36] creating branch exp/dev-runs-2026-12-06 from 2271f5c
+---- stderr ----
+Switched to a new branch 'exp/dev-runs-2026-12-06'
+[2026-12-07 01:04:36] files to commit: 20; not committed: 34
+[2026-12-07 01:04:36] chain finished; committing
+---- stderr ----
+warning: in the working copy of 'docs/BITACORA.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/MILESTONES.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/00_chain.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/01_baseline_tuned.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/02_m3_tuned.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/03_m4_temporal_dev.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/04_m5_trust.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/05_m4_adaptation.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/06_m6_interpret.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/not_committed.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/baseline_tuned/cv_per_fold.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/baseline_tuned/cv_summary.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/baseline_tuned/run_info.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m3_tuned/cv_per_fold.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m3_tuned/cv_summary.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m3_tuned/run_info.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m4_temporal_dev/run_info.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m4_temporal_dev/temporal_dev.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m5_trust/abstention.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m5_trust/calibration_metrics.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m5_trust/reliability_bins.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m5_trust/risk_coverage.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m5_trust/run_info.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m6_interpret/explanation_stability.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m6_interpret/peak.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m6_interpret/run_info.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m6_interpret/sanity.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m6_interpret/shift.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m6_interpret/shortcut.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'results/m6_interpret/stability.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_dev_chain.ps1', LF will be replaced by CRLF the next time Git touches it
+---- stderr ----
+[WARNING] Unstaged files detected.
+[INFO] Stashing unstaged files to C:\Users\AlfredoEC\.cache\pre-commit\patch1796601877-24628.
+check for added large files..............................................Passed
+fix end of files.........................................................Passed
+trim trailing whitespace.................................................Failed
+- hook id: trailing-whitespace
+- exit code: 1
+- files were modified by this hook
+
+Fixing logs/dev_chain_2026-12-06_1804/06_m6_interpret.log
+Fixing logs/dev_chain_2026-12-06_1804/01_baseline_tuned.log
+Fixing logs/dev_chain_2026-12-06_1804/03_m4_temporal_dev.log
+Fixing logs/dev_chain_2026-12-06_1804/00_chain.log
+Fixing logs/dev_chain_2026-12-06_1804/02_m3_tuned.log
+Fixing logs/dev_chain_2026-12-06_1804/04_m5_trust.log
+
+ruff.................................................(no files to check)Skipped
+ruff-format..........................................(no files to check)Skipped
+[INFO] Restored changes from C:\Users\AlfredoEC\.cache\pre-commit\patch1796601877-24628.
+[2026-12-07 01:04:39] git commit attempt 1 failed (exit 1)
+---- stderr ----
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/00_chain.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/01_baseline_tuned.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/02_m3_tuned.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/03_m4_temporal_dev.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/04_m5_trust.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/06_m6_interpret.log', LF will be replaced by CRLF the next time Git touches it
+[exp/dev-runs-2026-12-06 9d65ab6] exp: development chain on regenerated splits (2026-12-06)
+ 31 files changed, 15235 insertions(+), 3 deletions(-)
+ create mode 100644 logs/dev_chain_2026-12-06_1804/00_chain.log
+ create mode 100644 logs/dev_chain_2026-12-06_1804/01_baseline_tuned.log
+ create mode 100644 logs/dev_chain_2026-12-06_1804/02_m3_tuned.log
+ create mode 100644 logs/dev_chain_2026-12-06_1804/03_m4_temporal_dev.log
+ create mode 100644 logs/dev_chain_2026-12-06_1804/04_m5_trust.log
+ create mode 100644 logs/dev_chain_2026-12-06_1804/05_m4_adaptation.log
+ create mode 100644 logs/dev_chain_2026-12-06_1804/06_m6_interpret.log
+ create mode 100644 logs/dev_chain_2026-12-06_1804/not_committed.txt
+ create mode 100644 results/baseline_tuned/cv_per_fold.csv
+ create mode 100644 results/baseline_tuned/cv_summary.csv
+ create mode 100644 results/baseline_tuned/run_info.json
+ create mode 100644 results/m3_tuned/cv_per_fold.csv
+ create mode 100644 results/m3_tuned/cv_summary.csv
+ create mode 100644 results/m3_tuned/run_info.json
+ create mode 100644 results/m4_temporal_dev/run_info.json
+ create mode 100644 results/m4_temporal_dev/temporal_dev.csv
+ create mode 100644 results/m5_trust/abstention.csv
+ create mode 100644 results/m5_trust/calibration_metrics.csv
+ create mode 100644 results/m5_trust/reliability_bins.csv
+ create mode 100644 results/m5_trust/risk_coverage.csv
+ create mode 100644 results/m5_trust/run_info.json
+ create mode 100644 results/m6_interpret/explanation_stability.csv
+ create mode 100644 results/m6_interpret/peak.csv
+ create mode 100644 results/m6_interpret/run_info.json
+ create mode 100644 results/m6_interpret/sanity.csv
+ create mode 100644 results/m6_interpret/shift.csv
+ create mode 100644 results/m6_interpret/shortcut.csv
+ create mode 100644 results/m6_interpret/stability.csv
+ create mode 100644 scripts/run_dev_chain.ps1
+---- stderr ----
+[WARNING] Unstaged files detected.
+[INFO] Stashing unstaged files to C:\Users\AlfredoEC\.cache\pre-commit\patch1796601880-29544.
+check for added large files..............................................Passed
+fix end of files.........................................................Passed
+trim trailing whitespace.................................................Passed
+ruff.................................................(no files to check)Skipped
+ruff-format..........................................(no files to check)Skipped
+[INFO] Restored changes from C:\Users\AlfredoEC\.cache\pre-commit\patch1796601880-29544.
+branch 'exp/dev-runs-2026-12-06' set up to track 'origin/exp/dev-runs-2026-12-06'.
+---- stderr ----
+remote:
+remote: Create a pull request for 'exp/dev-runs-2026-12-06' on GitHub by visiting:
+remote:      https://github.com/alfredoesti/MLSalud/pull/new/exp/dev-runs-2026-12-06
+remote:
+To https://github.com/alfredoesti/MLSalud.git
+ * [new branch]      exp/dev-runs-2026-12-06 -> exp/dev-runs-2026-12-06
+[2026-12-07 01:04:44] DONE: pushed exp/dev-runs-2026-12-06
+[2026-12-07 01:04:44] sleep prevention OFF

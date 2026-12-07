@@ -1,0 +1,66 @@
+[2026-12-06 23:29:43] STEP 03 m4_temporal_dev
+[2026-12-06 23:29:43] command: .venv\Scripts\python.exe -m amr_maldi.generalisation --config configs/m4_temporal_dev.yaml
+[2026-12-06 23:29:43] env: MLSALUD_DATA_DIR=D:\DRIAMS OMP_NUM_THREADS=1; git 2271f5c
+[2026-12-06 23:29:43] START m4_temporal_dev
+[m4_temporal_dev] Staphylococcus aureus / Oxacillin / logreg: done
+[m4_temporal_dev] Staphylococcus aureus / Oxacillin / lightgbm: done
+[m4_temporal_dev] Staphylococcus aureus / Oxacillin / mlp: done
+[m4_temporal_dev] Staphylococcus aureus / Oxacillin / pike_gp: done
+[m4_temporal_dev] Staphylococcus aureus / Oxacillin / cnn1d: done
+[m4_temporal_dev] Escherichia coli / Ceftriaxone / logreg: done
+[m4_temporal_dev] Escherichia coli / Ceftriaxone / lightgbm: done
+[m4_temporal_dev] Escherichia coli / Ceftriaxone / mlp: done
+[m4_temporal_dev] Escherichia coli / Ceftriaxone / pike_gp: done
+[m4_temporal_dev] Escherichia coli / Ceftriaxone / cnn1d: done
+[m4_temporal_dev] Klebsiella pneumoniae / Ceftriaxone / logreg: done
+[m4_temporal_dev] Klebsiella pneumoniae / Ceftriaxone / lightgbm: done
+[m4_temporal_dev] Klebsiella pneumoniae / Ceftriaxone / mlp: done
+[m4_temporal_dev] Klebsiella pneumoniae / Ceftriaxone / pike_gp: done
+[m4_temporal_dev] Klebsiella pneumoniae / Ceftriaxone / cnn1d: done
+              species    model           eval_set  auroc  auprc    ece
+Staphylococcus aureus   logreg            in_time  0.888  0.801  0.092
+Staphylococcus aureus   logreg        out_of_time  0.868  0.732  0.084
+Staphylococcus aureus   logreg delta_out_minus_in -0.020 -0.069 -0.008
+Staphylococcus aureus lightgbm            in_time  0.888  0.814  0.100
+Staphylococcus aureus lightgbm        out_of_time  0.855  0.738  0.094
+Staphylococcus aureus lightgbm delta_out_minus_in -0.033 -0.076 -0.006
+Staphylococcus aureus      mlp            in_time  0.865  0.712  0.083
+Staphylococcus aureus      mlp        out_of_time  0.826  0.581  0.062
+Staphylococcus aureus      mlp delta_out_minus_in -0.040 -0.131 -0.020
+Staphylococcus aureus  pike_gp            in_time  0.878  0.793  0.081
+Staphylococcus aureus  pike_gp        out_of_time  0.878  0.748  0.109
+Staphylococcus aureus  pike_gp delta_out_minus_in  0.000 -0.046  0.027
+Staphylococcus aureus    cnn1d            in_time  0.660  0.367  0.119
+Staphylococcus aureus    cnn1d        out_of_time  0.658  0.306  0.104
+Staphylococcus aureus    cnn1d delta_out_minus_in -0.001 -0.061 -0.014
+     Escherichia coli   logreg            in_time  0.771  0.575  0.125
+     Escherichia coli   logreg        out_of_time  0.780  0.568  0.131
+     Escherichia coli   logreg delta_out_minus_in  0.009 -0.007  0.005
+     Escherichia coli lightgbm            in_time  0.780  0.674  0.106
+     Escherichia coli lightgbm        out_of_time  0.824  0.676  0.118
+     Escherichia coli lightgbm delta_out_minus_in  0.044  0.002  0.012
+     Escherichia coli      mlp            in_time  0.767  0.608  0.128
+     Escherichia coli      mlp        out_of_time  0.752  0.518  0.150
+     Escherichia coli      mlp delta_out_minus_in -0.016 -0.090  0.021
+     Escherichia coli  pike_gp            in_time  0.770  0.650  0.155
+     Escherichia coli  pike_gp        out_of_time  0.788  0.594  0.100
+     Escherichia coli  pike_gp delta_out_minus_in  0.018 -0.056 -0.055
+     Escherichia coli    cnn1d            in_time  0.676  0.313  0.107
+     Escherichia coli    cnn1d        out_of_time  0.663  0.324  0.095
+     Escherichia coli    cnn1d delta_out_minus_in -0.014  0.011 -0.012
+Klebsiella pneumoniae   logreg            in_time  0.741  0.396  0.154
+Klebsiella pneumoniae   logreg        out_of_time  0.728  0.403  0.128
+Klebsiella pneumoniae   logreg delta_out_minus_in -0.012  0.007 -0.026
+Klebsiella pneumoniae lightgbm            in_time  0.761  0.415  0.133
+Klebsiella pneumoniae lightgbm        out_of_time  0.686  0.374  0.119
+Klebsiella pneumoniae lightgbm delta_out_minus_in -0.075 -0.041 -0.014
+Klebsiella pneumoniae      mlp            in_time  0.627  0.245  0.192
+Klebsiella pneumoniae      mlp        out_of_time  0.683  0.305  0.149
+Klebsiella pneumoniae      mlp delta_out_minus_in  0.055  0.060 -0.043
+Klebsiella pneumoniae  pike_gp            in_time  0.847  0.636  0.216
+Klebsiella pneumoniae  pike_gp        out_of_time  0.763  0.481  0.208
+Klebsiella pneumoniae  pike_gp delta_out_minus_in -0.084 -0.156 -0.009
+Klebsiella pneumoniae    cnn1d            in_time  0.735  0.425  0.043
+Klebsiella pneumoniae    cnn1d        out_of_time  0.653  0.299  0.057
+Klebsiella pneumoniae    cnn1d delta_out_minus_in -0.083 -0.127  0.014
+[2026-12-06 23:45:55] END m4_temporal_dev: OK (exit 0, 00:16:12)

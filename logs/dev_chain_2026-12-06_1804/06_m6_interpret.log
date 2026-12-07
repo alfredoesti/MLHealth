@@ -1,0 +1,49 @@
+[2026-12-07 00:01:55] STEP 06 m6_interpret
+[2026-12-07 00:01:55] command: .venv\Scripts\python.exe -m amr_maldi.interpret_run --config configs/m6_interpret.yaml
+[2026-12-07 00:01:55] env: MLSALUD_DATA_DIR=D:\DRIAMS OMP_NUM_THREADS=1; git 2271f5c
+[2026-12-07 00:01:55] NOTE: PROVISIONAL: the fixed hyper-parameters in this config are placeholders (TODO team: replace with the most frequently selected tuned values). Results are not final.
+[2026-12-07 00:01:55] START m6_interpret
+[m6_interpret] Staphylococcus aureus / Oxacillin: fold 0 done
+[m6_interpret] Staphylococcus aureus / Oxacillin: fold 1 done
+[m6_interpret] Staphylococcus aureus / Oxacillin: fold 2 done
+[m6_interpret] Staphylococcus aureus / Oxacillin: fold 3 done
+[m6_interpret] Staphylococcus aureus / Oxacillin: fold 4 done
+[m6_interpret] Escherichia coli / Ceftriaxone: fold 0 done
+[m6_interpret] Escherichia coli / Ceftriaxone: fold 1 done
+[m6_interpret] Escherichia coli / Ceftriaxone: fold 2 done
+[m6_interpret] Escherichia coli / Ceftriaxone: fold 3 done
+[m6_interpret] Escherichia coli / Ceftriaxone: fold 4 done
+[m6_interpret] Klebsiella pneumoniae / Ceftriaxone: fold 0 done
+[m6_interpret] Klebsiella pneumoniae / Ceftriaxone: fold 1 done
+[m6_interpret] Klebsiella pneumoniae / Ceftriaxone: fold 2 done
+[m6_interpret] Klebsiella pneumoniae / Ceftriaxone: fold 3 done
+[m6_interpret] Klebsiella pneumoniae / Ceftriaxone: fold 4 done
+species                method         permuted_labels
+Escherichia coli       lightgbm_shap  False              0.865
+                                      True               0.534
+                       lr_l1          False              0.834
+                                      True               0.526
+Klebsiella pneumoniae  lightgbm_shap  False              0.777
+                                      True               0.507
+                       lr_l1          False              0.780
+                                      True               0.481
+Staphylococcus aureus  lightgbm_shap  False              0.888
+                                      True               0.482
+                       lr_l1          False              0.881
+                                      True               0.459
+                                     auroc_univariate  best_rank
+species               method
+Escherichia coli      lightgbm_shap          0.443931      282.0
+                      lr_l1                  0.443931      544.0
+Klebsiella pneumoniae lightgbm_shap          0.419144      211.0
+                      lr_l1                  0.419144      327.0
+Staphylococcus aureus lightgbm_shap          0.528783      245.0
+                      lr_l1                  0.528783      181.0
+              species        drug target    probe    n  n_classes    auroc                            prevalence_by_year
+Staphylococcus aureus   Oxacillin   year lightgbm 1796          3 0.950031 {"2015": 0.342, "2016": 0.241, "2017": 0.178}
+Staphylococcus aureus   Oxacillin   year   logreg 1796          3 0.974941 {"2015": 0.342, "2016": 0.241, "2017": 0.178}
+     Escherichia coli Ceftriaxone   year lightgbm 2670          3 0.943161   {"2015": 0.282, "2016": 0.228, "2017": 0.2}
+     Escherichia coli Ceftriaxone   year   logreg 2670          3 0.975432   {"2015": 0.282, "2016": 0.228, "2017": 0.2}
+Klebsiella pneumoniae Ceftriaxone   year lightgbm 1577          3 0.937081   {"2015": 0.2, "2016": 0.184, "2017": 0.149}
+Klebsiella pneumoniae Ceftriaxone   year   logreg 1577          3 0.965129   {"2015": 0.2, "2016": 0.184, "2017": 0.149}
+[2026-12-07 01:04:34] END m6_interpret: OK (exit 0, 01:02:39)
