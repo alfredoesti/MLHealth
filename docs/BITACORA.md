@@ -583,9 +583,13 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Decisions (and why):**
 - The shortcut does **not** invalidate M4, so the final evaluation goes ahead (stop condition of Alfredo's plan not met).
 - Final abstention uses raw probabilities (no recalibrator is carried into the final run).
+- Review: thresholds files carry a `mode` column and `final_evaluation.py` refuses a file fitted for the other mode before touching test data (an external file used for the 2018 final would leak 2018 DRIAMS-A labels); `apply_thresholds` raises if a (pair, model) has no thresholds; the "no 2018" guard is a tested library function (`selective.check_no_year`).
+- Temporal thresholds pool the in-time CV predictions (2015-2016, ~2.3k rows) and the out-of-time 2017 predictions (~17.5k rows) of models trained on 2015-2016; neither is the final model trained on 2015-2017. Defensible (development data only) but stated as a limitation.
+- The shortcut check runs from CLI arguments with seed 42 (subsampling seed of the matched AUPRC; its std reflects subsampling only, 200 repetitions), not from a YAML.
 **Results / numbers (with config and seed):**
 - CV on holdout_train (OOF predictions pooled over folds, 5 models x 3 pairs): pooled AUROC minus within-year AUROC = 0.000 to 0.014; a score that only knows the year reaches AUROC 0.48 (E. coli), 0.52 (K. pneumoniae), 0.55 (S. aureus). The year signal (M6: year predictable with AUROC 0.94-0.98) is not what the resistance models exploit. This also means the gap with Weis 2022 (Session 20) is not explained by a year shortcut.
 - Temporal dev (train 2015-2016, in-time CV vs out-of-time 2017): prevalence falls from 0.23 / 0.21 / 0.17 to 0.18 / 0.20 / 0.15 (S. aureus / E. coli / K. pneumoniae). Matching prevalence shrinks the AUPRC drops by 0.01-0.05: after matching, E. coli shows no drop for LR/LightGBM/CNN (-0.03 to -0.01) and 0.04-0.07 for GP/MLP; S. aureus 0.01-0.09; K. pneumoniae from -0.09 (MLP) to +0.12 (GP). M4 should report AUROC (prevalence-free) and prevalence-matched AUPRC next to the raw values.
+- Thresholds with no feasible call on development data (`t_lo=-inf`, `t_hi=inf`, coverage 0): 1 of 45 external rows and 7 of 45 temporal rows; the final report must say so.
 - Final thresholds, in-sample development coverage (mean over pairs/models): policy 2%/10%: 0.10 external, 0.06 temporal; 5%/10%: 0.26 / 0.23; 10%/20%: 0.87 / 0.76.
 **Problems / open questions:**
 - None blocking.

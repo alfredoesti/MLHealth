@@ -236,3 +236,33 @@ def test_thresholds_from_full_predictions_applied_unchanged_to_new_data():
     assert set(out["eval_set"]) == {"external_B", "external_C"}
     assert (out["t_lo"] == t["t_lo"].iloc[0]).all()
     assert out["coverage"].between(0, 1).all()
+
+
+def test_threshold_guards_refuse_wrong_mode_missing_groups_and_2018():
+    from amr_maldi.selective import apply_thresholds, check_no_year, check_threshold_source
+
+    t = pd.DataFrame(
+        {
+            "species": ["S"],
+            "drug": ["D"],
+            "model": ["m"],
+            "max_false_susceptible": [0.05],
+            "max_false_resistant": [0.1],
+            "t_lo": [0.2],
+            "t_hi": [0.8],
+            "mode": ["external"],
+        }
+    )
+    check_threshold_source(t, "external")
+    with pytest.raises(ValueError):
+        check_threshold_source(t, "temporal")
+    with pytest.raises(ValueError):
+        check_threshold_source(t.drop(columns="mode"), "external")
+    preds = pd.DataFrame(
+        {"species": "S", "drug": "D", "model": "other", "y_true": [0, 1], "y_prob": [0.1, 0.9]}
+    )
+    with pytest.raises(KeyError):
+        apply_thresholds(preds, t)
+    check_no_year(pd.DataFrame({"year": [2015, 2017]}), 2018)
+    with pytest.raises(ValueError):
+        check_no_year(pd.DataFrame({"year": [2017, 2018]}), 2018)

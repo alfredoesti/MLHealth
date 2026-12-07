@@ -151,6 +151,8 @@ def apply_thresholds(
         sel = thresholds
         for k in keys:
             sel = sel[sel[k] == meta[k]]
+        if sel.empty:
+            raise KeyError(f"no abstention thresholds for {meta}")
         for _, t in sel.iterrows():
             out = apply_abstention(
                 g["y_true"].to_numpy(), g["y_prob"].to_numpy(), t["t_lo"], t["t_hi"]
@@ -166,3 +168,23 @@ def apply_thresholds(
                 }
             )
     return pd.DataFrame(rows)
+
+
+def check_threshold_source(thresholds: pd.DataFrame, mode: str) -> None:
+    """Refuse thresholds fitted for another final-evaluation mode.
+
+    Thresholds for the temporal (2018) final must not come from holdout_train predictions,
+    which contain 2018 DRIAMS-A labels; the `mode` column written by
+    scripts/abstention_thresholds.py records the source.
+    """
+    if "mode" not in thresholds.columns:
+        raise ValueError("thresholds file has no 'mode' column (regenerate it)")
+    modes = set(thresholds["mode"])
+    if modes != {mode}:
+        raise ValueError(f"thresholds were fitted for mode(s) {sorted(modes)}, not '{mode}'")
+
+
+def check_no_year(preds: pd.DataFrame, year: int) -> None:
+    """Refuse development predictions that contain spectra from `year` or later."""
+    if (preds["year"] >= year).any():
+        raise ValueError(f"development predictions contain spectra from {year} or later")

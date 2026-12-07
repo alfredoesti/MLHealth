@@ -19,7 +19,7 @@ import pandas as pd
 import yaml
 
 from amr_maldi.data import REPO_ROOT
-from amr_maldi.selective import thresholds_from_predictions
+from amr_maldi.selective import check_no_year, thresholds_from_predictions
 
 RESULTS = REPO_ROOT / "results"
 
@@ -47,10 +47,9 @@ def main(argv: list[str] | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     cv = pd.concat([pd.read_csv(p) for p in args.cv], ignore_index=True)
     temporal = pd.read_csv(args.temporal)
-    if (temporal["year"] >= 2018).any():
-        raise ValueError("temporal development predictions must not contain 2018 spectra")
+    check_no_year(temporal, 2018)
     for name, preds in (("external", cv), ("temporal", temporal)):
-        t = thresholds_from_predictions(preds, policies, min_calls)
+        t = thresholds_from_predictions(preds, policies, min_calls).assign(mode=name)
         path = out / f"final_thresholds_{name}.csv"
         t.to_csv(path, index=False, lineterminator="\n")
         print(f"wrote {path} ({len(t)} rows)")

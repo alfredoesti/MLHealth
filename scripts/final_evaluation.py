@@ -16,7 +16,7 @@ import pandas as pd
 import yaml
 
 from amr_maldi.final_eval import final_external, final_temporal, write_results
-from amr_maldi.selective import apply_thresholds
+from amr_maldi.selective import apply_thresholds, check_threshold_source
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -29,11 +29,14 @@ def main(argv: list[str] | None = None) -> None:
     if not args.confirm_final_evaluation:
         parser.error("refusing to touch test data without --confirm-final-evaluation")
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    thresholds = None
+    if args.abstention_thresholds:  # checked before any test data is touched
+        thresholds = pd.read_csv(args.abstention_thresholds)
+        check_threshold_source(thresholds, args.mode)
     run = final_temporal if args.mode == "temporal" else final_external
     df, preds = run(cfg, confirm=True, return_predictions=True)
     out = write_results(df, cfg, args.mode, predictions=preds)
-    if args.abstention_thresholds:
-        thresholds = pd.read_csv(args.abstention_thresholds)
+    if thresholds is not None:
         ab = apply_thresholds(preds, thresholds)
         ab.to_csv(out / f"final_{args.mode}_abstention.csv", index=False, lineterminator="\n")
     print(f"Wrote {out}")
