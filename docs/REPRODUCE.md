@@ -1,0 +1,63 @@
+# Reproducing every table and figure
+
+Every result in `results/` is produced by one command from a YAML in `configs/` (seed 42).
+Commands are run from the repository root with the project virtual environment.
+
+## Setup
+
+```
+python -m venv .venv && .venv\Scripts\activate        # Windows (Linux/Mac: source .venv/bin/activate)
+pip install -e ".[dev]"
+$env:MLSALUD_DATA_DIR = "D:\DRIAMS"                    # folder that contains DRIAMS-A ... DRIAMS-D
+$env:OMP_NUM_THREADS = "1"
+ruff check . ; ruff format --check . ; pytest -q       # equivalent of `make check`
+```
+
+DRIAMS is never in the repository (Dryad doi:10.5061/dryad.bzkh1899q). Spectra are cached in
+`data/processed/spectra_cache` (ignored by git) on first use.
+Approximate times are for one 16-thread laptop.
+
+## 1. Frozen splits (M1)
+
+| Output | Command | Notes |
+|---|---|---|
+| `data/splits/{pair}/` (holdout, CV folds, temporal) | `python scripts/generate_splits.py` | Frozen; regenerating needs team agreement. Group = numeric patient base (logbook Session 16). |
+| `data/splits/{pair}/external/` (B/C/D test sets) | `python scripts/generate_external_splits.py` | Frozen; refuses to overwrite. `--add-proxy` only adds proxy-label cells (Session 21). |
+
+## 2. Development experiments (no test data)
+
+| Output | Command | Time |
+|---|---|---|
+| `results/baseline_tuned/cv_summary.csv`, `cv_per_fold.csv` (M2: LR, LightGBM, MLP) | `python -m amr_maldi.run --config configs/baseline_tuned.yaml` | ~2 h 10 |
+| `results/m3_tuned/cv_summary.csv`, `cv_per_fold.csv` (M3: PIKE-GP, 1D-CNN) | `python -m amr_maldi.run --config configs/m3_tuned.yaml` | ~3 h 15 |
+| `results/weis_comparison/weis_comparison.{csv,md}` (M2 vs Weis 2022) | `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv --out results/weis_comparison` | seconds |
+| `results/m4_temporal_dev/temporal_dev.csv` (M4: 2015-2016 -> 2017) | `python -m amr_maldi.generalisation --config configs/m4_temporal_dev.yaml` | ~15 min |
+| `results/m5_trust/*.csv` and `figures/` (M5: calibration, recalibration, abstention) | `python -m amr_maldi.trust --config configs/m5_trust.yaml` | ~10 min |
+| fixed per-pair hyper-parameters in `configs/m4_adaptation_temporal.yaml` | `python scripts/select_fixed_params.py --temporal results/m4_temporal_dev/temporal_dev.csv --tuning-config configs/m4_temporal_dev.yaml --config configs/m4_adaptation_temporal.yaml` | seconds |
+| fixed per-pair hyper-parameters in `configs/m4_adaptation_hospital.yaml`, `configs/m6_interpret.yaml` | `python scripts/select_fixed_params.py --cv results/baseline_tuned/cv_per_fold.csv results/m3_tuned/cv_per_fold.csv --tuning-config configs/baseline_tuned.yaml configs/m3_tuned.yaml --config configs/m4_adaptation_hospital.yaml configs/m6_interpret.yaml` | seconds |
+| `results/m4_adaptation_temporal/adaptation_summary.csv` and `figures/` (M4 adaptation in time) | `python -m amr_maldi.adaptation --config configs/m4_adaptation_temporal.yaml --mode temporal` | ~1 h 40 |
+| `results/m6_interpret/*.csv` and `figures/` (M6) | `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml` | ~1 h 30 |
+| `results/temporal_shortcut/*.csv` (year shortcut and prevalence-matched AUPRC) | `python scripts/temporal_shortcut_check.py --out results/temporal_shortcut` | seconds |
+| `results/m5_trust/final_thresholds_{external,temporal}.csv` (abstention thresholds for the final run) | `python scripts/abstention_thresholds.py --config configs/m5_trust.yaml` | seconds |
+
+## 3. Final evaluation (frozen test sets, run once)
+
+Only with the team's go-ahead; the pre-registration is in `docs/BITACORA.md`.
+
+| Output | Command |
+|---|---|
+| `results/m4_final/final_temporal.csv`, `final_temporal_abstention.csv` (2018) | `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_temporal.csv` |
+| `results/m4_final/final_external.csv`, `final_external_abstention.csv` (B, C, D) | `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode external --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_external.csv` |
+
+| `results/m4_adaptation_hospital/adaptation_summary.csv`, `adaptation_metrics.csv` (M4 adaptation A -> B/C/D) | `python -m amr_maldi.adaptation --config configs/m4_adaptation_hospital.yaml --mode hospital --confirm-final-evaluation` |
+| `results/m6_interpret/site_shortcut.csv` (can spectra predict the hospital?) | `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation` |
+| `results/m4_final/prevalence_matched.csv` (pre-registered dev vs final AUPRC at matched prevalence) | `python scripts/prevalence_matched_final.py --out results/m4_final` (needs the predictions of the four runs above and of the development runs) |
+
+The last two runs were authorised by the team only inside this single final evaluation
+(logbook Session 23). The exact runner used is `logs/final_eval_2026-12-07/run.ps1`.
+
+## Files that are not versioned
+
+Per-spectrum predictions (`*_predictions.csv`), figures and files larger than 1 MB are not
+committed (spectrum codes with labels are derived data). Re-running the commands above
+recreates them.
