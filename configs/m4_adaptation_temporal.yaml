@@ -1,0 +1,73 @@
+# M4 (RQ-c): adaptation curves in TIME. How much of the performance lost in time can be
+# recovered with a few labelled spectra from the new period?
+#   Development (no test data):
+#     python -m amr_maldi.adaptation --config configs/m4_adaptation_temporal.yaml --mode temporal
+# Hyper-parameters are FIXED per pair (no re-tuning per size), identical for every strategy.
+# They come ONLY from the m4_temporal_dev tuning on 2015-2016 (never from holdout_train,
+# which contains 2018 spectra of the temporal test set); rule: best inner AUPRC
+# (logbook Session 19). Regenerate the models block with scripts/select_fixed_params.py.
+name: m4_adaptation_temporal
+mode: temporal
+seed: 42
+site: A
+temporal: {train_years: [2015, 2016], val_year: 2017, in_time_splits: 5}
+adaptation:
+  sizes: [0, 10, 25, 50, 100, 200]   # labelled target spectra (spectra of whole patients)
+  n_repeats: 5                       # random target splits; mean +- std over repeats
+  eval_fraction: 0.5                 # target patients kept apart for evaluation
+  target_weight: 5                   # 'pooled': target spectra repeated this many times
+  strategies: [source_only, align_means, recalibrate, pooled, target_only]
+# Optional reduced mode (same reduction for every model), e.g.:
+# budget: {train_fraction: 0.5, max_epochs: 10}
+pairs:
+- {species: Staphylococcus aureus, drug: Oxacillin}
+- {species: Escherichia coli, drug: Ceftriaxone}
+- {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+# Fixed per-pair parameters written by scripts/select_fixed_params.py from results/m4_temporal_dev/temporal_dev.csv
+models:
+  logreg:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {max_iter: 2000, C: 0.8517684046357203}
+      Klebsiella pneumoniae|Ceftriaxone: {max_iter: 2000, C: 0.7409352260173363}
+      Staphylococcus aureus|Oxacillin: {max_iter: 2000, C: 7.552865626115626}
+  lightgbm:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {colsample_bytree: 0.6327977913932471, learning_rate: 0.013259512422071242,
+        min_child_samples: 49, n_estimators: 530, num_leaves: 38}
+      Klebsiella pneumoniae|Ceftriaxone: {colsample_bytree: 0.5881576203415548, learning_rate: 0.037238657399959574,
+        min_child_samples: 24, n_estimators: 144, num_leaves: 52}
+      Staphylococcus aureus|Oxacillin: {colsample_bytree: 0.13066263605106015, learning_rate: 0.017915576890778523,
+        min_child_samples: 26, n_estimators: 547, num_leaves: 28}
+  mlp:
+    by_pair:
+      Escherichia coli|Ceftriaxone:
+        max_iter: 200
+        early_stopping: true
+        alpha: 0.020442061379533007
+        hidden_layer_sizes: [128]
+        learning_rate_init: 0.001833702167104593
+      Klebsiella pneumoniae|Ceftriaxone:
+        max_iter: 200
+        early_stopping: true
+        alpha: 0.011080485964481511
+        hidden_layer_sizes: [512]
+        learning_rate_init: 0.0037336070725030356
+      Staphylococcus aureus|Oxacillin:
+        max_iter: 200
+        early_stopping: true
+        alpha: 0.0016532523475753852
+        hidden_layer_sizes: [256]
+        learning_rate_init: 0.0001341635410168891
+  pike_gp:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {amplitude: 5094.011902587737, t: 2.7578208634804824}
+      Klebsiella pneumoniae|Ceftriaxone: {amplitude: 7988.944545350394, t: 0.7714800502759864}
+      Staphylococcus aureus|Oxacillin: {amplitude: 615.845987616944, t: 26.07148952650272}
+  cnn1d:
+    by_pair:
+      Escherichia coli|Ceftriaxone: {max_epochs: 30, patience: 4, batch_size: 64, channels: 8, dropout: 0.2755513759008209,
+        kernel_size: 15, lr: 0.0021663028677381406, weight_decay: 0.0012362436879527078}
+      Klebsiella pneumoniae|Ceftriaxone: {max_epochs: 30, patience: 4, batch_size: 64, channels: 16, dropout: 0.42910464530833203,
+        kernel_size: 9, lr: 0.0008327899078552592, weight_decay: 4.805251969157454e-05}
+      Staphylococcus aureus|Oxacillin: {max_epochs: 30, patience: 4, batch_size: 64, channels: 8, dropout: 0.12552690244167014,
+        kernel_size: 9, lr: 0.002017216104543761, weight_decay: 0.0007852233350555965}

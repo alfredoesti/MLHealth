@@ -44,6 +44,7 @@ from amr_maldi.data import (
     load_binned_spectra,
     pair_dirname,
 )
+from amr_maldi.fixed_params import resolve_models
 from amr_maldi.metrics import evaluate
 from amr_maldi.models import build_model
 from amr_maldi.run import _git_commit, package_versions
@@ -170,6 +171,10 @@ def adaptation_curve(
                         "strategy": strat,
                         "n_target_labelled": n_lab,
                         "n_eval": len(ev),
+                        "early_stopping_off": bool(
+                            strat == "target_only"
+                            and fit_params(model_name, params, y_tgt[lab]) is not params
+                        ),
                         **evaluate(y_tgt[ev], prob),
                     }
                 )
@@ -242,13 +247,21 @@ def plot_curves(summary: pd.DataFrame, out_dir: Path, metric: str = "auroc") -> 
     return paths
 
 
-def _models(cfg: dict) -> dict[str, dict]:
-    """Fixed parameters per model (adaptation does not re-tune; same for all strategies)."""
-    out = {}
-    for name, spec in cfg["models"].items():
-        spec = spec or {}
-        out[name] = dict(spec.get("fixed", spec) if "space" in spec else spec)
-    return out
+def _models(cfg: dict, pair: dict | None = None) -> dict[str, dict]:
+    """Fixed parameters per model for one pair (no re-tuning; same for all strategies)."""
+    return resolve_models(cfg["models"], pair)
+
+
+def check_mode(cfg: dict, mode: str) -> None:
+    """A config that declares its `mode` may only be run in that mode.
+
+    Temporal and hospital adaptation use different fixed hyper-parameters (temporal ones
+    must not come from holdout_train, which contains 2018 spectra), so each has its own
+    config.
+    """
+    declared = cfg.get("mode")
+    if declared is not None and declared != mode:
+        raise ValueError(f"config '{cfg.get('name')}' is for --mode {declared}, not {mode}")
 
 
 def _write(cfg, metrics, preds, results_dir, extra_info):
@@ -275,7 +288,7 @@ def _write(cfg, metrics, preds, results_dir, extra_info):
 def _run_pair(cfg, pair, target, X_src, y_src, Xt, yt, gt, meta_frame):
     a = cfg["adaptation"]
     metrics, preds = [], []
-    for model_name, params in _models(cfg).items():
+    for model_name, params in _models(cfg, pair).items():
         m, p = adaptation_curve(
             model_name,
             params,
@@ -414,6 +427,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    check_mode(cfg, args.mode)
     if args.mode == "temporal":
         summary = run_temporal_adaptation(cfg)
     else:
