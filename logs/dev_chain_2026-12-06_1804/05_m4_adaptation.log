@@ -1,0 +1,85 @@
+[2026-12-06 23:54:48] STEP 05 m4_adaptation
+[2026-12-06 23:54:48] command: .venv\Scripts\python.exe -m amr_maldi.adaptation --config configs/m4_adaptation.yaml --mode temporal
+[2026-12-06 23:54:48] env: MLSALUD_DATA_DIR=D:\DRIAMS OMP_NUM_THREADS=1; git 2271f5c
+[2026-12-06 23:54:48] NOTE: PROVISIONAL: the fixed hyper-parameters in this config are placeholders (TODO team: replace with the most frequently selected tuned values). Results are not final.
+[2026-12-06 23:54:48] START m4_adaptation
+[m4_adaptation] Staphylococcus aureus / Oxacillin -> 2017 / logreg
+[m4_adaptation] Staphylococcus aureus / Oxacillin -> 2017 / lightgbm
+---- stderr ----
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\dev\MLSalud\src\amr_maldi\adaptation.py", line 403, in <module>
+    main()
+    ~~~~^^
+  File "C:\dev\MLSalud\src\amr_maldi\adaptation.py", line 395, in main
+    summary = run_temporal_adaptation(cfg)
+  File "C:\dev\MLSalud\src\amr_maldi\adaptation.py", line 310, in run_temporal_adaptation
+    m, p = _run_pair(
+           ~~~~~~~~~^
+        cfg,
+        ^^^^
+    ...<7 lines>...
+        df.iloc[out_time][["code", "group", "year"]].reset_index(drop=True),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\dev\MLSalud\src\amr_maldi\adaptation.py", line 256, in _run_pair
+    m, p = adaptation_curve(
+           ~~~~~~~~~~~~~~~~^
+        model_name,
+        ^^^^^^^^^^^
+    ...<11 lines>...
+        int(cfg["seed"]),
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\dev\MLSalud\src\amr_maldi\adaptation.py", line 140, in adaptation_curve
+    m = _fit(model_name, params, seed, X_tgt[lab], y_tgt[lab])
+  File "C:\dev\MLSalud\src\amr_maldi\adaptation.py", line 85, in _fit
+    model.fit(X, y)
+    ~~~~~~~~~^^^^^^
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\pipeline.py", line 645, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py", line 853, in fit
+    return self._fit(X, y, sample_weight=sample_weight, incremental=False)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py", line 512, in _fit
+    self._fit_stochastic(
+    ~~~~~~~~~~~~~~~~~~~~^
+        X,
+        ^^
+    ...<7 lines>...
+        incremental,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py", line 651, in _fit_stochastic
+    X_train, X_val, y_train, y_val = train_test_split(
+                                     ~~~~~~~~~~~~~~~~^
+        X,
+        ^^
+    ...<3 lines>...
+        stratify=stratify,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\model_selection\_split.py", line 2968, in train_test_split
+    train, test = next(cv.split(X=arrays[0], y=stratify))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\model_selection\_split.py", line 1935, in split
+    for train, test in self._iter_indices(X, y, groups):
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\model_selection\_split.py", line 2367, in _iter_indices
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: The test_size = 1 should be greater or equal to the number of classes = 2
+[2026-12-07 00:01:55] END m4_adaptation: FAILED (exit 1, 00:07:06) exit code 1; outputs not written: results/m4_adaptation/adaptation_summary.csv

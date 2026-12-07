@@ -1,0 +1,26 @@
+[2026-12-06 20:16:46] STEP 02 m3_tuned
+[2026-12-06 20:16:46] command: .venv\Scripts\python.exe -m amr_maldi.run --config configs/m3_tuned.yaml
+[2026-12-06 20:16:46] env: MLSALUD_DATA_DIR=D:\DRIAMS OMP_NUM_THREADS=1; git 2271f5c
+[2026-12-06 20:16:46] START m3_tuned
+[m3_tuned] Staphylococcus aureus / Oxacillin / pike_gp: done
+[m3_tuned] Staphylococcus aureus / Oxacillin / cnn1d: done
+[m3_tuned] Escherichia coli / Ceftriaxone / pike_gp: done
+[m3_tuned] Escherichia coli / Ceftriaxone / cnn1d: done
+[m3_tuned] Klebsiella pneumoniae / Ceftriaxone / pike_gp: done
+[m3_tuned] Klebsiella pneumoniae / Ceftriaxone / cnn1d: done
+                 species         drug    model  auroc_mean  auroc_std  auprc_mean  auprc_std  sens_at_spec90_mean  sens_at_spec90_std  ece_mean  ece_std  brier_mean  brier_std  inner_auprc_mean  \
+0       Escherichia coli  Ceftriaxone    cnn1d       0.747      0.047       0.597      0.067                0.492               0.064     0.051    0.005       0.130      0.011             0.577
+1       Escherichia coli  Ceftriaxone  pike_gp       0.859      0.021       0.729      0.027                0.641               0.044     0.035    0.011       0.104      0.005             0.681
+2  Klebsiella pneumoniae  Ceftriaxone    cnn1d       0.722      0.040       0.420      0.075                0.395               0.056     0.047    0.023       0.116      0.010             0.463
+3  Klebsiella pneumoniae  Ceftriaxone  pike_gp       0.804      0.031       0.644      0.062                0.605               0.094     0.060    0.006       0.091      0.008             0.720
+4  Staphylococcus aureus    Oxacillin    cnn1d       0.820      0.058       0.679      0.064                0.619               0.073     0.050    0.019       0.100      0.012             0.616
+5  Staphylococcus aureus    Oxacillin  pike_gp       0.902      0.028       0.799      0.044                0.750               0.070     0.047    0.017       0.078      0.010             0.806
+
+   inner_auprc_std
+0            0.076
+1            0.050
+2            0.115
+3            0.108
+4            0.059
+5            0.044
+[2026-12-06 23:29:43] END m3_tuned: OK (exit 0, 03:12:56)

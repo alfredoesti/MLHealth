@@ -597,3 +597,29 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/pre-final-checks`: `src/amr_maldi/shortcut_check.py`, `src/amr_maldi/selective.py`, `scripts/temporal_shortcut_check.py`, `scripts/abstention_thresholds.py`, `scripts/final_evaluation.py`, tests, result tables, docs.
 **Concrete next step:**
 - Integrate the development results; pre-register and run the final evaluation once.
+
+---
+
+### 2026-12-07 · Alfredo · Session 23 · Milestone(s): M2 (why we are above Weis 2022), pre-final hold
+**Session goal:** Javier asked to explain the gap with Weis 2022 (Session 20) before the final evaluation: verify the reference numbers, look for leakage, conclude. If leakage: no final run. If only a reference/scheme difference: document and wait for the go-ahead.
+**What was done:**
+- Reference check. The published Nature Medicine article (doi:10.1038/s41591-021-01619-9) could not be read: nature.com redirects to a login; Europe PMC lists it as not open access and not in PMC; the bioRxiv preprint refuses automated fetches (HTTP 403). The authors' code repository README (github.com/BorgwardtLab/maldi_amr, "work in progress") has a results table for E. coli with ceftriaxone: LightGBM AUROC 0.896 +- 0.014 / AUPRC 0.794 +- 0.021, LR 0.874 +- 0.013 / 0.744 +- 0.022, without stating years, split or repetitions. These are close to ours (LightGBM 0.869 / 0.753, LR 0.818 / 0.649) and far from the values in `configs/weis2022_reference.yaml` (LightGBM 0.74 / 0.30, LR 0.70 / 0.24), which were taken from the preprint and are still marked TODO "double-check against the published Fig. 2".
+- Leakage audit, `python scripts/leakage_audit.py` (holdout_train CV folds, development data only):
+  - Every fold: no shared patient group, no shared spectrum code, no exact duplicate spectrum between training and validation (0 duplicate vectors in the whole holdout_train of each pair).
+  - Nearest-neighbour cosine similarity of each validation spectrum to the training spectra: median 0.945 in every pair and fold, 99th percentile 0.976-0.982; no validation spectrum reaches 0.999 and at most 0.2% reach 0.99. For reference, two spectra of the same patient have median cosine 0.77-0.85 (90th percentile 0.95), and random pairs of different patients reach 0.95 at the 99.9th percentile: the nearest neighbours are what one expects from ~2,400 unrelated spectra, not replicates of the same isolate.
+  - 1-NN label agreement 0.80-0.84 / 0.75-0.77 / 0.79-0.83 (S. aureus / E. coli / K. pneumoniae) vs majority rate 0.81 / 0.78 / 0.84: a nearest-neighbour "memory" predicts no better than the majority class, so there is no sign of near-duplicate memorisation.
+  - Inputs: the models only see the 6000 binned intensities read from `binned_6000/{year}/{code}.txt` (`data.read_binned_spectrum`); no label, year, group or code enters `X`.
+- Independent evidence: in the temporal development experiment (train 2015-2016, test 2017, patients seen in later years removed from training) E. coli LightGBM still reaches AUROC 0.82 and AUPRC 0.68, and the year shortcut does not inflate CV results (Session 22).
+**Decisions (and why):**
+- Conclusion: **no leakage found**. The most likely explanation is the reference values or the evaluation scheme (the reference numbers could not be checked against the published article; the authors' own repository reports E. coli/ceftriaxone values similar to ours). This cannot be confirmed without the published Fig. 2 and Methods.
+- As agreed with Javier, the final evaluation is **on hold** until Alfredo/Javier give the go-ahead.
+- Recorded (Javier and Alfredo, 2026-12-07): the fixed-parameter selection rule "outer-fold winner with the highest inner AUPRC" is accepted as a documented **deviation** from "best mean inner AUPRC" (Session 20). `adaptation --mode hospital` and `interpret_run --site-shortcut` are authorised, but only inside the single final evaluation and after the pre-registration.
+**Results / numbers (with config and seed):**
+- See above (audit seed 0 for the random different-patient pairs).
+**Problems / open questions:**
+- Someone with journal access must read the published Fig. 2 / Extended Data and Methods (years, split, repetitions, AUPRC positive class) and correct `configs/weis2022_reference.yaml`.
+**Files, branches and PRs touched:**
+- Branch `exp/dev-results-integration`: `scripts/leakage_audit.py` (output in `results/leakage_audit/leakage_audit.txt`), `docs/BITACORA.md`, `docs/MILESTONES.md`, and the integrated development results from `exp/dev-runs-2026-12-06`: `results/{baseline_tuned,m3_tuned,m4_temporal_dev,m5_trust,weis_comparison}/`, `logs/dev_chain_2026-12-06_1804/` (its `05_m4_adaptation.log` is the provisional run that crashed with the MLP early-stopping error fixed in Session 18; those results are not integrated) and `scripts/run_dev_chain.ps1`.
+**Concrete next step:**
+- Wait for the go-ahead; then pre-registration and the single final evaluation.
+- **Update, 2026-12-07 (same day, after this entry was shown to him):** Alfredo gave the go-ahead ("if everything is fine, continue with the final evaluation and finish the whole work"; translated from Spanish). No test data has been read yet; the final evaluation is pre-registered in the next entry before it is launched.

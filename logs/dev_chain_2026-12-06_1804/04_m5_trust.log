@@ -1,0 +1,187 @@
+[2026-12-06 23:45:55] STEP 04 m5_trust
+[2026-12-06 23:45:55] command: .venv\Scripts\python.exe -m amr_maldi.trust --config configs/m5_trust.yaml
+[2026-12-06 23:45:55] env: MLSALUD_DATA_DIR=D:\DRIAMS OMP_NUM_THREADS=1; git 2271f5c
+[2026-12-06 23:45:55] START m5_trust
+                                                                       ece  brier  auroc
+species               model    source       eval_set    method
+Escherichia coli      cnn1d    cv_m3        cv          isotonic     0.042  0.131  0.730
+                                                        none         0.051  0.130  0.747
+                                                        platt        0.049  0.131  0.744
+                                                        temperature  0.054  0.131  0.744
+                               temporal_dev in_time     isotonic     0.059  0.164  0.631
+                                                        none         0.107  0.168  0.676
+                                                        platt        0.030  0.161  0.672
+                                                        temperature  0.039  0.160  0.675
+                                            out_of_time isotonic     0.052  0.155  0.655
+                                                        none         0.095  0.161  0.663
+                                                        platt        0.031  0.153  0.663
+                                                        temperature  0.030  0.153  0.663
+                      lightgbm cv_baselines cv          isotonic     0.034  0.099  0.857
+                                                        none         0.114  0.119  0.869
+                                                        platt        0.031  0.098  0.865
+                                                        temperature  0.042  0.102  0.865
+                               temporal_dev in_time     isotonic     0.131  0.126  0.736
+                                                        none         0.106  0.120  0.780
+                                                        platt        0.112  0.136  0.728
+                                                        temperature  0.115  0.127  0.728
+                                            out_of_time isotonic     0.043  0.114  0.807
+                                                        none         0.118  0.129  0.824
+                                                        platt        0.046  0.111  0.824
+                                                        temperature  0.055  0.118  0.824
+                      logreg   cv_baselines cv          isotonic     0.035  0.120  0.809
+                                                        none         0.074  0.127  0.818
+                                                        platt        0.033  0.119  0.816
+                                                        temperature  0.053  0.125  0.817
+                               temporal_dev in_time     isotonic     0.099  0.139  0.704
+                                                        none         0.125  0.136  0.771
+                                                        platt        0.077  0.139  0.730
+                                                        temperature  0.105  0.135  0.743
+                                            out_of_time isotonic     0.055  0.129  0.775
+                                                        none         0.131  0.143  0.780
+                                                        platt        0.039  0.124  0.780
+                                                        temperature  0.034  0.123  0.780
+                      mlp      cv_baselines cv          isotonic     0.041  0.126  0.791
+                                                        none         0.104  0.133  0.803
+                                                        platt        0.040  0.123  0.802
+                                                        temperature  0.056  0.125  0.803
+                               temporal_dev in_time     isotonic     0.096  0.151  0.707
+                                                        none         0.128  0.144  0.767
+                                                        platt        0.090  0.147  0.712
+                                                        temperature  0.088  0.136  0.731
+                                            out_of_time isotonic     0.063  0.138  0.751
+                                                        none         0.150  0.157  0.752
+                                                        platt        0.040  0.130  0.754
+                                                        temperature  0.044  0.130  0.754
+                      pike_gp  cv_m3        cv          isotonic     0.032  0.105  0.850
+                                                        none         0.035  0.104  0.859
+                                                        platt        0.022  0.103  0.857
+                                                        temperature  0.027  0.104  0.858
+                               temporal_dev in_time     isotonic     0.047  0.125  0.730
+                                                        none         0.155  0.148  0.770
+                                                        platt        0.111  0.139  0.719
+                                                        temperature  0.144  0.148  0.730
+                                            out_of_time isotonic     0.042  0.127  0.769
+                                                        none         0.100  0.132  0.788
+                                                        platt        0.034  0.121  0.788
+                                                        temperature  0.060  0.124  0.788
+Klebsiella pneumoniae cnn1d    cv_m3        cv          isotonic     0.055  0.119  0.687
+                                                        none         0.047  0.116  0.722
+                                                        platt        0.041  0.119  0.706
+                                                        temperature  0.045  0.116  0.718
+                               temporal_dev in_time     isotonic     0.087  0.148  0.718
+                                                        none         0.043  0.133  0.735
+                                                        platt        0.079  0.142  0.679
+                                                        temperature  0.039  0.132  0.711
+                                            out_of_time isotonic     0.083  0.127  0.618
+                                                        none         0.057  0.125  0.653
+                                                        platt        0.068  0.124  0.653
+                                                        temperature  0.037  0.123  0.653
+                      lightgbm cv_baselines cv          isotonic     0.051  0.097  0.741
+                                                        none         0.105  0.109  0.772
+                                                        platt        0.033  0.095  0.755
+                                                        temperature  0.039  0.098  0.755
+                               temporal_dev in_time     isotonic     0.118  0.150  0.676
+                                                        none         0.133  0.144  0.761
+                                                        platt        0.124  0.147  0.695
+                                                        temperature  0.055  0.128  0.717
+                                            out_of_time isotonic     0.048  0.116  0.684
+                                                        none         0.119  0.133  0.686
+                                                        platt        0.049  0.115  0.686
+                                                        temperature  0.031  0.118  0.686
+                      logreg   cv_baselines cv          isotonic     0.050  0.104  0.751
+                                                        none         0.056  0.107  0.785
+                                                        platt        0.045  0.104  0.766
+                                                        temperature  0.048  0.106  0.771
+                               temporal_dev in_time     isotonic     0.071  0.132  0.736
+                                                        none         0.154  0.148  0.741
+                                                        platt        0.068  0.127  0.731
+                                                        temperature  0.068  0.125  0.741
+                                            out_of_time isotonic     0.052  0.112  0.721
+                                                        none         0.128  0.131  0.728
+                                                        platt        0.036  0.110  0.728
+                                                        temperature  0.037  0.111  0.728
+                      mlp      cv_baselines cv          isotonic     0.045  0.112  0.718
+                                                        none         0.097  0.119  0.751
+                                                        platt        0.048  0.110  0.734
+                                                        temperature  0.065  0.112  0.736
+                               temporal_dev in_time     isotonic     0.052  0.143  0.576
+                                                        none         0.192  0.188  0.627
+                                                        platt        0.018  0.144  0.463
+                                                        temperature  0.029  0.147  0.473
+                                            out_of_time isotonic     0.011  0.122  0.569
+                                                        none         0.149  0.149  0.683
+                                                        platt        0.021  0.127  0.449
+                                                        temperature  0.045  0.125  0.551
+                      pike_gp  cv_m3        cv          isotonic     0.046  0.094  0.777
+                                                        none         0.060  0.091  0.804
+                                                        platt        0.050  0.091  0.788
+                                                        temperature  0.055  0.090  0.791
+                               temporal_dev in_time     isotonic     0.085  0.119  0.821
+                                                        none         0.216  0.154  0.847
+                                                        platt        0.062  0.104  0.829
+                                                        temperature  0.045  0.101  0.830
+                                            out_of_time isotonic     0.046  0.106  0.753
+                                                        none         0.208  0.149  0.763
+                                                        platt        0.034  0.102  0.763
+                                                        temperature  0.036  0.103  0.763
+Staphylococcus aureus cnn1d    cv_m3        cv          isotonic     0.032  0.099  0.813
+                                                        none         0.050  0.100  0.820
+                                                        platt        0.041  0.102  0.814
+                                                        temperature  0.053  0.103  0.815
+                               temporal_dev in_time     isotonic     0.108  0.190  0.593
+                                                        none         0.119  0.178  0.660
+                                                        platt        0.035  0.169  0.640
+                                                        temperature  0.084  0.176  0.643
+                                            out_of_time isotonic     0.054  0.143  0.647
+                                                        none         0.104  0.151  0.658
+                                                        platt        0.019  0.139  0.658
+                                                        temperature  0.047  0.142  0.658
+                      lightgbm cv_baselines cv          isotonic     0.028  0.076  0.867
+                                                        none         0.085  0.089  0.885
+                                                        platt        0.029  0.075  0.876
+                                                        temperature  0.039  0.081  0.874
+                               temporal_dev in_time     isotonic     0.092  0.116  0.841
+                                                        none         0.100  0.103  0.888
+                                                        platt        0.064  0.097  0.886
+                                                        temperature  0.048  0.095  0.884
+                                            out_of_time isotonic     0.041  0.088  0.843
+                                                        none         0.094  0.096  0.855
+                                                        platt        0.019  0.082  0.855
+                                                        temperature  0.036  0.089  0.855
+                      logreg   cv_baselines cv          isotonic     0.036  0.091  0.847
+                                                        none         0.046  0.091  0.865
+                                                        platt        0.032  0.090  0.857
+                                                        temperature  0.035  0.091  0.858
+                               temporal_dev in_time     isotonic     0.064  0.105  0.865
+                                                        none         0.092  0.109  0.888
+                                                        platt        0.050  0.094  0.884
+                                                        temperature  0.074  0.099  0.887
+                                            out_of_time isotonic     0.026  0.088  0.863
+                                                        none         0.084  0.100  0.868
+                                                        platt        0.028  0.084  0.868
+                                                        temperature  0.064  0.092  0.868
+                      mlp      cv_baselines cv          isotonic     0.036  0.097  0.845
+                                                        none         0.077  0.099  0.855
+                                                        platt        0.035  0.095  0.847
+                                                        temperature  0.041  0.095  0.850
+                               temporal_dev in_time     isotonic     0.071  0.124  0.824
+                                                        none         0.083  0.114  0.865
+                                                        platt        0.041  0.111  0.864
+                                                        temperature  0.057  0.113  0.865
+                                            out_of_time isotonic     0.071  0.113  0.811
+                                                        none         0.062  0.109  0.826
+                                                        platt        0.064  0.110  0.826
+                                                        temperature  0.062  0.107  0.826
+                      pike_gp  cv_m3        cv          isotonic     0.030  0.078  0.889
+                                                        none         0.047  0.078  0.902
+                                                        platt        0.027  0.077  0.894
+                                                        temperature  0.028  0.077  0.895
+                               temporal_dev in_time     isotonic     0.042  0.103  0.862
+                                                        none         0.081  0.101  0.878
+                                                        platt        0.067  0.099  0.873
+                                                        temperature  0.071  0.099  0.873
+                                            out_of_time isotonic     0.066  0.092  0.870
+                                                        none         0.109  0.101  0.878
+                                                        platt        0.074  0.092  0.878
+                                                        temperature  0.093  0.098  0.878
+[2026-12-06 23:54:48] END m5_trust: OK (exit 0, 00:08:53)
