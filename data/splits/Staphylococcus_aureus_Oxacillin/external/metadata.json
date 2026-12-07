@@ -24,12 +24,12 @@
     },
     "D": {
       "available": false,
-      "reason": "no Oxacillin results for Staphylococcus aureus at DRIAMS-D"
+      "reason": "no Oxacillin results; proxy Cefoxitin_screen then Cefoxitin (proxy for Oxacillin) gives R=0, S=0 (< 30 per class)"
     }
   },
   "sha256": {
     "B_test.csv": "94fdca6210d78c590750ad98b52e52c555c71ef658305ef0971d7235e496bcbf",
     "C_test.csv": "315a213ba2ef49e6f7a7f4640b8a4b03d106e92a01234e0013848076b6d7f140"
   },
-  "generated_date": "2026-11-30"
+  "generated_date": "2026-12-07"
 }

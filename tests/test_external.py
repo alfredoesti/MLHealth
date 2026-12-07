@@ -154,3 +154,36 @@ def test_external_codes_disjoint_from_driams_a(ext_dir):
         assert not codes & a_codes, f"{f.name} shares codes with DRIAMS-A"
         assert not codes & seen, f"{f.name} shares codes with another site"
         seen |= codes
+
+
+def test_proxy_labels_use_first_valid_column_in_order():
+    from amr_maldi.external import label_columns, site_labels
+
+    assert label_columns("Staphylococcus aureus", "Oxacillin", "D") == (
+        "Cefoxitin_screen",
+        "Cefoxitin",
+    )
+    assert label_columns("Staphylococcus aureus", "Oxacillin", "B") == ("Oxacillin",)
+    t = pd.DataFrame(
+        {
+            "species": ["Staphylococcus aureus"] * 4,
+            "code": list("wxyz"),
+            "Cefoxitin_screen": ["R", "-", "S", None],
+            "Cefoxitin": ["S", "R", "R", "-"],
+        }
+    )
+    lab = site_labels(t, "Staphylococcus aureus", ("Cefoxitin_screen", "Cefoxitin"))
+    assert lab.tolist()[:3] == [1.0, 1.0, 0.0] and pd.isna(lab.iloc[3])
+    out = labelled_site_spectra(
+        t, list("wxyz"), "Staphylococcus aureus", "Oxacillin", ("Cefoxitin_screen", "Cefoxitin")
+    )
+    assert out["code"].tolist() == ["w", "x", "y"]
+
+
+def test_proxy_needs_enough_spectra_per_class():
+    from amr_maldi.external import PROXY_MIN_PER_CLASS, proxy_sufficient
+
+    n = PROXY_MIN_PER_CLASS
+    assert proxy_sufficient({"n_resistant": n, "n_susceptible": n})
+    assert not proxy_sufficient({"n_resistant": n - 1, "n_susceptible": 500})
+    assert not proxy_sufficient({"n_resistant": 500, "n_susceptible": n - 1})
