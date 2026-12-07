@@ -51,7 +51,7 @@ warning: in the working copy of 'results/m6_interpret/stability.csv', LF will be
 warning: in the working copy of 'scripts/run_dev_chain.ps1', LF will be replaced by CRLF the next time Git touches it
 ---- stderr ----
 [WARNING] Unstaged files detected.
-[INFO] Stashing unstaged files to C:\Users\AlfredoEC\.cache\pre-commit\patch1796601877-24628.
+[INFO] Stashing unstaged files to <USERPROFILE>\.cache\pre-commit\patch1796601877-24628.
 check for added large files..............................................Passed
 fix end of files.........................................................Passed
 trim trailing whitespace.................................................Failed
@@ -68,7 +68,7 @@ Fixing logs/dev_chain_2026-12-06_1804/04_m5_trust.log
 
 ruff.................................................(no files to check)Skipped
 ruff-format..........................................(no files to check)Skipped
-[INFO] Restored changes from C:\Users\AlfredoEC\.cache\pre-commit\patch1796601877-24628.
+[INFO] Restored changes from <USERPROFILE>\.cache\pre-commit\patch1796601877-24628.
 [2026-12-07 01:04:39] git commit attempt 1 failed (exit 1)
 ---- stderr ----
 warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/00_chain.log', LF will be replaced by CRLF the next time Git touches it
@@ -110,13 +110,13 @@ warning: in the working copy of 'logs/dev_chain_2026-12-06_1804/06_m6_interpret.
  create mode 100644 scripts/run_dev_chain.ps1
 ---- stderr ----
 [WARNING] Unstaged files detected.
-[INFO] Stashing unstaged files to C:\Users\AlfredoEC\.cache\pre-commit\patch1796601880-29544.
+[INFO] Stashing unstaged files to <USERPROFILE>\.cache\pre-commit\patch1796601880-29544.
 check for added large files..............................................Passed
 fix end of files.........................................................Passed
 trim trailing whitespace.................................................Passed
 ruff.................................................(no files to check)Skipped
 ruff-format..........................................(no files to check)Skipped
-[INFO] Restored changes from C:\Users\AlfredoEC\.cache\pre-commit\patch1796601880-29544.
+[INFO] Restored changes from <USERPROFILE>\.cache\pre-commit\patch1796601880-29544.
 branch 'exp/dev-runs-2026-12-06' set up to track 'origin/exp/dev-runs-2026-12-06'.
 ---- stderr ----
 remote:
