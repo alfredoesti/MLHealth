@@ -27,8 +27,8 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("refusing to touch test data without --confirm-final-evaluation")
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     run = final_temporal if args.mode == "temporal" else final_external
-    df = run(cfg, confirm=True)
-    out = write_results(df, cfg, args.mode)
+    df, preds = run(cfg, confirm=True, return_predictions=True)
+    out = write_results(df, cfg, args.mode, predictions=preds)
     print(f"Wrote {out}")
 
 

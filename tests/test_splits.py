@@ -7,7 +7,9 @@ from amr_maldi.splits import (
     group_kfold,
     hospital_split,
     load_splits,
+    patient_base,
     save_splits,
+    stratified_group_cv_on_train,
     stratified_group_holdout,
     temporal_split,
 )
@@ -215,3 +217,89 @@ def test_gitattributes_forces_lf_for_splits():
     attrs = Path(__file__).resolve().parents[1] / ".gitattributes"
     assert attrs.exists()
     assert "data/splits/** text eol=lf" in attrs.read_text().splitlines()
+
+
+# ---------------------------------------------------------------------------
+# Cross-year patient grouping and stratified grouped CV
+# ---------------------------------------------------------------------------
+
+
+def test_patient_base_strips_year_and_species():
+    raw = ["29777_2015_Escherichia coli", "29777_2017_Escherichia coli", "662_2016_E", "odd"]
+    assert list(patient_base(raw)) == ["29777", "29777", "662", "odd"]
+
+
+def test_cross_year_patient_never_split_when_grouped_by_base():
+    """Regression: with year-specific patient_no the same person could be in train and test."""
+    rng = np.random.default_rng(0)
+    n_pat = 200
+    patient_no = []
+    for p in range(n_pat):
+        for yr in rng.choice([2015, 2016, 2017], size=rng.integers(1, 4), replace=False):
+            patient_no.append(f"{p}_{yr}_Escherichia coli")
+    patient_no = np.array(patient_no)
+    labels = rng.integers(0, 2, size=len(patient_no)).astype(float)
+
+    # Old behaviour: grouping by raw patient_no leaks bases across partitions.
+    tr, te = stratified_group_holdout(patient_no, labels, test_size=0.2, seed=1)
+    old_shared = set(patient_base(patient_no[tr])) & set(patient_base(patient_no[te]))
+    assert old_shared, "fixture should reproduce the cross-year leak"
+
+    # New behaviour: grouping by the numeric base removes it.
+    groups = patient_base(patient_no)
+    tr, te = stratified_group_holdout(groups, labels, test_size=0.2, seed=1)
+    assert_no_group_overlap(groups, tr, te)
+
+
+def test_temporal_split_drops_cross_year_patient_from_train():
+    patient_no = np.array(["7_2016_X", "7_2018_X", "8_2016_X", "9_2018_X"])
+    years = np.array([2016, 2018, 2016, 2018])
+    tr, te = temporal_split(years, patient_base(patient_no), test_year=2018)
+    assert list(tr) == [2]  # patient 7 is in 2018, so its 2016 spectrum leaves train
+    assert list(te) == [1, 3]
+
+
+def _toy_grouped(n_groups=120, seed=0):
+    rng = np.random.default_rng(seed)
+    sizes = rng.integers(1, 4, size=n_groups)
+    groups = np.repeat(np.arange(n_groups), sizes).astype(str)
+    group_label = (rng.random(n_groups) < 0.25).astype(float)
+    labels = np.repeat(group_label, sizes)
+    return groups, labels
+
+
+def test_stratified_group_cv_no_overlap_and_partition():
+    groups, labels = _toy_grouped()
+    train, _ = stratified_group_holdout(groups, labels, test_size=0.2, seed=42)
+    folds = stratified_group_cv_on_train(groups, labels, train, n_splits=5, seed=42)
+    assert len(folds) == 5
+    all_val = np.concatenate([va for _, va in folds])
+    assert sorted(all_val) == sorted(train)  # every train row validated exactly once
+    for tr, va in folds:
+        assert set(tr) | set(va) == set(train)
+        assert_no_group_overlap(groups, tr, va)
+
+
+def test_stratified_group_cv_keeps_prevalence():
+    groups, labels = _toy_grouped(n_groups=400)
+    train = np.arange(len(groups))
+    overall = labels.mean()
+    for _, va in stratified_group_cv_on_train(groups, labels, train, n_splits=5, seed=42):
+        assert abs(labels[va].mean() - overall) < 0.06
+
+
+def test_stratified_group_cv_is_seeded():
+    groups, labels = _toy_grouped()
+    train = np.arange(len(groups))
+    a = stratified_group_cv_on_train(groups, labels, train, seed=3)
+    b = stratified_group_cv_on_train(groups, labels, train, seed=3)
+    c = stratified_group_cv_on_train(groups, labels, train, seed=4)
+    assert all(np.array_equal(x[1], y[1]) for x, y in zip(a, b, strict=True))
+    assert not all(np.array_equal(x[1], y[1]) for x, y in zip(a, c, strict=True))
+
+
+def test_stratified_group_cv_rejects_nan_labels():
+    groups, labels = _toy_grouped()
+    labels[0] = np.nan
+    with pytest.raises(ValueError):
+        stratified_group_cv_on_train(groups, labels, np.arange(len(groups)))

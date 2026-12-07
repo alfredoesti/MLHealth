@@ -19,13 +19,17 @@ def cross_validate(
     X: np.ndarray,
     y: np.ndarray,
     folds: Sequence[tuple[np.ndarray, np.ndarray]],
-) -> pd.DataFrame:
+    *,
+    return_predictions: bool = False,
+) -> pd.DataFrame | tuple[pd.DataFrame, pd.DataFrame]:
     """Fit a fresh model on each fold's train indices and evaluate on its val indices.
 
     Any preprocessing must be part of the model (e.g. an sklearn Pipeline) so that
-    it is fitted on the training fold only. Returns one row of metrics per fold.
+    it is fitted on the training fold only. Returns one row of metrics per fold, and
+    with `return_predictions=True` also the out-of-fold predictions (see
+    `fold_predictions`).
     """
-    rows = []
+    rows, preds = [], []
     for i, (tr, va) in enumerate(folds):
         if np.intersect1d(tr, va).size:
             raise ValueError(f"Fold {i}: train and validation indices overlap")
@@ -33,7 +37,29 @@ def cross_validate(
         model.fit(X[tr], y[tr])
         prob = model.predict_proba(X[va])[:, 1]
         rows.append({"fold": i, "n_train": len(tr), "n_val": len(va), **evaluate(y[va], prob)})
-    return pd.DataFrame(rows)
+        preds.append(fold_predictions(i, va, y[va], prob))
+    per_fold = pd.DataFrame(rows)
+    if return_predictions:
+        return per_fold, pd.concat(preds, ignore_index=True)
+    return per_fold
+
+
+def fold_predictions(
+    fold: int | str, idx: np.ndarray, y_true: np.ndarray, y_prob: np.ndarray
+) -> pd.DataFrame:
+    """One row per evaluated spectrum: fold, row position, true label, P(resistant).
+
+    `row` is the position in the matrix the model was evaluated on; callers map it
+    back to spectrum code / patient group / year before saving.
+    """
+    return pd.DataFrame(
+        {
+            "fold": fold,
+            "row": np.asarray(idx, dtype=int),
+            "y_true": np.asarray(y_true, dtype=int),
+            "y_prob": np.asarray(y_prob, dtype=float),
+        }
+    )
 
 
 def summarize(per_fold: pd.DataFrame, group_cols: Sequence[str] = ()) -> pd.DataFrame:

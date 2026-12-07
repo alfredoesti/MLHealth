@@ -9,7 +9,23 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import GroupKFold
+from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
+
+_PATIENT_BASE_RE = r"^(\d+)_"
+
+
+def patient_base(patient_no: pd.Series | np.ndarray | list) -> np.ndarray:
+    """Return the numeric patient base of DRIAMS-A `patient_no` values.
+
+    `patient_no` has the form '{num}_{year}_{species}', so the same person seen in
+    two years gets two different strings. Grouping by the numeric base keeps every
+    spectrum of that person in a single partition across years (no cross-year
+    leakage). Values that do not match '{num}_...' are returned unchanged.
+    The function is meant to be applied within one species (one pair at a time).
+    """
+    s = pd.Series(np.asarray(patient_no, dtype=object)).astype(str)
+    base = s.str.extract(_PATIENT_BASE_RE, expand=False)
+    return base.fillna(s).to_numpy(dtype=object)
 
 
 def group_kfold(
@@ -111,6 +127,35 @@ def group_cv_on_train(
     ]
 
 
+def stratified_group_cv_on_train(
+    groups: pd.Series | np.ndarray,
+    labels: pd.Series | np.ndarray,
+    train_idx: np.ndarray,
+    n_splits: int = 5,
+    seed: int = 42,
+) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Seeded StratifiedGroupKFold on the training portion.
+
+    Like `group_cv_on_train` (every group in exactly one validation fold, GLOBAL
+    integer positions returned), but folds also keep a similar proportion of
+    resistant spectra, and the assignment is shuffled with a fixed seed.
+    """
+    groups = np.asarray(groups)
+    labels = np.asarray(labels, dtype=float)
+    train_idx = np.asarray(train_idx)
+    sub_labels = labels[train_idx]
+    if np.isnan(sub_labels).any():
+        raise ValueError("Training labels must not contain NaN")
+    sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    dummy = np.zeros(len(train_idx))
+    return [
+        (train_idx[local_tr], train_idx[local_va])
+        for local_tr, local_va in sgkf.split(
+            dummy, sub_labels.astype(int), groups=groups[train_idx]
+        )
+    ]
+
+
 def hospital_split(
     sites: pd.Series | np.ndarray,
     labels: pd.Series | np.ndarray,
@@ -156,7 +201,7 @@ def save_splits(
         'temporal_train': np.ndarray
         'temporal_test':  np.ndarray
         'codes':          array of spectrum UUIDs (aligned with the full dataset)
-        'groups':         array of patient_no (aligned with the full dataset)
+        'groups':         array of patient group keys (numeric patient base)
         'labels':         array of float labels (0/1/NaN)
         'years':          array of acquisition years
 

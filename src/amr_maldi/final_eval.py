@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from amr_maldi.budget import apply_budget, subsample_train, train_fraction
 from amr_maldi.data import (
     DEFAULT_CACHE_DIR,
     REPO_ROOT,
@@ -97,6 +98,26 @@ def _fit(cfg: dict, model_name: str, spec: dict, X, y, groups, train_idx):
     )
 
 
+def _predictions(test, pair, model_name, eval_set, prob, groups=False) -> pd.DataFrame:
+    """Per-spectrum test predictions (code, [group], year, y_true, y_prob)."""
+    cols = ["code", "group", "year"] if groups else ["code", "year"]
+    out = test[cols].copy()
+    out.insert(0, "eval_set", eval_set)
+    out.insert(0, "model", model_name)
+    out.insert(0, "drug", pair["drug"])
+    out.insert(0, "species", pair["species"])
+    out["y_true"] = test["label"].astype(int).to_numpy()
+    out["y_prob"] = prob
+    return out
+
+
+def _out(rows, preds, return_predictions):
+    df = pd.DataFrame(rows)
+    if return_predictions:
+        return df, pd.concat(preds, ignore_index=True)
+    return df
+
+
 def _score(y, prob, groups, n_boot, seed) -> dict:
     point = evaluate(y, prob)
     return summarize_bootstrap(bootstrap_metrics(y, prob, groups, n_boot, seed), point)
@@ -108,10 +129,12 @@ def final_temporal(
     confirm: bool = False,
     splits_dir: str | Path = SPLITS_DIR,
     cache_dir: str | Path | None = DEFAULT_CACHE_DIR,
-) -> pd.DataFrame:
+    return_predictions: bool = False,
+) -> pd.DataFrame | tuple[pd.DataFrame, pd.DataFrame]:
     """Train on 2015-2017, evaluate on the frozen 2018 temporal test (patient bootstrap)."""
     _require(confirm)
-    rows = []
+    cfg = apply_budget(cfg)
+    rows, preds = [], []
     for pair in cfg["pairs"]:
         pair_dir = Path(splits_dir) / pair_dirname(pair["species"], pair["drug"])
         train = load_partition(pair_dir, "temporal_train")
@@ -127,8 +150,10 @@ def final_temporal(
         y = train["label"].astype(int).to_numpy()
         groups = train["group"].astype(str).to_numpy()
         for model_name, spec in cfg["models"].items():
-            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, np.arange(len(y)))
+            train_idx = subsample_train(np.arange(len(y)), groups, train_fraction(cfg), cfg["seed"])
+            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, train_idx)
             prob = model.predict_proba(Xt)[:, 1]
+            preds.append(_predictions(test, pair, model_name, "A_temporal_2018", prob, groups=True))
             rows.append(
                 {
                     "species": pair["species"],
@@ -147,7 +172,7 @@ def final_temporal(
                     ),
                 }
             )
-    return pd.DataFrame(rows)
+    return _out(rows, preds, return_predictions)
 
 
 def final_external(
@@ -156,10 +181,12 @@ def final_external(
     confirm: bool = False,
     splits_dir: str | Path = SPLITS_DIR,
     cache_dir: str | Path | None = DEFAULT_CACHE_DIR,
-) -> pd.DataFrame:
+    return_predictions: bool = False,
+) -> pd.DataFrame | tuple[pd.DataFrame, pd.DataFrame]:
     """Train on DRIAMS-A holdout_train, evaluate on each external site (spectrum bootstrap)."""
     _require(confirm)
-    rows = []
+    cfg = apply_budget(cfg)
+    rows, preds = [], []
     for pair in cfg["pairs"]:
         pair_dir = Path(splits_dir) / pair_dirname(pair["species"], pair["drug"])
         meta = json.loads((pair_dir / "external" / "metadata.json").read_text(encoding="utf-8"))
@@ -168,7 +195,8 @@ def final_external(
         y = train["label"].astype(int).to_numpy()
         groups = train["group"].astype(str).to_numpy()
         for model_name, spec in cfg["models"].items():
-            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, np.arange(len(y)))
+            train_idx = subsample_train(np.arange(len(y)), groups, train_fraction(cfg), cfg["seed"])
+            model, params, _ = _fit(cfg, model_name, spec, X, y, groups, train_idx)
             for site, info in meta["sites"].items():
                 if info.get("available") is False:
                     continue
@@ -181,6 +209,7 @@ def final_external(
                 )
                 Xt = load_binned_spectra(test["code"], test["year"], site, cache_dir)
                 prob = model.predict_proba(Xt)[:, 1]
+                preds.append(_predictions(test, pair, model_name, f"external_{site}", prob))
                 rows.append(
                     {
                         "species": pair["species"],
@@ -200,14 +229,24 @@ def final_external(
                         ),
                     }
                 )
-    return pd.DataFrame(rows)
+    return _out(rows, preds, return_predictions)
 
 
-def write_results(df: pd.DataFrame, cfg: dict, mode: str, results_dir=REPO_ROOT / "results"):
-    """Write results/<name>/final_<mode>.csv and run info."""
+def write_results(
+    df: pd.DataFrame,
+    cfg: dict,
+    mode: str,
+    results_dir=REPO_ROOT / "results",
+    predictions: pd.DataFrame | None = None,
+):
+    """Write results/<name>/final_<mode>.csv (+ final_<mode>_predictions.csv) and run info."""
     out_dir = Path(results_dir) / cfg["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
     df.to_csv(out_dir / f"final_{mode}.csv", index=False, lineterminator="\n")
+    if predictions is not None:
+        predictions.to_csv(
+            out_dir / f"final_{mode}_predictions.csv", index=False, lineterminator="\n"
+        )
     info = {"config": cfg, "git_commit": _git_commit(), "package_versions": package_versions()}
     (out_dir / f"final_{mode}_run_info.json").write_text(
         json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n"

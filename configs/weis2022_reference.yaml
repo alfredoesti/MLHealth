@@ -1,0 +1,23 @@
+# Reference numbers from Weis et al. (2022) for the comparison table (M2).
+# Source: Weis C. et al., "Direct antimicrobial resistance prediction from clinical
+# MALDI-TOF mass spectra using machine learning", Nat Med 28:164-174 (2022),
+# doi:10.1038/s41591-021-01619-9; values as reported in the bioRxiv v2 preprint
+# (doi:10.1101/2020.07.30.228411), Fig. 2 / main text, DRIAMS-A.
+# Their protocol: 80/20 train/test split stratified by class and patient case number,
+# 5-fold CV for model selection, mean +- std over 10 shuffled train/test splits.
+# Abstract of the published version: AUROC 0.80 (S. aureus), 0.74 (E. coli),
+# 0.74 (K. pneumoniae) for the best model per pair, consistent with the table below.
+# TODO(team): double-check every number against Fig. 2 of the published article
+# before putting it on the poster.
+source: "Weis et al. 2022, Nat Med (bioRxiv v2, Fig. 2), DRIAMS-A"
+metrics: [auroc, auprc]
+reference:
+  - {species: Staphylococcus aureus, drug: Oxacillin, model: lightgbm, auroc: [0.80, 0.03], auprc: [0.49, 0.06]}
+  - {species: Staphylococcus aureus, drug: Oxacillin, model: logreg, auroc: [0.75, 0.04], auprc: [0.37, 0.07]}
+  - {species: Staphylococcus aureus, drug: Oxacillin, model: mlp, auroc: [0.79, 0.03], auprc: [0.46, 0.10]}
+  - {species: Escherichia coli, drug: Ceftriaxone, model: lightgbm, auroc: [0.74, 0.02], auprc: [0.30, 0.03]}
+  - {species: Escherichia coli, drug: Ceftriaxone, model: logreg, auroc: [0.70, 0.03], auprc: [0.24, 0.02]}
+  - {species: Escherichia coli, drug: Ceftriaxone, model: mlp, auroc: [0.68, 0.03], auprc: [0.22, 0.03]}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone, model: lightgbm, auroc: [0.67, 0.03], auprc: [0.24, 0.05]}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone, model: logreg, auroc: [0.68, 0.04], auprc: [0.26, 0.07]}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone, model: mlp, auroc: [0.74, 0.04], auprc: [0.33, 0.07]}

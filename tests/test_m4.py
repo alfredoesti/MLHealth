@@ -180,6 +180,18 @@ def test_temporal_dev_split_disjoint_patients():
     assert len(set(train) | set(in_time)) == 80
 
 
+def test_temporal_dev_split_with_cross_year_patients():
+    """Regression: with patient bases as groups, a patient seen in 2016 and 2017 made
+    temporal_dev_split raise; it must be dropped from the training pool instead."""
+    years = np.repeat([2015, 2016, 2017], 40)
+    y = np.tile([0, 1], 60)
+    groups = np.array([str(i % 50) for i in range(120)])  # bases repeat across years
+    train, in_time, out_time = temporal_dev_split(years, y, groups, [2015, 2016], 2017)
+    assert not set(groups[train]) & (set(groups[in_time]) | set(groups[out_time]))
+    assert set(years[out_time]) == {2017} and len(out_time) == 40
+    assert len(train) > 0 and len(in_time) > 0
+
+
 def test_degradation_delta_is_out_minus_in():
     rng = np.random.default_rng(0)
     y = np.tile([0, 1], 50)
@@ -207,6 +219,13 @@ def test_run_temporal_dev_never_reads_test(project, monkeypatch):
     }
     out = run_temporal_dev(cfg, tmp / "splits", tmp / "results", cache_dir=None)
     assert set(out["eval_set"]) == {"in_time", "out_of_time", "delta_out_minus_in"}
+    monkeypatch.setattr(pd, "read_csv", real)
+    preds = pd.read_csv(tmp / "results" / "dev" / "temporal_dev_predictions.csv")
+    assert set(preds["eval_set"]) == {"in_time", "out_of_time"}
+    assert preds["y_prob"].between(0, 1).all()
+    n = out.set_index("eval_set").loc[["in_time", "out_of_time"], "n"]
+    assert len(preds) == int(n.sum())
+    assert set(preds.loc[preds.eval_set == "out_of_time", "year"]) == {2017}
 
 
 # --------------------------------------------------------- final evaluation
@@ -246,6 +265,23 @@ def test_final_runs_on_synthetic_data(project):
     assert t.loc[0, "eval_set"] == "A_temporal_2018" and t.loc[0, "auroc"] > 0.9
     e = final_external(TINY, confirm=True, splits_dir=tmp / "splits", cache_dir=None)
     assert list(e["eval_set"]) == ["external_B"] and bool(e.loc[0, "low_power"])
+
+
+def test_final_returns_and_writes_predictions(project):
+    from amr_maldi.final_eval import write_results
+
+    tmp, _, _ = project
+    t, tp = final_temporal(
+        TINY, confirm=True, splits_dir=tmp / "splits", cache_dir=None, return_predictions=True
+    )
+    assert len(tp) == t.loc[0, "n"] and set(tp["year"]) == {2018}
+    assert {"code", "group", "y_true", "y_prob"} <= set(tp.columns)
+    e, ep = final_external(
+        TINY, confirm=True, splits_dir=tmp / "splits", cache_dir=None, return_predictions=True
+    )
+    assert len(ep) == e.loc[0, "n"] and set(ep["eval_set"]) == {"external_B"}
+    out = write_results(t, {**TINY, "name": "fin"}, "temporal", tmp / "results", predictions=tp)
+    assert len(pd.read_csv(out / "final_temporal_predictions.csv")) == len(tp)
 
 
 def test_final_script_refuses_without_flag():

@@ -91,9 +91,9 @@ def test_tune_never_fits_on_outer_validation():
 def test_evaluate_model_fixed_and_tuned():
     X, y, groups, folds = _data()
     cfg = {"seed": 0, "tuning": {"n_iter": 2, "inner_splits": 4}}
-    fixed = evaluate_model("logreg", {"C": 1.0}, cfg, X, y, groups, folds)
+    fixed, fixed_preds = evaluate_model("logreg", {"C": 1.0}, cfg, X, y, groups, folds)
     assert "best_params" not in fixed.columns
-    tuned = evaluate_model(
+    tuned, tuned_preds = evaluate_model(
         "logreg",
         {"fixed": {"max_iter": 500}, "space": {"C": {"loguniform": [0.01, 1.0]}}},
         cfg,
@@ -103,6 +103,35 @@ def test_evaluate_model_fixed_and_tuned():
         folds,
     )
     assert len(tuned) == 2 and "best_params" in tuned.columns
+    n_val = sum(len(va) for _, va in folds)
+    for preds in (fixed_preds, tuned_preds):
+        assert len(preds) == n_val
+        assert list(preds.columns) == ["fold", "row", "y_true", "y_prob"]
+
+
+def test_tune_and_cross_validate_predictions_match_metrics():
+    from amr_maldi.metrics import evaluate
+
+    X, y, groups, folds = _data()
+    out, preds = tune_and_cross_validate(
+        lambda p: build_model("logreg", p),
+        {"C": {"loguniform": [0.01, 1.0]}},
+        X,
+        y,
+        groups,
+        folds,
+        n_iter=2,
+        seed=0,
+        inner_splits=4,
+        return_predictions=True,
+    )
+    for i, (_, va) in enumerate(folds):
+        p = preds[preds["fold"] == i]
+        assert list(p["row"]) == list(va)
+        assert list(p["y_true"]) == list(y[va])
+        assert evaluate(p["y_true"].to_numpy(), p["y_prob"].to_numpy())["auroc"] == pytest.approx(
+            out.loc[i, "auroc"]
+        )
 
 
 def test_evaluate_model_space_without_tuning_block():

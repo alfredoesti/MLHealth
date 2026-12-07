@@ -155,6 +155,11 @@ def test_cross_validate_and_summarize():
     folds = [(idx[idx % 2 == 0], idx[idx % 2 == 1]), (idx[idx % 2 == 1], idx[idx % 2 == 0])]
     per_fold = cross_validate(model_factory("logreg"), X, y, folds)
     assert list(per_fold["fold"]) == [0, 1]
+    per_fold2, preds = cross_validate(model_factory("logreg"), X, y, folds, return_predictions=True)
+    pd.testing.assert_frame_equal(per_fold, per_fold2)
+    assert sorted(preds["row"]) == list(range(80))  # every spectrum predicted once
+    assert preds["y_prob"].between(0, 1).all()
+    np.testing.assert_array_equal(preds["y_true"], y[preds["row"]])
     assert {"auroc", "auprc", "sens_at_spec90", "ece", "brier"} <= set(per_fold.columns)
     summ = summarize(per_fold)
     assert summ.loc[0, "auroc_mean"] == pytest.approx(per_fold["auroc"].mean())
@@ -224,7 +229,16 @@ def test_run_experiment_end_to_end(fake_project, monkeypatch):
     summary = run_experiment(cfg, tmp / "splits", tmp / "results", cache_dir=None)
     assert len(summary) == 1 and summary.loc[0, "model"] == "logreg"
     out = tmp / "results" / "toy"
-    assert len(pd.read_csv(out / "cv_per_fold.csv")) == 2
+    per_fold = pd.read_csv(out / "cv_per_fold.csv")
+    assert len(per_fold) == 2
+    preds = pd.read_csv(out / "cv_predictions.csv")
+    train = pd.read_csv(pair_dir / "holdout_train.csv")
+    assert {"species", "drug", "model", "code", "group", "year", "fold", "y_true", "y_prob"} <= set(
+        preds.columns
+    )
+    assert sorted(preds["code"]) == sorted(train["code"])  # one out-of-fold row per spectrum
+    merged = preds.merge(train, on="code")
+    assert (merged["y_true"] == merged["label"].astype(int)).all()
     info = json.loads((out / "run_info.json").read_text())
     assert info["config"]["seed"] == 0
     assert info["split_hashes"][pair_dir.name] == {"holdout_train.csv": "h"}

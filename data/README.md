@@ -33,7 +33,7 @@ data/splits/
     metadata.json          # Generation metadata and SHA-256 hashes
 ```
 
-Each CSV contains four columns: `code` (spectrum UUID), `group` (patient_no),
+Each CSV contains four columns: `code` (spectrum UUID), `group` (patient key; see below),
 `label` (0.0 or 1.0), `year`.
 
 ### How splits were generated
@@ -41,32 +41,46 @@ Each CSV contains four columns: `code` (spectrum UUID), `group` (patient_no),
 1. Load all strat CSVs for 2015–2018 from MLSALUD_DATA_DIR.
 2. Filter to exact species match (no MIX! prefix rows).
 3. Apply label rules: R=1, S=0, I→1, discard `-`/NaN/mixed patterns.
-4. Use `patient_no` as group key (format `{num}_{year}_{species}`).
+4. Group key = numeric patient base of `patient_no` (`splits.patient_base`; `patient_no`
+   has the format `{num}_{year}_{species}`, so the year is stripped).
 5. `stratified_group_holdout(test_size=0.2, seed=42)` — groups as a whole.
-6. `group_cv_on_train(n_splits=5)` on the 80 % train portion.
+6. `stratified_group_cv_on_train(n_splits=5, seed=42)` (seeded StratifiedGroupKFold)
+   on the 80 % train portion.
 7. `temporal_split(test_year=2018)` — train 2015–2017, test 2018, patients removed from train if they appear in 2018.
 
 ### Pairs generated
 
-| Species | Drug | Labelled spectra | Train | Test |
-|---------|------|-----------------|-------|------|
-| Staphylococcus aureus | Oxacillin | 3790 | ~3032 | ~758 |
-| Escherichia coli | Ceftriaxone | 4961 | ~3969 | ~992 |
-| Klebsiella pneumoniae | Ceftriaxone | 2860 | ~2288 | ~572 |
+Regenerated on 2026-12-06 with the numeric-patient-base grouping (spectra / patients):
 
-Exact counts are in each `metadata.json`.
+| Species | Drug | Labelled spectra | Holdout train | Holdout test | Temporal train (2015-2017) | Temporal test (2018) |
+|---------|------|-----------------|---------------|--------------|----------------------------|----------------------|
+| Staphylococcus aureus | Oxacillin | 3790 | 3011 / 1355 | 779 / 338 | 2275 / 1107 | 1204 / 586 |
+| Escherichia coli | Ceftriaxone | 4961 | 3941 / 1836 | 1020 / 459 | 3366 / 1585 | 1386 / 710 |
+| Klebsiella pneumoniae | Ceftriaxone | 2860 | 2320 / 1058 | 540 / 265 | 1929 / 916 | 775 / 407 |
 
-### Residual leakage note
+Exact counts (and resistant counts for the non-test partitions) are in each `metadata.json`.
 
-`patient_no` already encodes year+species (`{num}_{year}_{species}`), making it a
-de-facto composite key. The same underlying real patient appearing in both 2016 and
-2017 would have two different `patient_no` values and could land in different CV folds.
+### Cross-year patients (fixed and regenerated on 2026-12-06)
 
-For the **temporal split**, this risk is absent: the year is embedded in the key,
-so a 2016 patient_no can never appear in the 2018 test set.
+`patient_no` encodes year+species (`{num}_{year}_{species}`). The splits committed on
+2026-11-28 used the full `patient_no` as group key, so the same patient seen in two
+years had two keys and could be in train and test at the same time (holdout train/test
+share 47 / 29 / 40 numeric bases for E. coli / K. pneumoniae / S. aureus). The same
+applies to the temporal split: a patient seen in 2016 and again in 2018 stayed in train
+(66 / 45 / 72 shared bases between temporal train and the 2018 test).
 
-This is documented as DEFAULT – pending team validation.
-See `tests/test_splits_real.py::test_residual_leakage_risk_documented`.
+`scripts/generate_splits.py` now groups by the numeric base, and the committed CSVs
+were regenerated with it on 2026-12-06 (logbook Session 16). The `group` column now
+holds the numeric base. `tests/test_splits_real.py::test_zero_patient_base_overlap`
+enforces zero overlap between train and test (holdout and temporal). Every result
+produced before this date used the old splits and must be rerun.
+
+Measured on the DRIAMS-A id tables (2015-2018): no `patient_no` of the three labelled
+pairs breaks the `{num}_{year}_{species}` format (the 27,604 `nan_{year}_{species}`
+rows of the full table belong to other species/unlabelled rows). Bases seen in more
+than one year: 155 / 159 / 88 (S. aureus / E. coli / K. pneumoniae). Their resistance
+label agrees across consecutive years in 95% / 89% / 95% of cases (shuffled null:
+57% / 53% / 58%), which supports reading the base as a patient identifier.
 
 ### Hospital split
 

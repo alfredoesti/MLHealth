@@ -342,3 +342,187 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Branch `feat/m4-generalisation` (stacked on `feat/m3-cnn-pike`): `src/amr_maldi/{evaluation,tuning,generalisation,final_eval}.py`, `scripts/final_evaluation.py`, `configs/m4_{temporal_dev,final}.yaml`, `tests/test_m4.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
 - Team review of the stacked PRs; then, only with Alfredo's go-ahead, `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation` (and `--mode external`). Meanwhile M5 (calibration/abstention) can start on CV predictions.
+
+---
+
+### 2026-12-06 · Javier · Session 11 · Milestone(s): M1, M2, M5 (fixes before rerunning)
+**Session goal:** Fix the issues found in the review of `feat/m4-generalisation` that can be developed without DRIAMS data: cross-year patient leakage, intrinsic resistance list, per-sample predictions, stratified seeded CV, comparison with Weis 2022.
+**What was done:**
+- `splits.py`: `patient_base()` (numeric base of `patient_no`) and `stratified_group_cv_on_train()` (seeded `StratifiedGroupKFold`, global indices). Existing functions unchanged.
+- `scripts/generate_splits.py`: groups by `patient_base`, CV folds with `stratified_group_cv_on_train(seed=42)`; metadata `group_def` updated. New end-to-end test on a synthetic id table with patients across years (`tests/test_generate_splits.py`).
+- `tests/test_splits_real.py::test_zero_patient_base_overlap`: xfail on the current splits (old grouping), enforced once they are regenerated.
+- `labels.py`: `INTRINSIC_RESISTANCE` rebuilt from EUCAST expected resistant phenotypes. Removed E. coli / ampicillin (not intrinsic); added K. pneumoniae / ampicillin(-amoxicillin), ticarcillin and a few others. The three project pairs are not affected (test).
+- Per-sample predictions: `cross_validate` and `tune_and_cross_validate` can return out-of-fold predictions; `run.py` writes `cv_predictions.csv` (species, drug, model, code, group, year, fold, y_true, y_prob). `generalisation.py` writes `temporal_dev_predictions.csv`; `final_eval.py` / `scripts/final_evaluation.py` write `final_<mode>_predictions.csv` (still gated).
+- `generalisation.temporal_dev_split`: train-year rows of patients that come back in the out-of-time year are now dropped from the training pool (found in self-review: with patient bases as groups the old code raised on any cross-year patient).
+- `configs/weis2022_reference.yaml` + `src/amr_maldi/weis_comparison.py` + `scripts/weis_comparison.py`: comparison table ours vs Weis 2022 (AUROC/AUPRC mean +- std, diff, training prevalence), CSV + Markdown.
+**Decisions (and why):**
+- Group by numeric patient base (conservative): if two `patient_no` with the same base are the same person, not grouping them leaks; if they are not, grouping only costs a little randomness. Assumes the base is a patient identifier within DRIAMS-A; to be confirmed against the DRIAMS documentation.
+- The hold-out test stays a seeded, stratified, patient-grouped 80/20 split (`stratified_group_holdout`, seed 42), matching Weis et al. (80/20 stratified by class and patient case).
+- Weis reference values are those of the bioRxiv v2 preprint (Fig. 2/main text), consistent with the abstract of the published article (0.80 / 0.74 / 0.74); flagged to double-check against the published Fig. 2 before the poster.
+**Results / numbers (with config and seed):**
+- None with real data (DRIAMS not available on this machine). `make check` green (185 passed, 3 xfailed). Committed splits (group column only): 47 / 29 / 40 numeric patient bases shared between holdout train and test, and 66 / 45 / 72 between temporal train and the 2018 test (E. coli / K. pneumoniae / S. aureus).
+**Problems / open questions:**
+- The committed splits and every result in Sessions 7-10 use the old grouping. They must be regenerated and rerun (team agreement required, see CONTRIBUTING.md).
+**Files, branches and PRs touched:**
+- Branch `fix/patient-grouping-and-predictions` (from `feat/m4-generalisation`), not pushed.
+**Concrete next step:**
+- With DRIAMS data: `python scripts/generate_splits.py` and `python scripts/generate_external_splits.py` if needed; `make check` (the xfail must turn into a pass); rerun `configs/baseline_tuned.yaml`, `configs/m3_tuned.yaml`, `configs/m4_temporal_dev.yaml`; then `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv`.
+
+---
+
+### 2026-12-06 · Javier · Session 12 · Milestone(s): M2-M6 (tooling)
+**Session goal:** Reduced-compute option allowed by the project statement, and a synthetic smoke test so every command can be checked before DRIAMS is available.
+**What was done:**
+- `src/amr_maldi/budget.py`: optional `budget:` block in any config (`train_fraction`, `max_epochs`, `n_iter`). `apply_budget` caps cnn1d `max_epochs` and mlp `max_iter` and overrides `tuning.n_iter` for every model at once; `subsample_train` keeps a seeded fraction of training patients (whole patients). Wired into `run.py`, `generalisation.py` and `final_eval.py`; evaluation sets are never reduced.
+- `src/amr_maldi/synthetic.py` + `scripts/smoke_synthetic.py`: fake DRIAMS-A/B/C/D tree with known structure (resistance peaks, S. aureus peak at bin 138 = m/z ~2415, a year "batch" peak, a 2-bin m/z shift at B/C/D). The smoke script runs the real split scripts into a temporary folder and the M2/M4-dev runners with a tiny budget.
+**Decisions (and why):**
+- The statement (section 2, "Adapt to your hardware") allows smaller models, fewer epochs or a subset of the data if stated explicitly and applied to every compared method. The budget lives in the config, so it is saved in `run_info.json` and applies to all methods by construction.
+- Only training data are reduced; validation/test sets keep their size so metrics stay comparable.
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic smoke run (`python scripts/smoke_synthetic.py --out /tmp/smoke`): ~45 s, numbers meaningless.
+**Problems / open questions:**
+- If a budget is used for the poster, state it on the poster and in `docs/REPRODUCE.md`.
+**Files, branches and PRs touched:**
+- Branch `feat/compute-budget` (from `fix/patient-grouping-and-predictions`).
+**Concrete next step:**
+- M5 calibration/abstention on the saved predictions.
+
+---
+
+### 2026-12-06 · Javier · Session 13 · Milestone(s): M5 (RQ-d)
+**Session goal:** Code for calibration, recalibration and abstention, ready to run once the predictions exist.
+**What was done:**
+- `src/amr_maldi/calibration.py`: Platt, temperature and isotonic recalibrators; `crossfit_calibrate` (calibrator fitted on other patients only); reliability table with Clopper-Pearson CIs; calibration slope/intercept.
+- `src/amr_maldi/selective.py`: risk-coverage curve and AURC; asymmetric abstention policy (`fit_abstention_thresholds`: largest coverage such that false-susceptible and false-resistant rates among calls stay under their limits) and `apply_abstention` (coverage, patients with an early call, observed error rates).
+- `src/amr_maldi/trust.py` + `configs/m5_trust.yaml`: runner over saved predictions. CV: per outer fold, calibrators/thresholds fitted on half of the validation patients and applied to the other half; mean +- std over folds. Temporal dev: fitted on the in-time hold-out, applied unchanged to 2017 (out-of-time), patient bootstrap. Refuses predictions from test sets. Figures: reliability diagrams and risk-coverage curves.
+- `scripts/smoke_synthetic.py` now also runs M5.
+**Decisions (and why):**
+- Calibrators and thresholds are never fitted on the patients they are evaluated on (leakage otherwise).
+- Errors are asymmetric: a false "susceptible" call can mean ineffective therapy, so its limit is stricter (2-5%) than for false "resistant" (10-20%). Limits are in the config and can be changed by the team.
+- `metrics.py` is unchanged; calibration slope lives in `calibration.py`.
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic smoke run only.
+**Problems / open questions:**
+- The in-time hold-out is small (~130-235 spectra): isotonic may overfit there; Platt/temperature are the safer choice. Report all four.
+- Final-test calibration would need a calibrator fitted on development predictions of the final model; not implemented yet.
+**Files, branches and PRs touched:**
+- Branch `feat/m5-calibration-abstention` (from `feat/compute-budget`).
+**Concrete next step:**
+- With data: run baseline_tuned, m3_tuned, m4_temporal_dev, then `python -m amr_maldi.trust --config configs/m5_trust.yaml`.
+
+---
+
+### 2026-12-06 · Javier · Session 14 · Milestone(s): M4 (RQ-c, adaptation)
+**Session goal:** Second half of RQ-c: can simple domain adaptation or fine-tuning with a few target spectra recover the lost performance?
+**What was done:**
+- `src/amr_maldi/adaptation.py` + `configs/m4_adaptation.yaml`: adaptation curves (metric vs number of labelled target spectra) for five strategies applied identically to every model with fixed hyper-parameters: `source_only`, `align_means` (unsupervised mean alignment with unlabelled target spectra), `recalibrate` (Platt on k target spectra), `pooled` (retrain on source + k target spectra up-weighted x5, model-agnostic fine-tuning) and `target_only`. Per repeat, the target is split by patient into a fixed evaluation half and an ordered adaptation pool (nested sizes, both classes early). Mean +- std over repeats; figures per pair/target/model.
+- Two modes: `temporal` (development: source 2015-2016 pool of the M4 dev split, target 2017; no test data) and `hospital` (source A holdout_train, target B/C/D), gated with `--confirm-final-evaluation` like `final_eval.py`.
+**Decisions (and why):**
+- No re-tuning per size: same fixed hyper-parameters for every strategy and size (fair, cheap). The config values are placeholders to be replaced by the most frequently selected values from the tuned runs.
+- Hospital mode uses part of the frozen external test set for adaptation; the zero-shot `final_external` result stays the official B/C/D number, and adaptation numbers are reported on the remaining half only.
+- B/C/D have no patient id: every spectrum is its own group there.
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic smoke run only (the fake 2-bin m/z shift at B/C/D breaks the source model, and labelled target spectra recover it, as designed).
+**Problems / open questions:**
+- `recalibrate` is monotone, but if the source model ranks the target backwards, Platt can learn a negative slope and "flip" it, so its AUROC can change. Mention it if it happens.
+- Hospital mode needs Alfredo's go-ahead (frozen test data).
+**Files, branches and PRs touched:**
+- Branch `feat/m4-adaptation` (from `feat/m5-calibration-abstention`).
+**Concrete next step:**
+- With data: `python -m amr_maldi.adaptation --config configs/m4_adaptation.yaml` (temporal). Hospital mode only with the team's go-ahead.
+
+---
+
+### 2026-12-06 · Javier · Session 15 · Milestone(s): M6 (interpretability)
+**Session goal:** Code for >= 2 complementary, validated interpretability analyses, runnable as soon as the data are available.
+**What was done:**
+- `src/amr_maldi/interpret.py`: L1-LR coefficients; LightGBM TreeSHAP via `booster_.predict(pred_contrib=True)` (same algorithm as `shap`, no extra dependency); top-k overlap with m/z tolerance; patient-level label permutation; univariate check of a known peak; m/z shift of spectra; performance and local-explanation stability under shifts; shortcut probe (patient-grouped CV AUROC for year/site).
+- `src/amr_maldi/interpret_run.py` + `configs/m6_interpret.yaml`: per pair and stored CV fold, importance maps with real and permuted labels (sanity check), agreement across folds and between LR and LightGBM, rank of the m/z 2415 bins (S. aureus = positive case, E. coli / K. pneumoniae = negative controls), AUROC of every model on validation spectra shifted by -18..+18 Da, and the year shortcut on the temporal development frame. Hospital shortcut (A vs B/C/D) is gated (`--site-shortcut --confirm-final-evaluation`; reads external spectra, never their labels).
+- `budget.n_iter` is now ignored for configs without a `tuning` section (fixed-parameter runners).
+- Smoke script runs every runner (M2, M4-dev, M5, M4 adaptation, M6) on synthetic data (~3.5 min).
+**Decisions (and why):**
+- Shortcut probes: LightGBM and LR. On synthetic data a strongly regularised standardised LR missed an obvious year peak (AUROC 0.50) that LightGBM found (1.00): a weak probe gives false reassurance, so the conclusion should follow the strongest probe.
+- Sanity check uses permutation at patient level (keeps the patient structure).
+- Explanation stability: cosine between a spectrum's SHAP vector and that of its shifted copy shifted back; ~1 means the explanation follows the peaks, ~0 means it is tied to fixed bins (LightGBM on synthetic data: 0).
+**Results / numbers (with config and seed):**
+- None with real data. Synthetic: both methods rank the planted m/z 2415 bin first for S. aureus (permuted labels: rank ~170-580); permuted-label models have AUROC ~0.5; LR and LightGBM collapse under a 2-bin shift while PIKE-GP is unaffected (as designed in the fake data).
+**Problems / open questions:**
+- Fixed hyper-parameters in `m6_interpret.yaml` and `m4_adaptation.yaml` are placeholders: replace them with the most frequently selected tuned values before the final runs.
+**Files, branches and PRs touched:**
+- Branch `feat/m6-interpretability` (from `feat/m4-adaptation`).
+**Concrete next step:**
+- With DRIAMS: see "Exact next step" in MILESTONES.md for the full order of commands.
+
+---
+
+### 2026-12-06 · Alfredo · Session 16 · Milestone(s): M1 (splits regenerated with patient-base grouping)
+**Session goal:** Merge the stacked PRs #1-#7, review Javier's fixes (Sessions 11-15), measure the patient-base assumption on the real id tables, and regenerate the frozen splits with the new grouping.
+**What was done:**
+- PRs #1-#7 merged into `main` in order with merge commits (each retargeted to `main`, CI rerun and green before merging). Authorised explicitly by Alfredo.
+- Reviewed the diff `feat/m4-generalisation..feat/m6-interpretability` (splits, labels, run/tuning/evaluation/generalisation/final_eval, budget, trust/adaptation/interpret_run gating). No blocking error found; notes below.
+- Measured `patient_no` on `DRIAMS-A/id/{2015..2018}/*_strat.csv` (111,257 rows).
+- `make check` equivalent (`ruff check .`, `ruff format --check .`, `pytest -q`; `make` is not installed on this Windows machine) with `MLSALUD_DATA_DIR=D:\DRIAMS`, `OMP_NUM_THREADS=1` before regenerating: 226 passed, 3 xfailed.
+- `python scripts/generate_splits.py` (seed 42) on branch `fix/regenerate-splits-patient-base` (from `feat/m6-interpretability`). Only the 45 A-split files changed; `external/` untouched (`generate_external_splits.py` not run, as agreed; the external test sets do not depend on the A grouping). `data/README.md` updated with exact counts.
+**Decisions (and why):**
+- Regenerate now: Alfredo agreed and Javier's code was ready; the measurements below support the patient-base grouping.
+- Resistant counts of the test partitions are not reported: their CSVs carry no labels and reading labels from the id tables for test codes would be looking at the test set.
+**Results / numbers (with config and seed):**
+- id tables: 0 NaN `patient_no`; 27,604 rows (25%) are `nan_{year}_{species}` (no patient number), but **none of them is in the three labelled pairs**. 0 rows whose year in `patient_no` differs from the file year; 0 rows whose species in `patient_no` differs from the species column. Bases are integers 1-37,325 without leading zeros.
+- Bases in more than one year: 2,858 / 20,871 overall (13.7%); S. aureus 155 (6.4% of bases, 19.9% of spectra), E. coli 159 (6.1%, 15.6%), K. pneumoniae 88 (6.0%, 18.7%). Most overlaps are between adjacent years (S. aureus 2016-2017: 86, 2017-2018: 73).
+- Same base with different species: 8,787 bases (42%); 8,864 (year, base) pairs have more than one species in the same year. Plausible (one patient, several isolates), and irrelevant for single-pair models because grouping is applied within one pair.
+- Plausibility of "same base = same patient": among labelled bases seen in consecutive years, the resistance label agrees in 94.6% / 89.0% / 94.8% (S. aureus / E. coli / K. pneumoniae) vs 57.2% / 53.4% / 57.6% under a shuffled null; P(R later | R earlier) = 0.89 / 0.87 / 0.90 vs prevalence 0.20 / 0.20 / 0.12. Strong evidence that most cross-year bases are the same patient (or strain). Because bases live in a bounded range (1-37,325), a minority of chance collisions cannot be ruled out; grouping them only costs a little randomness.
+- New splits (spectra / patients / resistant): S. aureus holdout_train 3011 / 1355 / 572, temporal_train 2275 / 1107 / 475, holdout_test 779 / 338, temporal_test 1204 / 586; E. coli 3941 / 1836 / 860, 3366 / 1585 / 742, 1020 / 459, 1386 / 710; K. pneumoniae 2320 / 1058 / 365, 1929 / 916 / 297, 540 / 265, 775 / 407. CV validation folds: 602-603 / 786-791 / 463-465 spectra, prevalence within +-0.002 across folds.
+- Versus the old splits, temporal_train lost 311 / 209 / 156 spectra (S. aureus / E. coli / K. pneumoniae): patients who come back in 2018 are now dropped from training.
+- sha256 of metadata.json: S. aureus `d85746ccff1a766635041c4842265e19f37c8431493c3688f517c12c4cf92cf4`, E. coli `47ca4452ff59c049ff701a76b0fc37fa05c04db27681db58da08705b84a07a6f`, K. pneumoniae `5f1d8a9e6423335df6b72da22f9788e348e4860d3d04d90aed4c254e22d22dbd`.
+- After regeneration `tests/test_splits_real.py::test_zero_patient_base_overlap` passes for the three pairs (was xfail).
+**Problems / open questions:**
+- `patient_base` falls back to the raw string when there is no number, so all `nan_{year}_{species}` rows of a species-year would become one big group. No effect on the three pairs (0 such rows) but it matters for any new pair or multi-task (M7): those rows should be dropped or treated as one group per spectrum.
+- Every result in Sessions 7-10 (and anything in `results/`) used the old splits; M2/M3/M4-dev must be rerun before comparing.
+- `stratified_group_holdout` assigns a group by `round(mean label)`; a group with exactly 50% R rounds to S (banker's rounding). Minor, pre-existing.
+**Files, branches and PRs touched:**
+- `main` (merges of PRs #1-#7). Branch `fix/regenerate-splits-patient-base`: `data/splits/*/` (45 files), `data/README.md`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- Rerun the development chain on the new splits (`scripts/run_dev_chain.ps1`): baseline_tuned, m3_tuned, m4_temporal_dev, trust, adaptation (temporal), interpret_run.
+
+---
+
+### 2026-12-07 · Alfredo · Session 18 · Milestone(s): M4 (adaptation fix)
+**Session goal:** Fix the crash of `amr_maldi.adaptation --mode temporal` seen in the dev chain (Session 17, branch `exp/dev-runs-2026-12-06`) and rerun that step.
+**What was done:**
+- Diagnosis: the chain failed at S. aureus -> 2017 / `mlp`, strategy `target_only`, size 10 with `ValueError: The test_size = 1 should be greater or equal to the number of classes = 2`. `configs/m4_adaptation.yaml` sets `mlp: {early_stopping: true}`; sklearn then holds out ceil(0.1 * n) = 1 sample with a stratified split, which is impossible with 10 labelled spectra.
+- New `adaptation.fit_params`: for the MLP only, turns `early_stopping` off for a single fit when that stratified validation split cannot be drawn (fewer validation or training samples than classes, or a class with fewer than 2 samples). Every other parameter and every other model is unchanged; the config is not edited. Each fit where it happens prints a line to the log.
+- Tests: `test_fit_params_turns_off_mlp_early_stopping_only_when_split_impossible` and the regression `test_mlp_target_only_with_ten_labelled_spectra_does_not_crash` (fails with the old code with the same error). Full suite: 231 passed.
+**Decisions (and why):**
+- Turn early stopping off only where it cannot run, instead of skipping the MLP at small sizes: keeps the MLP curve complete and comparable with the other models, and changes nothing where the original setting works (in practice only `target_only` at size 10 is affected; `pooled` always includes the source set).
+**Results / numbers (with config and seed):**
+- Rerun of `python -m amr_maldi.adaptation --config configs/m4_adaptation.yaml --mode temporal` (seed 42, development only: train 2015-2016, adapt/evaluate on 2017) launched on this branch; its summary is committed on `exp/dev-runs-2026-12-06`.
+**Problems / open questions:**
+- At size 10 the MLP `target_only` point is fitted without early stopping (max_iter 200), so it is not strictly the same procedure as at larger sizes; flag it on the plot.
+- Fixed hyper-parameters in `m4_adaptation.yaml` are still placeholders (TODO team).
+**Files, branches and PRs touched:**
+- Branch `fix/adaptation-mlp-small-n` (from `fix/regenerate-splits-patient-base`): `src/amr_maldi/adaptation.py`, `tests/test_m4_adaptation.py`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
+**Concrete next step:**
+- Review the adaptation curves on `exp/dev-runs-2026-12-06`; replace the placeholder hyper-parameters; open PRs for Javier's stacked branches and this fix.
+
+---
+
+### 2026-12-07 · Alfredo · Session 19 · Milestone(s): M4-M6 (team decisions before the final evaluation)
+**Session goal:** Record the decisions Alfredo communicated on 2026-12-07 (stated as agreed with Javier) before integrating the development code and before the final evaluation.
+**What was done:**
+- Decisions recorded below. They are part of the pre-registration of the final evaluation; the frozen commit and configs are added in a later entry, before launching it.
+**Decisions (and why):**
+- **Integration as one PR:** Alfredo asked for `feat/m6-interpretability` + `fix/regenerate-splits-patient-base` + `fix/adaptation-mlp-small-n` in a single PR to `main`, instead of a dedicated PR for the `splits.py` change (the change and the split regeneration were already reviewed in Sessions 11 and 16).
+- **Final evaluation:** one single run with `--confirm-final-evaluation` on 2018 and on B, C and D, only after the temporal-shortcut check (Session 20 or later) does not invalidate M4.
+- **Abstention (M5):** the threshold is chosen with the full CV on development data, and the real error obtained is reported even if it misses the target.
+- **S. aureus at site D:** use cefoxitin as a proxy for oxacillin and explain it; if there are not enough data, mark the cell as "not available".
+- **INTRINSIC_RESISTANCE:** review it against EUCAST for the three pairs, complete and document it.
+- **Hyper-parameters for fixed-parameter runs:** temporal ones only from fits on 2015-2016 or `temporal_train`; hospital and M6 ones from the CV on `holdout_train`. Rule: the configuration with the best mean inner AUPRC.
+- **Not changed, documented as limitations:** `patient_base` turns `nan_{year}_{species}` patient numbers into one group per species-year (0 such rows in the three pairs); `stratified_group_holdout` assigns a group with exactly 50% resistant spectra to S (rounding).
+**Results / numbers (with config and seed):**
+- None (decisions only).
+**Problems / open questions:**
+- The review flagged that `adaptation --mode hospital` and `interpret_run --site-shortcut` read the frozen external test sets outside `scripts/final_evaluation.py` (both gated). Whether they are part of the final run is not yet an explicit team decision; until it is, they are not run.
+**Files, branches and PRs touched:**
+- `docs/BITACORA.md` on `fix/adaptation-mlp-small-n`.
+**Concrete next step:**
+- Merge the integration PR; run `scripts/weis_comparison.py`; split the adaptation configs and fix the hyper-parameters.

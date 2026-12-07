@@ -4,12 +4,14 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## Current state (update at the end of every session)
 
-- **Last completed milestone:** M0 (except branch protection and team names); M1 complete pending PR merges (PR #1, PR #2, both CI green); M2 baselines and M3 methods done pending review (#5, #6)
-- **In progress:** stacked PRs: evaluation pipeline (#3), external test sets (#4), equal-effort tuning (#5), M3 methods (#6), M4 temporal development + gated final evaluation (branch `feat/m4-generalisation`); retarget to `main` once M1 is merged
-- **Exact next step:** (1) team reviews/merges PR #1 -> #2 -> #3 -> #4 -> #5 -> #6 -> M4 PR; (2) settle the pending decisions below; (3) only with Alfredo's explicit go-ahead: `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation` and `--mode external`; (4) M5 calibration/abstention on CV predictions; (5) compare with Weis et al. 2022. Evaluating on the temporal 2018 test or on DRIAMS-B/C/D requires Alfredo's explicit go-ahead. Tuned baselines: `python -m amr_maldi.run --config configs/baseline_tuned.yaml` (outputs in `results/baseline_tuned/`).
+- **Last completed milestone:** M0 (except branch protection and team names); M1 complete and merged (PRs #1-#7 merged into `main` on 2026-12-06); splits regenerated with numeric-patient-base grouping on branch `fix/regenerate-splits-patient-base` (logbook Session 16)
+- **In progress:** rerunning the development chain on the regenerated splits (`scripts/run_dev_chain.ps1`); Javier's stacked branches (`fix/patient-grouping-and-predictions` -> ... -> `feat/m6-interpretability`) need PRs to `main`; `amr_maldi.adaptation` MLP crash at size 10 fixed on `fix/adaptation-mlp-small-n` (Session 18)
+- **Exact next step:** (1) rerun development experiments on the new splits: `python -m amr_maldi.run --config configs/baseline_tuned.yaml`, `python -m amr_maldi.run --config configs/m3_tuned.yaml`, `python -m amr_maldi.generalisation --config configs/m4_temporal_dev.yaml`; (2) `python -m amr_maldi.trust --config configs/m5_trust.yaml`, `python -m amr_maldi.adaptation --config configs/m4_adaptation.yaml` (temporal), `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml` (fixed hyper-parameters still placeholders, TODO team); (3) `python scripts/weis_comparison.py ...`; (4) only with Alfredo's explicit go-ahead (frozen test data): `scripts/final_evaluation.py --mode temporal/external --confirm-final-evaluation`, `adaptation --mode hospital --confirm-final-evaluation`, `interpret_run --site-shortcut --confirm-final-evaluation`. If compute is short, add the same `budget:` block to every config and say so on the poster.
+- **New code (2026-12-06, branches `feat/compute-budget` -> `feat/m5-calibration-abstention` -> `feat/m4-adaptation` -> `feat/m6-interpretability`, stacked on `fix/patient-grouping-and-predictions`, not yet run on data):** reduced-compute option and synthetic smoke data; M5 calibration/abstention; M4 adaptation curves; M6 interpretability (SHAP, L1-LR, m/z 2415, shifts, permuted labels, shortcuts). Fixed hyper-parameters in `m4_adaptation.yaml` / `m6_interpret.yaml` are placeholders until the tuned runs exist.
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
-- **Blockers / pending decisions:** team must review INTRINSIC_RESISTANCE list in `labels.py`; team must decide on grouping by numeric patient base across years (if splits are regenerated, M2 numbers must be rerun); S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable — currently none available either).
-- **Last updated:** 2026-12-01 · Alfredo
+- **Fixes on branch `fix/patient-grouping-and-predictions` (2026-12-06):** splits group by numeric patient base across years + seeded StratifiedGroupKFold; INTRINSIC_RESISTANCE corrected; per-sample predictions saved by every runner; Weis 2022 comparison script. Splits regenerated (Session 16); **all results before 2026-12-06 used the old splits and must be rerun.**
+- **Blockers / pending decisions:** `patient_base` turns `nan_{year}_{species}` patient numbers into one group per species-year (no effect on the 3 pairs; fix before adding pairs or multi-task); S. aureus/Oxacillin has no labels at DRIAMS-D (decide whether a proxy such as cefoxitin screen is acceptable).
+- **Last updated:** 2026-12-07 · Alfredo
 
 ---
 
@@ -31,7 +33,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## M2 · Evaluation pipeline and reproduced baseline
 - [x] Shared evaluation (AUROC, AUPRC, sens@spec, ECE, Brier, mean +- std) — `evaluation.py` + `run.py`, CV folds inside holdout_train only
 - [x] LR, LightGBM and MLP on binned spectra for the 3 pairs, with equal-effort nested tuning (`configs/baseline_tuned.yaml`, 8 random configurations per method, selection by inner AUPRC). LightGBM best: AUROC 0.865 / 0.875 / 0.795 (S. aureus / E. coli / K. pneumoniae)
-- [ ] Comparison with Weis 2022; if not reproducible, a documented explanation
+- [ ] Comparison with Weis 2022; if not reproducible, a documented explanation — script ready (`scripts/weis_comparison.py`, reference in `configs/weis2022_reference.yaml`), to run after the rerun
 **Done when:** a `results/baseline_tuned/` table regenerates with a single command (`python -m amr_maldi.run --config configs/baseline_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M3 · Additional methods (>=2)

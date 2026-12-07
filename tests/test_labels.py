@@ -145,7 +145,7 @@ def test_apply_labels_missing_drug_column():
 def test_apply_labels_intrinsic_excluded():
     df = pd.DataFrame(
         {
-            "species": ["Escherichia coli"] * 3,
+            "species": ["Klebsiella pneumoniae"] * 3,
             "Ampicillin-Amoxicillin": ["R", "S", "I"],
         }
     )
@@ -153,7 +153,7 @@ def test_apply_labels_intrinsic_excluded():
         df,
         "species",
         "Ampicillin-Amoxicillin",
-        "Escherichia coli",
+        "Klebsiella pneumoniae",
         exclude_intrinsic=True,
     )
     assert all(pd.isna(v) for v in result)
@@ -162,7 +162,7 @@ def test_apply_labels_intrinsic_excluded():
 def test_apply_labels_intrinsic_not_excluded_when_flag_false():
     df = pd.DataFrame(
         {
-            "species": ["Escherichia coli"] * 2,
+            "species": ["Klebsiella pneumoniae"] * 2,
             "Ampicillin-Amoxicillin": ["R", "S"],
         }
     )
@@ -170,8 +170,35 @@ def test_apply_labels_intrinsic_not_excluded_when_flag_false():
         df,
         "species",
         "Ampicillin-Amoxicillin",
-        "Escherichia coli",
+        "Klebsiella pneumoniae",
         exclude_intrinsic=False,
     )
     assert float(result.iloc[0]) == pytest.approx(1.0)
     assert float(result.iloc[1]) == pytest.approx(0.0)
+
+
+def test_ecoli_ampicillin_is_not_intrinsic():
+    """Regression: E. coli / ampicillin was wrongly listed as intrinsic resistance."""
+    from amr_maldi.labels import INTRINSIC_RESISTANCE
+
+    assert ("Escherichia coli", "Ampicillin-Amoxicillin") not in INTRINSIC_RESISTANCE
+    df = pd.DataFrame({"species": ["Escherichia coli"] * 2, "Ampicillin-Amoxicillin": ["R", "S"]})
+    result = apply_labels(df, "species", "Ampicillin-Amoxicillin", "Escherichia coli")
+    assert list(result) == [1.0, 0.0]
+
+
+def test_kpneumoniae_ampicillin_is_intrinsic():
+    from amr_maldi.labels import INTRINSIC_RESISTANCE
+
+    assert ("Klebsiella pneumoniae", "Ampicillin-Amoxicillin") in INTRINSIC_RESISTANCE
+
+
+def test_project_pairs_are_not_intrinsic():
+    from amr_maldi.labels import INTRINSIC_RESISTANCE
+
+    for pair in [
+        ("Staphylococcus aureus", "Oxacillin"),
+        ("Escherichia coli", "Ceftriaxone"),
+        ("Klebsiella pneumoniae", "Ceftriaxone"),
+    ]:
+        assert pair not in INTRINSIC_RESISTANCE

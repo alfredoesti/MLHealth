@@ -1,613 +1,603 @@
 code,group,year,label
-4790f1d2-8892-43ea-bea9-65c7515f567a,28793_2015_Staphylococcus aureus,2015,0.0
-54c2ede0-cd57-4a3d-b9eb-6ffe90c186a6,8477_2015_Staphylococcus aureus,2015,1.0
-6d6f4606-e762-4c91-bcd6-264efb3a536b,706_2015_Staphylococcus aureus,2015,0.0
-d3d7352e-e3b4-4bca-ba93-5f262d184641,706_2015_Staphylococcus aureus,2015,0.0
-daddd636-1c0e-4039-81b5-807fc4f73f60,706_2015_Staphylococcus aureus,2015,0.0
-ee38703c-83a0-48ea-88c6-a12f183b858a,14844_2015_Staphylococcus aureus,2015,0.0
-000a2090-67fb-4556-8d34-3b758508be98,16267_2016_Staphylococcus aureus,2016,0.0
-016a1cd1-4e65-4824-829d-997064f124bd,15839_2016_Staphylococcus aureus,2016,0.0
-017e030d-b368-4939-9736-f72b8ac15843,28552_2016_Staphylococcus aureus,2016,0.0
-05981d73-231f-48eb-bc65-49b69037cd78,12414_2016_Staphylococcus aureus,2016,0.0
-06c09947-ac59-4547-9603-14b23860bb0c,28552_2016_Staphylococcus aureus,2016,0.0
-0793f1d4-f464-4e51-8c7e-a60d8166cf3f,12414_2016_Staphylococcus aureus,2016,0.0
-0a053018-efb4-4413-9baf-9b1e80b1899f,2049_2016_Staphylococcus aureus,2016,0.0
-0b249599-a31d-4455-b003-928796183372,26556_2016_Staphylococcus aureus,2016,0.0
-0d8c1c6b-4700-4824-a7aa-381d2c900752,21638_2016_Staphylococcus aureus,2016,0.0
-0e470a5b-8ac3-4037-b073-384b10f560f2,16174_2016_Staphylococcus aureus,2016,1.0
-1383f277-7102-4998-a6ee-66ee9684c18f,2049_2016_Staphylococcus aureus,2016,0.0
-19811a1d-e2f0-4ca8-99ca-c170e84e6db7,17781_2016_Staphylococcus aureus,2016,0.0
-19f3c311-5440-403e-bba7-c32b3704a946,3025_2016_Staphylococcus aureus,2016,0.0
-1a363221-322e-4781-a41e-d5670ebeb075,21638_2016_Staphylococcus aureus,2016,0.0
-1b49d565-c948-4fea-88ce-c542a1ebc43c,17136_2016_Staphylococcus aureus,2016,0.0
-1d4ed622-8032-401e-9690-c5fdc4af9fc5,12608_2016_Staphylococcus aureus,2016,0.0
-1f15b2d6-2bac-47e1-a8e7-0931603e3656,17136_2016_Staphylococcus aureus,2016,0.0
-2121243a-fd39-4d1d-952d-f1d628f53857,28552_2016_Staphylococcus aureus,2016,0.0
-2167ab71-fc63-4973-a4a1-f2b2f66b30f0,1888_2016_Staphylococcus aureus,2016,1.0
-221930a9-3930-436a-9d4e-d261343aa5c3,17136_2016_Staphylococcus aureus,2016,0.0
-22c71794-b617-43ea-a135-df907f6d2231,29355_2016_Staphylococcus aureus,2016,0.0
-23c752fb-731e-47cd-9874-8181829befc0,11329_2016_Staphylococcus aureus,2016,0.0
-24c6888a-2394-480f-97f2-ee30f3c0e67a,20562_2016_Staphylococcus aureus,2016,0.0
-24ecf258-39ec-462b-855d-24616bb928c3,12608_2016_Staphylococcus aureus,2016,0.0
-2543c85c-5a9b-4be3-af8e-3f9790943f38,31369_2016_Staphylococcus aureus,2016,0.0
-25e2366d-941d-4564-998d-139967a10ae2,8993_2016_Staphylococcus aureus,2016,0.0
-28e896a9-b4d5-406f-84fb-9e506df2da97,24782_2016_Staphylococcus aureus,2016,0.0
-2b4f242b-5ec9-4d79-a826-cb53288180cf,17136_2016_Staphylococcus aureus,2016,0.0
-2cd35962-81d3-4fd5-b631-9c4d03c50f97,10955_2016_Staphylococcus aureus,2016,0.0
-2f3fc4b2-ea3e-4f2c-8fde-5916c2b00f06,32574_2016_Staphylococcus aureus,2016,0.0
-3153b568-daa8-4207-a764-a0520a4e82b6,12608_2016_Staphylococcus aureus,2016,0.0
-31f05244-ed9d-49a0-b661-1951ae8a0aed,15979_2016_Staphylococcus aureus,2016,0.0
-326930f2-56bd-4cd3-afc8-a80f88d32a33,32574_2016_Staphylococcus aureus,2016,0.0
-336f19c8-07bf-4cee-b908-540f8b39ade9,12608_2016_Staphylococcus aureus,2016,0.0
-3725934e-655a-46c0-90e6-102bff258222,18717_2016_Staphylococcus aureus,2016,0.0
-38b5babb-846b-4e04-b8f5-3759edca8660,18717_2016_Staphylococcus aureus,2016,0.0
-38e59cbd-f727-4dcb-a665-b0342fe3095a,17136_2016_Staphylococcus aureus,2016,0.0
-3996550a-fa41-42ff-ad03-59520a545427,147_2016_Staphylococcus aureus,2016,0.0
-3bd6e77e-874e-41fa-87ae-f3069b8c89e4,21683_2016_Staphylococcus aureus,2016,0.0
-3e0093d7-6ada-4a0e-8a3e-0072e1d4d1b0,32574_2016_Staphylococcus aureus,2016,0.0
-3ef13bb3-214d-4428-93c0-4c9346a29a0f,18721_2016_Staphylococcus aureus,2016,0.0
-4052287a-c33b-415d-81cb-c8c032260016,32574_2016_Staphylococcus aureus,2016,0.0
-41499e8c-c567-428c-8393-a2b837eb622e,1312_2016_Staphylococcus aureus,2016,0.0
-41d94d04-f29c-4a02-9565-a49477346e6f,1455_2016_Staphylococcus aureus,2016,1.0
-44ef69dd-67cf-408b-9b7c-732c30ec5584,3025_2016_Staphylococcus aureus,2016,0.0
-45a744a4-5b13-40c1-8e34-3a466d7ad305,1312_2016_Staphylococcus aureus,2016,0.0
-45b3dcfb-fbb9-4871-b2c5-94e63f4cc611,12852_2016_Staphylococcus aureus,2016,0.0
-4823ffcb-af0b-4e44-8e98-dfd38f91295d,16048_2016_Staphylococcus aureus,2016,0.0
-4a22f421-33c9-4426-9ce3-ad8d8aa28323,15326_2016_Staphylococcus aureus,2016,0.0
-4aa19560-03de-4f6c-b0fe-90c3e1b4c8ce,31994_2016_Staphylococcus aureus,2016,0.0
-4b791c49-e7cf-4361-b85b-2e94d928b3e4,16087_2016_Staphylococcus aureus,2016,1.0
-4bf8e5e1-d5e4-4639-804d-b21efe9eb291,16162_2016_Staphylococcus aureus,2016,1.0
-4c6c7e95-5328-401a-bb1f-05d36a3a1ff4,14949_2016_Staphylococcus aureus,2016,0.0
-4c78d4c1-ea0c-477b-9374-43c1e07479f8,12317_2016_Staphylococcus aureus,2016,0.0
-52ec60c1-b17b-47d5-b1bb-35c564de6e00,11708_2016_Staphylococcus aureus,2016,0.0
-53d9ac7b-8ee3-4e47-8d0b-2dfee67cf4cb,20268_2016_Staphylococcus aureus,2016,0.0
-54097257-05bd-4328-92e3-3bdb579140eb,21683_2016_Staphylococcus aureus,2016,0.0
-547ac30c-33c8-4d41-99e8-c428c905ff87,18717_2016_Staphylococcus aureus,2016,0.0
-574960cf-5c9b-40f9-8491-db96e99f13f3,923_2016_Staphylococcus aureus,2016,0.0
-57a49fd8-a6af-4bb5-8099-4cfb6f24364f,14435_2016_Staphylococcus aureus,2016,0.0
-58aee473-ab8a-47a6-af0c-f2d17913bf69,12167_2016_Staphylococcus aureus,2016,1.0
-5a086e8b-027d-4b6a-86bf-5c916a22af49,21683_2016_Staphylococcus aureus,2016,0.0
-5a4378a6-f72a-4620-aa76-d2b452f2d7f8,2049_2016_Staphylococcus aureus,2016,0.0
-5e97afac-497a-475d-9363-60ee4bb84b8a,22824_2016_Staphylococcus aureus,2016,0.0
-606c4097-114f-4e58-a20a-716cc9b0dd4b,149_2016_Staphylococcus aureus,2016,1.0
-626ab023-1dad-4c41-b9a9-ca03ebe43f0f,32204_2016_Staphylococcus aureus,2016,0.0
-62f13913-34d9-4d08-b37e-9e26c28b3210,12852_2016_Staphylococcus aureus,2016,0.0
-6858b6b9-ec98-4631-9515-506a860d1285,8993_2016_Staphylococcus aureus,2016,0.0
-6efa960a-ce8f-483e-91c6-dda367880080,14949_2016_Staphylococcus aureus,2016,0.0
-71474df7-cd3e-48f6-b44e-5a26d1f32e47,10976_2016_Staphylococcus aureus,2016,1.0
-73a9911f-508d-4733-80d9-a67b262c69da,24782_2016_Staphylococcus aureus,2016,0.0
-73b549cd-f1c5-4cff-9d0d-14e2b04a1f63,14089_2016_Staphylococcus aureus,2016,1.0
-743c3b68-67e5-4e2f-9de1-94493e48fc69,17136_2016_Staphylococcus aureus,2016,0.0
-74ef5248-2a5b-4e11-ae04-9c8d3fe91760,16043_2016_Staphylococcus aureus,2016,1.0
-75118564-65e1-44c5-9cbe-5a021f8a56d4,12414_2016_Staphylococcus aureus,2016,0.0
-766e17f7-7313-4c23-b375-3a76d947d249,8113_2016_Staphylococcus aureus,2016,0.0
-768dc897-feea-4628-b4ae-50a7160e8a00,9584_2016_Staphylococcus aureus,2016,0.0
-76baa039-338a-4633-b28e-f20b6a8ef8f2,18717_2016_Staphylococcus aureus,2016,0.0
-794113f6-3523-4758-936c-c77fc955a547,147_2016_Staphylococcus aureus,2016,0.0
-79b8d38e-3047-4401-a799-6e1086fde4f8,16075_2016_Staphylococcus aureus,2016,1.0
-79bc28ab-d852-49a3-822b-d7a46f22dd9b,9584_2016_Staphylococcus aureus,2016,0.0
-7a37d7f1-d4b6-4ef3-a30a-e9386d67a956,15979_2016_Staphylococcus aureus,2016,0.0
-7cc4d6b2-7798-4cbd-a7c7-95501f89f7f4,12317_2016_Staphylococcus aureus,2016,0.0
-7dfa2d53-2829-4dcd-ad08-c6611f1d1536,923_2016_Staphylococcus aureus,2016,0.0
-7f781843-f57f-41ef-af16-904d147e4c32,28552_2016_Staphylococcus aureus,2016,0.0
-80578d7b-6716-4fa2-b05a-eb44651d8379,16048_2016_Staphylococcus aureus,2016,0.0
-8179525b-caa0-4e7e-8f9e-06f67d482ba8,12414_2016_Staphylococcus aureus,2016,0.0
-83ba20f8-8dc6-498f-bd34-daf1caaa232d,28552_2016_Staphylococcus aureus,2016,0.0
-85748b58-20a8-4c3d-b74f-1b1c7d482d26,16075_2016_Staphylococcus aureus,2016,1.0
-8687242b-bec8-4574-8dcb-f18f74cb940f,12608_2016_Staphylococcus aureus,2016,0.0
-868e8a28-f38f-452d-909b-a8d5c769cdf3,24413_2016_Staphylococcus aureus,2016,0.0
-86c0d8a9-ef7d-4361-9d06-3ba3855e8916,12608_2016_Staphylococcus aureus,2016,0.0
-8703a3d6-bb68-4a1a-92cd-a3b753898d71,9127_2016_Staphylococcus aureus,2016,0.0
-88d2b089-b3ac-4857-bdae-62d853d82a4b,14435_2016_Staphylococcus aureus,2016,0.0
-8e25eca3-4173-4aca-982e-0d33975dfbc9,24413_2016_Staphylococcus aureus,2016,0.0
-8eae6d74-5759-4aa6-8c52-792cf7fb5a30,24782_2016_Staphylococcus aureus,2016,0.0
-8f193e3a-99bf-4071-8e8f-5cba31cf6858,18654_2016_Staphylococcus aureus,2016,0.0
-8f91a162-503e-4785-b611-0a13d80f7603,3133_2016_Staphylococcus aureus,2016,1.0
-939dc82e-2af1-48b9-83f2-a9c5c41cca0a,11708_2016_Staphylococcus aureus,2016,0.0
-93f1beb5-8801-4d21-8df5-5e49483ae2ba,31369_2016_Staphylococcus aureus,2016,0.0
-9637e241-cf47-4de2-b7cf-9cea6760b284,18721_2016_Staphylococcus aureus,2016,0.0
-9646e339-c8c1-44db-8f97-40eb9f4c3b8c,25789_2016_Staphylococcus aureus,2016,0.0
-967b5136-a1ce-431a-8a3d-73a08e455d31,12608_2016_Staphylococcus aureus,2016,0.0
-98bb28ab-55e1-4f16-b7ba-c9624ec4043b,11708_2016_Staphylococcus aureus,2016,0.0
-9c798505-a96e-4edc-b5d1-c1f1d85cc266,18721_2016_Staphylococcus aureus,2016,0.0
-9d24e131-7b99-49e7-a281-cf5fa377938f,3025_2016_Staphylococcus aureus,2016,0.0
-9f95d9b7-0a02-4a80-9b4c-b36ed874747a,14052_2016_Staphylococcus aureus,2016,0.0
-a1951ca2-ecd0-4d7f-8cee-56487c7b0bbf,11282_2016_Staphylococcus aureus,2016,0.0
-a35f3163-5c40-488d-8e03-0186764ca6b8,25789_2016_Staphylococcus aureus,2016,0.0
-a6fd5fcd-297a-411a-88eb-0f4665d20f27,16174_2016_Staphylococcus aureus,2016,1.0
-a8c0aba7-feba-4553-b88d-69e283e2a588,14704_2016_Staphylococcus aureus,2016,0.0
-a95c74b2-c65f-41bf-9750-10b790f2314d,24059_2016_Staphylococcus aureus,2016,0.0
-ad909fb5-8c28-4812-b6b9-0f495a088a8b,27097_2016_Staphylococcus aureus,2016,1.0
-ad9cca7b-8922-4b03-96ca-01b959bb99ca,28698_2016_Staphylococcus aureus,2016,0.0
-adf57a98-3017-4efa-b71e-8e7c8dd9e28a,32659_2016_Staphylococcus aureus,2016,1.0
-ae95e792-42df-4a4f-8a28-aa0cbf200e88,7068_2016_Staphylococcus aureus,2016,0.0
-b0983af5-7694-4626-ab97-39624c49f83a,1079_2016_Staphylococcus aureus,2016,0.0
-b50ffb7f-66c8-48dc-a01c-f89e3e68ebfe,1799_2016_Staphylococcus aureus,2016,1.0
-baa75690-aa51-4a6c-b6c3-7ecc0eb69455,13362_2016_Staphylococcus aureus,2016,0.0
-bb2b333b-5f5e-4679-a7e5-c5c7950cc7a0,13572_2016_Staphylococcus aureus,2016,1.0
-bcff6032-760e-484f-b356-74a621bd8691,33063_2016_Staphylococcus aureus,2016,0.0
-bdb05e87-5bdd-41f0-b793-29171a93eb5b,12414_2016_Staphylococcus aureus,2016,0.0
-c00edd49-6f47-42ba-aa8d-d56de8ebd6b2,3112_2016_Staphylococcus aureus,2016,1.0
-c1bbbcf8-9e57-4eae-9db9-fc0258fc134b,3025_2016_Staphylococcus aureus,2016,0.0
-c1e5d453-bdbc-44ae-9755-a5e2369a1696,28552_2016_Staphylococcus aureus,2016,0.0
-c310c712-0317-49c8-b4af-51c2feb9fd08,3025_2016_Staphylococcus aureus,2016,0.0
-c31a0349-5215-418f-ba12-b791800703f1,29355_2016_Staphylococcus aureus,2016,0.0
-c7711895-de7b-485a-a89f-9d077580c65f,10976_2016_Staphylococcus aureus,2016,1.0
-ca1e94ce-d6ab-4ec4-9e84-6c2e4ce8742e,24059_2016_Staphylococcus aureus,2016,0.0
-cadc6181-40c3-4d4c-a57f-eb408e02d209,33095_2016_Staphylococcus aureus,2016,0.0
-cb35da7b-25b8-4515-b323-b68190070990,18721_2016_Staphylococcus aureus,2016,0.0
-cc4c234c-7521-4c10-a3fb-ba80f8c988e6,29355_2016_Staphylococcus aureus,2016,0.0
-cdf1c512-2d25-4c52-8c63-bbf46111befa,12608_2016_Staphylococcus aureus,2016,0.0
-cdffb742-012f-49ba-ab12-f3742580e429,11282_2016_Staphylococcus aureus,2016,0.0
-ce524605-1969-4d69-9555-2ad7af4e8d59,13754_2016_Staphylococcus aureus,2016,0.0
-ced05c29-d9d9-49e3-ad1c-c4e51b10c8fe,19724_2016_Staphylococcus aureus,2016,0.0
-d0f03f46-af0c-415b-bc3c-dcf62a4d4aeb,15979_2016_Staphylococcus aureus,2016,0.0
-d504381d-012b-4877-bdf7-980cb9f9dc09,1312_2016_Staphylococcus aureus,2016,0.0
-d64fe800-855c-4749-bbdf-ee010726ca52,15979_2016_Staphylococcus aureus,2016,0.0
-d6731d26-697a-4339-8796-20a6741568d1,8993_2016_Staphylococcus aureus,2016,0.0
-d9ad11d8-9012-4241-81a2-a2416da4948c,19724_2016_Staphylococcus aureus,2016,0.0
-da033657-5fb3-47f6-8224-1aefd7f154e5,14949_2016_Staphylococcus aureus,2016,0.0
-dafcb6db-6ea3-4b4f-8158-18446fadf2cd,15979_2016_Staphylococcus aureus,2016,0.0
-dce2d8a2-04a4-4042-9227-5a50b8da95a7,30173_2016_Staphylococcus aureus,2016,1.0
-e069763a-3139-4cfe-b8b2-524aa37c017c,14089_2016_Staphylococcus aureus,2016,1.0
-e09287c4-11e4-4a98-8139-0cf7d8f3b569,27538_2016_Staphylococcus aureus,2016,0.0
-e1aa1342-2a04-4f21-8082-8961e2a26970,6595_2016_Staphylococcus aureus,2016,0.0
-e1e1d1b2-206c-42f2-b46d-d36758b1c9e2,28552_2016_Staphylococcus aureus,2016,0.0
-e326013a-c416-420b-8f96-da3f6d95a47c,18721_2016_Staphylococcus aureus,2016,0.0
-e8f0bfd0-d45e-4672-8306-6426a3c0b9bd,167_2016_Staphylococcus aureus,2016,0.0
-ea6305fc-0ebc-4b70-8b66-a5a76da58e2c,33095_2016_Staphylococcus aureus,2016,0.0
-ece13fd0-64ac-4587-a9f2-f25cc9c60df7,1312_2016_Staphylococcus aureus,2016,0.0
-ed23dfb1-c50e-46fe-ae66-af08a347696f,1312_2016_Staphylococcus aureus,2016,0.0
-eea77544-8338-4934-9c54-46128731005b,18721_2016_Staphylococcus aureus,2016,0.0
-ef4dab2b-503c-48b5-96e6-b32ae4e0cbfe,2205_2016_Staphylococcus aureus,2016,1.0
-f02e00e1-135d-4325-ab67-0afa26d09a81,16174_2016_Staphylococcus aureus,2016,1.0
-f1c3ba9b-c9f2-4145-9671-c2334a0f063d,3025_2016_Staphylococcus aureus,2016,0.0
-f29fb3a8-c25a-4f52-a79f-3f441fecebd5,22183_2016_Staphylococcus aureus,2016,0.0
-f302bf4f-0904-4485-890a-06f04f11e2ac,25552_2016_Staphylococcus aureus,2016,0.0
-f42b2bd3-090e-4c6d-94e5-ab85bbf00954,1641_2016_Staphylococcus aureus,2016,0.0
-f495c6d8-343b-4ea9-b196-49f83239fe91,17136_2016_Staphylococcus aureus,2016,0.0
-f4d15543-c901-4305-8c7b-5e6ea06b0b5f,27097_2016_Staphylococcus aureus,2016,1.0
-f6c03b98-00b9-4685-bf35-9c32636630c3,12414_2016_Staphylococcus aureus,2016,0.0
-f7470743-a67a-4b38-9bbc-badf90ca1c69,17781_2016_Staphylococcus aureus,2016,0.0
-fbc8964a-03f7-4b8b-af66-509bad2c6d51,19469_2016_Staphylococcus aureus,2016,1.0
-fe835bc4-2a7a-4f89-9ab4-db61a1aaac4c,6197_2016_Staphylococcus aureus,2016,0.0
-00f02c54-3c95-409b-aaa4-7ce8772e315b_MALDI1,9468_2017_Staphylococcus aureus,2017,0.0
-039cbded-ab66-49ea-a822-38dbb839b346_MALDI1,21042_2017_Staphylococcus aureus,2017,0.0
-04dd4011-36de-46ae-9a83-d299aa494f92_MALDI1,33717_2017_Staphylococcus aureus,2017,0.0
-068d5a65-5c4a-4632-8269-e9b38c005a81_MALDI1,33332_2017_Staphylococcus aureus,2017,0.0
-07de8935-298f-4f41-95b1-1f2badec42ac_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-093f3cd1-573b-4f6f-bcd6-45baa7267855_MALDI1,16714_2017_Staphylococcus aureus,2017,0.0
-0a971d4a-6469-4c21-afb3-adccc7472d5b_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-0bca7a00-f9c6-4bd6-8792-f577ec7b625e_MALDI1,16333_2017_Staphylococcus aureus,2017,1.0
-0c429b46-176b-473c-bfb8-237707c056eb_MALDI1,25861_2017_Staphylococcus aureus,2017,1.0
-0e2c4882-aa30-4467-a46d-6fbc1547a3b9_MALDI1,14242_2017_Staphylococcus aureus,2017,0.0
-0eb4d943-b78f-4c52-920c-4ee476cf59bd_MALDI1,3068_2017_Staphylococcus aureus,2017,0.0
-1213f2a0-bd43-4717-99fc-0118921f07a0_MALDI1,16996_2017_Staphylococcus aureus,2017,0.0
-12c96c3a-d1f5-499d-81a7-488d623d18e1_MALDI1,8643_2017_Staphylococcus aureus,2017,1.0
-13109c9f-848e-4f24-b11a-a64e7b82c674_MALDI2,9334_2017_Staphylococcus aureus,2017,0.0
-1401a634-101e-406f-bf09-bad266311025_MALDI1,24593_2017_Staphylococcus aureus,2017,0.0
-140bc76f-3cfa-4550-9250-15b620c4ad28_MALDI2,28769_2017_Staphylococcus aureus,2017,0.0
-14787bd5-16a8-4898-8569-f42f3270a839_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-15c781d1-a74a-4026-9f17-9ab2617b890f_MALDI1,32529_2017_Staphylococcus aureus,2017,0.0
-16155a05-0661-4f6d-9280-1224d6ffaa84_MALDI1,11904_2017_Staphylococcus aureus,2017,0.0
-18b3c5bc-991b-48d9-9db7-a930ba7a1972_MALDI1,243_2017_Staphylococcus aureus,2017,0.0
-18c68fa2-8f6d-4017-8dfa-a92d76114477_MALDI1,28435_2017_Staphylococcus aureus,2017,0.0
-1981fedd-8902-443c-8da5-13b35256226b_MALDI1,27455_2017_Staphylococcus aureus,2017,0.0
-19e2d1c4-a5c6-4fe8-95f8-a687e1c2323d_MALDI1,10731_2017_Staphylococcus aureus,2017,0.0
-1d849e5c-d6af-4b54-b697-9c11ce7d2646_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-1f8bd684-131c-42f8-bd80-9e9cb1976269_MALDI1,1312_2017_Staphylococcus aureus,2017,0.0
-1fb0152a-ebbb-414f-a2f2-c62d28023727_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-2153217c-ba8e-41dc-ac54-90b4bba5d502_MALDI1,28769_2017_Staphylococcus aureus,2017,0.0
-22df55b3-cf12-4acc-b2cc-9b17413d3bbb_MALDI1,7921_2017_Staphylococcus aureus,2017,0.0
-248289d3-f401-4740-802f-0e0472b94c57_MALDI1,946_2017_Staphylococcus aureus,2017,0.0
-253926b2-985d-4486-a755-9497e20ade40_MALDI1,25092_2017_Staphylococcus aureus,2017,0.0
-25819186-b090-42d8-b4c3-cf21c4d9cc8a_MALDI1,2963_2017_Staphylococcus aureus,2017,0.0
-273a7be2-f2c1-4a97-83ce-55a03359e9c5_MALDI1,19894_2017_Staphylococcus aureus,2017,0.0
-277e54cc-5103-4004-96a0-f5f08e965fe9_MALDI1,19894_2017_Staphylococcus aureus,2017,0.0
-27d13965-b6b0-4911-9e50-e8c85ca3cc0c_MALDI1,20195_2017_Staphylococcus aureus,2017,0.0
-28ab5543-f31b-4c17-8c3a-fc53ef19e3de_MALDI1,28769_2017_Staphylococcus aureus,2017,0.0
-2a82b4db-5daf-4a48-9d5c-88ec3e0ac8c3_MALDI2,25472_2017_Staphylococcus aureus,2017,0.0
-2aa71d6e-a0d8-41b5-ac54-d93093678f64_MALDI1,33364_2017_Staphylococcus aureus,2017,0.0
-2b442efb-c009-4249-822b-504381cb44a6_MALDI1,14731_2017_Staphylococcus aureus,2017,0.0
-2b532806-d94f-401c-8365-56d3f3f0cada_MALDI1,19894_2017_Staphylococcus aureus,2017,0.0
-2db1f14c-e9a6-407a-83df-97bcecd7a20b_MALDI1,20886_2017_Staphylococcus aureus,2017,0.0
-2e872a3d-ba23-49e5-8d1f-7e07d1cbf5ce_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-2fff0479-e141-46db-99e2-565d0daf12df_MALDI1,13502_2017_Staphylococcus aureus,2017,0.0
-31b59b9f-9100-4595-83a0-348d78b5458d_MALDI1,227_2017_Staphylococcus aureus,2017,0.0
-31ff52b3-e22e-4aa7-b776-be3f36bd990b_MALDI1,8354_2017_Staphylococcus aureus,2017,0.0
-340a3022-32cf-4e0d-8a2f-b54fa3daee7f_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-3478669d-ca49-45ea-b93f-b172ff598fa6_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-3512b529-5946-44e5-ac5a-f1aa9cee3702_MALDI1,22672_2017_Staphylococcus aureus,2017,0.0
-35bb1668-d2c9-4af5-8b43-b5e8d8cf6ceb_MALDI1,3179_2017_Staphylococcus aureus,2017,1.0
-37a975f4-2cc8-497b-87ff-6ab28c7a2ad0_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-39792d80-5c8a-4b4e-858e-73d76484eb6f_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-3a44607a-e7c4-4e59-b616-aa0244e5ef53_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-3a674d21-eb0d-48c1-a690-d9d587a60097_MALDI1,13502_2017_Staphylococcus aureus,2017,0.0
-3ac3715c-2777-4aa5-b903-88710844d65c_MALDI1,4487_2017_Staphylococcus aureus,2017,0.0
-3c2c7652-b42f-4cac-8fb0-cd452ca7fdfa_MALDI1,644_2017_Staphylococcus aureus,2017,0.0
-3cb1e8d6-bfe6-490a-b7d5-d52feb31417c_MALDI1,23054_2017_Staphylococcus aureus,2017,1.0
-3d0b5a21-ca85-40a6-bcf7-56b728ca4256_MALDI1,12569_2017_Staphylococcus aureus,2017,0.0
-3d8b6ee3-9eab-4ffc-b723-f6b3efe03fdd_MALDI1,3512_2017_Staphylococcus aureus,2017,0.0
-3ddacf50-2676-4744-94a0-a75d341faedf_MALDI1,18259_2017_Staphylococcus aureus,2017,0.0
-3de2cb34-35cf-4b2a-baec-3b1b48cae6ef_MALDI1,34785_2017_Staphylococcus aureus,2017,0.0
-3fc64719-0a84-4af0-ad71-aa769806283e_MALDI1,16614_2017_Staphylococcus aureus,2017,0.0
-40d892ae-02a3-40dc-a9af-591b16dc6bdb_MALDI2,1919_2017_Staphylococcus aureus,2017,1.0
-43d5e6b2-7f50-4445-842e-b4fe4634816d_MALDI1,14383_2017_Staphylococcus aureus,2017,0.0
-44c21e9b-4420-41ba-9050-b1266a0dd6dd_MALDI2,17115_2017_Staphylococcus aureus,2017,0.0
-44c8f4dc-fb8a-4dc5-aa8d-f660dce9fe06_MALDI1,19113_2017_Staphylococcus aureus,2017,0.0
-45825755-9d58-4300-8afe-f2a0477463d5_MALDI1,34785_2017_Staphylococcus aureus,2017,0.0
-4671c1d6-3deb-47d4-9fb2-0e02b09dcb5a_MALDI2,30511_2017_Staphylococcus aureus,2017,0.0
-46f078ae-90ce-4fab-b307-6d68d3156b2a_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-46f1de2c-ee52-4f02-b852-9db09f4d4710_MALDI1,30303_2017_Staphylococcus aureus,2017,0.0
-4790ab13-8707-47d8-8dbd-6896c2d153d9_MALDI1,2719_2017_Staphylococcus aureus,2017,0.0
-48796f7a-6c0c-4a94-9a9f-d627fe308d2d_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-4968be46-a95e-4a70-8bfa-3c275c257eeb_MALDI2,2234_2017_Staphylococcus aureus,2017,1.0
-4a09f2d4-791b-4415-9051-c359a4d89cf1_MALDI1,16614_2017_Staphylococcus aureus,2017,0.0
-4b62f6e4-a556-4034-9352-4172da957e19_MALDI2,26953_2017_Staphylococcus aureus,2017,0.0
-4ca44f5c-8959-4757-a1e3-b23a11454800_MALDI1,19168_2017_Staphylococcus aureus,2017,0.0
-4e2093f5-9453-4a9a-9857-255dd9775ded_MALDI1,33662_2017_Staphylococcus aureus,2017,0.0
-4e5ca643-22d5-42ca-8b81-796fc8ef27b3_MALDI1,14423_2017_Staphylococcus aureus,2017,0.0
-4e946c9c-6732-4066-8e7e-b2365c49c514_MALDI1,3182_2017_Staphylococcus aureus,2017,1.0
-4ef602d2-a341-4919-be93-45bd1d84c69c_MALDI1,9468_2017_Staphylococcus aureus,2017,0.0
-508b0605-caa5-449d-9161-699c16475e41_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-5123d9fa-0bd7-4cad-9dd4-d19f4ea9f412_MALDI1,4355_2017_Staphylococcus aureus,2017,0.0
-5214d94c-0abe-436d-a1b8-9a15445d74bb_MALDI2,25472_2017_Staphylococcus aureus,2017,0.0
-52764b9a-03eb-4ef8-bf4b-d0613b4780db_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-55e95cb4-b083-45c2-843b-87a50e5ed4ae_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-5767d1f3-04ab-4c3e-94ea-38b09377c6ba_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-5786e600-3879-4bd1-aded-75300574221d_MALDI1,3085_2017_Staphylococcus aureus,2017,1.0
-59331f80-96fd-4e37-a217-5f9581212ec5_MALDI2,17115_2017_Staphylococcus aureus,2017,0.0
-59407c87-85b6-488b-81c2-577b42cd4a2f_MALDI1,21042_2017_Staphylococcus aureus,2017,0.0
-5d10624a-e6b0-4107-b952-e6d077ed55ba_MALDI1,28994_2017_Staphylococcus aureus,2017,0.0
-5e109a21-b17f-4810-8454-61f33aba664c_MALDI1,2482_2017_Staphylococcus aureus,2017,0.0
-5e640aee-0838-4363-8ae7-7fe4bbed8a45_MALDI1,25092_2017_Staphylococcus aureus,2017,0.0
-5f70fc41-5d39-453b-98d4-037ced7ef481_MALDI1,25331_2017_Staphylococcus aureus,2017,0.0
-60ce10ba-eac1-484e-9e04-20271debc440_MALDI1,33364_2017_Staphylococcus aureus,2017,0.0
-60e1d8fe-69b8-4ec8-b617-efead60733b3_MALDI1,22672_2017_Staphylococcus aureus,2017,0.0
-616ce97e-ddf4-4953-96ec-d2dae788fed0_MALDI1,19168_2017_Staphylococcus aureus,2017,0.0
-62114b2a-715b-4fac-ab27-4b83d54eb2ce_MALDI1,25092_2017_Staphylococcus aureus,2017,0.0
-62ea4748-5765-41ee-aaf2-aae679bd3f47_MALDI1,16333_2017_Staphylococcus aureus,2017,1.0
-63072b92-cc43-40de-a30d-df2bca0b4c48_MALDI1,10438_2017_Staphylococcus aureus,2017,0.0
-63ab3169-3519-4123-bd7d-7b04c081f5e1_MALDI2,14731_2017_Staphylococcus aureus,2017,0.0
-64373d1d-8b1d-45d2-bc9c-7ad538f27968_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-6541edc5-cbd5-4d2a-9aef-b106c83d6adc_MALDI1,21195_2017_Staphylococcus aureus,2017,0.0
-67a3ff69-e7a1-43a5-9cbb-e0e733af72ec_MALDI1,15421_2017_Staphylococcus aureus,2017,0.0
-68f57d6b-8b17-4af0-bd67-ac796bfab28b_MALDI1,12317_2017_Staphylococcus aureus,2017,0.0
-6a344dd0-c018-4e43-87aa-8bc148477bb9_MALDI1,10148_2017_Staphylococcus aureus,2017,0.0
-6c39fe30-5f48-44f9-bdf2-3be8aa3cd896_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-6c9a3c12-8c9a-495d-a8e7-7a5f56e9d056_MALDI1,14423_2017_Staphylococcus aureus,2017,0.0
-6d8c987d-13b9-4b6f-bc7c-829aad2d5f9b_MALDI1,19168_2017_Staphylococcus aureus,2017,0.0
-6ed62523-f5fc-44c5-9b9b-6262c8fd0122_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-6fbeac2f-0937-47f5-82d3-d2bcb53c16ef_MALDI1,15446_2017_Staphylococcus aureus,2017,0.0
-712398c8-ce85-4dd0-bbc5-c84c75583e62_MALDI1,17759_2017_Staphylococcus aureus,2017,1.0
-719cb286-c20b-4277-8fb0-88da8cd5d05f_MALDI1,3692_2017_Staphylococcus aureus,2017,0.0
-73e49c5a-d883-4b61-aff7-ebcbb928112e_MALDI1,28035_2017_Staphylococcus aureus,2017,0.0
-73e99a0b-0108-42d8-9e14-e1b6dee20c1a_MALDI1,9468_2017_Staphylococcus aureus,2017,0.0
-7466448e-c81e-456b-b7f9-29968248ad11_MALDI1,7461_2017_Staphylococcus aureus,2017,0.0
-756050b8-dd40-46b8-98a2-a268a457ade4_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-758d6d36-2455-410a-b46b-a95ecd133e08_MALDI1,20886_2017_Staphylococcus aureus,2017,0.0
-75f36a74-4df3-40a9-9f5d-e3c6357213a2_MALDI2,9334_2017_Staphylococcus aureus,2017,0.0
-78b1dc04-7601-4853-9a09-192138ded3e5_MALDI1,34226_2017_Staphylococcus aureus,2017,0.0
-7990bb2f-1e9b-4f4b-a438-5e2efdd58bfe_MALDI1,3483_2017_Staphylococcus aureus,2017,0.0
-79ef1898-477a-4f26-bd58-bab57a744bb6_MALDI1,28769_2017_Staphylococcus aureus,2017,0.0
-7a84df1d-243d-477b-ace9-7ab82f5c18cf_MALDI1,22672_2017_Staphylococcus aureus,2017,0.0
-7cf6684a-c7c9-48d9-bf98-dafedf9717c1_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-7def640f-3e40-4b23-9703-36b30d986f2c_MALDI1,19113_2017_Staphylococcus aureus,2017,0.0
-7f1202de-34fa-42b1-836c-4d62e70629ae_MALDI1,8354_2017_Staphylococcus aureus,2017,0.0
-7f91521d-efc0-4564-96c0-e0b5e2d85e5d_MALDI1,946_2017_Staphylococcus aureus,2017,0.0
-8065dfcc-ee90-4a09-b4eb-d8a3fc9b9e23_MALDI1,3959_2017_Staphylococcus aureus,2017,0.0
-80971ad8-2049-415d-b84d-2a4d1a997e00_MALDI1,2497_2017_Staphylococcus aureus,2017,0.0
-81fd6f3b-42b2-4a53-9034-242290bae4df_MALDI2,28552_2017_Staphylococcus aureus,2017,0.0
-831bb4c0-840d-42b7-a7c9-f81feaf170d7_MALDI1,14242_2017_Staphylococcus aureus,2017,0.0
-8392d106-30d1-4b6a-aa3e-9832f0fb7d97_MALDI1,16614_2017_Staphylococcus aureus,2017,0.0
-83d3dfc7-fc52-45ff-a46c-e3958a0bdb59_MALDI1,12317_2017_Staphylococcus aureus,2017,0.0
-84d0fb70-3d9a-4ecb-93db-eebb11a4dd74_MALDI1,7461_2017_Staphylococcus aureus,2017,0.0
-8608163a-08f9-4f51-8af9-13f1187eca56_MALDI1,20886_2017_Staphylococcus aureus,2017,0.0
-86657121-45d3-43dd-9d15-86085f86173b_MALDI1,19168_2017_Staphylococcus aureus,2017,0.0
-867adfa9-cd5b-4efb-a1d0-210ba6626c1a_MALDI1,28035_2017_Staphylococcus aureus,2017,0.0
-86a28834-c942-4ba0-a1a8-984c54400152_MALDI2,33364_2017_Staphylococcus aureus,2017,0.0
-888df17a-0222-4445-b236-77900d382cc5_MALDI1,25092_2017_Staphylococcus aureus,2017,0.0
-88c5ad7c-be3d-4410-87d2-98c0b9fe5a1b_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-8913c850-b8bd-4661-8723-b04686e89ff4_MALDI1,9468_2017_Staphylococcus aureus,2017,0.0
-89f7bf57-5c59-4ad9-b88a-21d0397748cc_MALDI1,14242_2017_Staphylococcus aureus,2017,0.0
-8aaab851-f7e6-4b3a-b77c-9433569fc57f_MALDI1,28769_2017_Staphylococcus aureus,2017,0.0
-8c6009ee-711d-49ab-886c-2f54ead54a02_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-8e1498ac-9a2e-41eb-b12a-ebc65851b319_MALDI2,11904_2017_Staphylococcus aureus,2017,0.0
-91cd10bd-4923-414d-ab5d-1ae7a5dc68b2_MALDI1,6921_2017_Staphylococcus aureus,2017,0.0
-9569dcd3-ca05-4cf0-9349-58d3113c1ffd_MALDI1,34475_2017_Staphylococcus aureus,2017,0.0
-9805c633-690a-4761-8716-5bd050ad62ec_MALDI1,2922_2017_Staphylococcus aureus,2017,0.0
-9a2b7445-1980-4759-b2be-2ee8c247112d_MALDI2,6692_2017_Staphylococcus aureus,2017,1.0
-9b28fa94-e4d6-4d63-925c-e6db24835956_MALDI1,18259_2017_Staphylococcus aureus,2017,0.0
-9b5607a3-c032-4f53-9cc0-09971699b9d3_MALDI1,21042_2017_Staphylococcus aureus,2017,0.0
-9c06031f-9fdd-4444-bb21-1f6c3a6673e1_MALDI1,16971_2017_Staphylococcus aureus,2017,0.0
-9f7938bd-5e7c-4286-aace-eb5db9b29843_MALDI1,3692_2017_Staphylococcus aureus,2017,0.0
-a23955ef-0798-4345-ad14-79e5dcb4b8a4_MALDI1,2699_2017_Staphylococcus aureus,2017,0.0
-a4f55524-edc4-415e-a87a-89b040f88daa_MALDI1,21042_2017_Staphylococcus aureus,2017,0.0
-a5a9d115-11b1-4bcd-a0f9-eee00ab44ea3_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-a63778f3-2ad9-47af-b37b-5358a817befc_MALDI1,7627_2017_Staphylococcus aureus,2017,0.0
-a77d3897-87a7-4fc9-80ba-02b9065a0714_MALDI1,28769_2017_Staphylococcus aureus,2017,0.0
-a7e5fd44-49ad-47c1-b43b-da6d037b3262_MALDI1,20798_2017_Staphylococcus aureus,2017,0.0
-a9303d49-4d8f-4e13-ab2e-68f3dd85f4f1_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-aac237a9-8e7b-4fb9-87cb-f80168a74423_MALDI1,3068_2017_Staphylococcus aureus,2017,0.0
-ac9db428-0a01-441e-a845-b2d626b9967a_MALDI1,32133_2017_Staphylococcus aureus,2017,0.0
-aed73c52-b4ab-47db-8afe-68388e2adc3e_MALDI1,25331_2017_Staphylococcus aureus,2017,0.0
-afba280e-5002-48fa-bc2d-e363da4c6edb_MALDI1,8354_2017_Staphylococcus aureus,2017,0.0
-b02eec2a-84fb-4648-bcc4-b8d285dd3ed2_MALDI2,6692_2017_Staphylococcus aureus,2017,1.0
-b040b3b6-2a8b-4cf1-942b-d3ce03840f32_MALDI1,817_2017_Staphylococcus aureus,2017,1.0
-b2efe003-77ee-44a0-9af0-96bcbe193850_MALDI1,23742_2017_Staphylococcus aureus,2017,0.0
-b5ba999f-367a-433e-934e-e54b2e9991bf_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-b6f8cd96-1853-4609-807e-0722a93bcda6_MALDI1,27913_2017_Staphylococcus aureus,2017,0.0
-b9a775d5-7d14-45a0-aa1c-554b3d7ec6c7_MALDI2,11904_2017_Staphylococcus aureus,2017,0.0
-b9ef5850-d481-420f-b659-fbc8dd63b966_MALDI2,28552_2017_Staphylococcus aureus,2017,0.0
-bb0b5c9a-489d-49e8-8f3f-1b688b8530fc_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-bb1cbce4-0f54-411b-b66a-b87e5a565166_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-bb6ba628-0e92-45d3-bf72-2feb49ada9d6_MALDI1,16447_2017_Staphylococcus aureus,2017,0.0
-bba1412c-e54e-4f1c-a788-4d6039d0ba13_MALDI1,9334_2017_Staphylococcus aureus,2017,0.0
-bc11e899-be1c-4d96-9a8b-3a95eeb5173d_MALDI1,33717_2017_Staphylococcus aureus,2017,0.0
-bc7e0ab2-9ce0-44e3-8e3e-6393bf77695f_MALDI1,21535_2017_Staphylococcus aureus,2017,0.0
-bca8e049-4c64-4373-8410-b415a50de21f_MALDI1,34475_2017_Staphylococcus aureus,2017,0.0
-bd7eaa10-7fb6-47a5-b9c3-0e9eeeaa76c2_MALDI1,20886_2017_Staphylococcus aureus,2017,0.0
-bdf72b65-70eb-4db4-9ba7-8ba0926598d6_MALDI1,9334_2017_Staphylococcus aureus,2017,0.0
-be8dff49-1598-4f0c-ae13-f77e7eaba9ce_MALDI1,3182_2017_Staphylococcus aureus,2017,1.0
-bf511d0e-2c69-4436-940d-f72d2185afb0_MALDI1,35632_2017_Staphylococcus aureus,2017,0.0
-bfc5c170-b5b3-4127-b92e-8cb79140c164_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-bfcf1651-65b0-453d-9f21-fe425fddd914_MALDI1,9468_2017_Staphylococcus aureus,2017,0.0
-c035ff48-e3ff-45e8-86af-c91f602c19ee_MALDI1,1467_2017_Staphylococcus aureus,2017,0.0
-c1711182-2b91-4b6d-81ab-e9f9e86f9b86_MALDI1,227_2017_Staphylococcus aureus,2017,0.0
-c3aa00f1-3f9b-41e0-a837-f0806f195e89_MALDI1,28769_2017_Staphylococcus aureus,2017,0.0
-c3daf185-abff-43cb-97b9-76794408df68_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-c41dd31c-4d5c-439a-810b-c3fc918f42f6_MALDI2,25472_2017_Staphylococcus aureus,2017,0.0
-c42eecb8-7f7e-4205-882e-5d4baac82d8b_MALDI2,11904_2017_Staphylococcus aureus,2017,0.0
-c6261167-04ee-406f-81ce-ec50a7f2f6ba_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-c63307ad-a638-459e-800a-44aef8bea146_MALDI1,19168_2017_Staphylococcus aureus,2017,0.0
-c633fdcd-79b9-4d16-a339-03c1215e1289_MALDI1,15446_2017_Staphylococcus aureus,2017,0.0
-c734260c-e234-4da7-98a9-7f27cb78cae7_MALDI1,8663_2017_Staphylococcus aureus,2017,1.0
-c8708037-aaff-4f8d-8efb-603fce511b60_MALDI1,3068_2017_Staphylococcus aureus,2017,0.0
-c9e21fcb-8d5a-40db-a39f-8762f7f98c9f_MALDI1,28769_2017_Staphylococcus aureus,2017,0.0
-ca1387ac-0dbf-4370-a39d-ce2ff00f236a_MALDI2,9334_2017_Staphylococcus aureus,2017,0.0
-ca5e59dc-ab36-410e-8e76-b54995f54bd5_MALDI1,35301_2017_Staphylococcus aureus,2017,0.0
-cab06723-fc29-415b-8167-bd7b27cb8076_MALDI1,4487_2017_Staphylococcus aureus,2017,0.0
-cb1b935a-9370-4592-8b4a-381309dbea96_MALDI1,16996_2017_Staphylococcus aureus,2017,0.0
-cb394a50-f073-4504-834d-db1ef9ac3d13_MALDI1,19894_2017_Staphylococcus aureus,2017,0.0
-cbb7b48b-ce26-41b2-998a-33562e294dfd_MALDI2,17115_2017_Staphylococcus aureus,2017,0.0
-cbe1ade6-87b2-4212-8686-b34bb1ffa390_MALDI1,946_2017_Staphylococcus aureus,2017,0.0
-cbeb235b-ab68-4ce6-bfac-b04315869d8a_MALDI1,20195_2017_Staphylococcus aureus,2017,0.0
-cc04ff1b-85bc-4a81-9495-e217221c39c8_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-cd5d51fc-d439-4742-85e4-068b55ad4dea_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-d0e2ce9b-5bfa-49f1-a241-0cb57b0aee9f_MALDI1,10574_2017_Staphylococcus aureus,2017,0.0
-d13c57aa-e99f-4594-b911-5dbba6234702_MALDI1,3182_2017_Staphylococcus aureus,2017,1.0
-d515c39b-0fb8-4543-97c1-cc7e93f6307b_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-d605c898-97b3-42a1-8513-90998b9ae00e_MALDI1,26346_2017_Staphylococcus aureus,2017,1.0
-d7ca3ea3-6e0d-4020-b2c0-b51c26188c82_MALDI2,9334_2017_Staphylococcus aureus,2017,0.0
-dac0427d-442f-4feb-a80b-29541e8c1a84_MALDI1,12317_2017_Staphylococcus aureus,2017,0.0
-dc1aa33a-5a3d-41fa-9ffe-46e9e67ba8fc_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-dd1c5719-4e7f-4100-a5e2-0583cd8d7a6f_MALDI1,11592_2017_Staphylococcus aureus,2017,0.0
-dd3d8f12-13ab-4b18-909e-6355f4ae6fc7_MALDI2,25472_2017_Staphylococcus aureus,2017,0.0
-df49475e-7a7e-4b3f-a35a-291b688e31a7_MALDI1,17122_2017_Staphylococcus aureus,2017,1.0
-df762155-f26e-43b9-b842-5cbf4af215a2_MALDI1,20886_2017_Staphylococcus aureus,2017,0.0
-e1a6e131-5066-4c90-9612-c86e965e5223_MALDI1,7715_2017_Staphylococcus aureus,2017,0.0
-e41c6690-ae79-4087-8be5-4919c4f0a81c_MALDI1,4155_2017_Staphylococcus aureus,2017,0.0
-e4897fbb-1542-42a5-a968-556d14153ad7_MALDI1,28165_2017_Staphylococcus aureus,2017,0.0
-e4d35b84-df0c-4418-9f35-842f7f7398ba_MALDI1,16447_2017_Staphylococcus aureus,2017,0.0
-e62c0843-ce84-499e-9624-11650f1ad223_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-e72f2fd1-69b2-462b-a486-96c547991ea1_MALDI1,27455_2017_Staphylococcus aureus,2017,0.0
-e886d851-ca0c-4f84-8daf-626c1951df38_MALDI2,11904_2017_Staphylococcus aureus,2017,0.0
-eadcc98f-845a-4c34-bbe5-db07b9251b4a_MALDI1,9448_2017_Staphylococcus aureus,2017,0.0
-ec06fd31-fd16-4def-afa2-3603aaa8890c_MALDI1,16867_2017_Staphylococcus aureus,2017,0.0
-ec115289-3ab6-4921-98fb-f9db802cb338_MALDI1,9642_2017_Staphylococcus aureus,2017,0.0
-ece697b0-49ae-4803-a381-1d9a89dd3cfe_MALDI1,14423_2017_Staphylococcus aureus,2017,0.0
-eec72c8b-a25b-4cfc-b69e-58efb051888c_MALDI1,32529_2017_Staphylococcus aureus,2017,0.0
-f01462bb-2d9f-4915-8238-831fbd58d9da_MALDI1,8643_2017_Staphylococcus aureus,2017,1.0
-f13ee8c6-5010-4a9d-a3e1-2bcc0e0749a5_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-f1864837-a066-40bc-aebf-44c91da50551_MALDI1,34785_2017_Staphylococcus aureus,2017,0.0
-f1c56071-881a-4371-b8d0-d8d65d0ebfd8_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-f1f23162-9723-4e81-9dde-d39b6e4c5e2d_MALDI1,11825_2017_Staphylococcus aureus,2017,0.0
-f313f102-24f0-4463-99f4-41439720d6d8_MALDI1,14747_2017_Staphylococcus aureus,2017,0.0
-f3b49632-5cdb-4f3f-9134-6834ce72b892_MALDI1,34548_2017_Staphylococcus aureus,2017,0.0
-f484e50f-7759-4f5f-bddc-134adb1d2757_MALDI1,32133_2017_Staphylococcus aureus,2017,0.0
-f524795c-0117-492c-ab2c-5d75bcbe343c_MALDI1,6679_2017_Staphylococcus aureus,2017,0.0
-f7345516-71ed-4bce-ba74-7d3b0b0c6aef_MALDI1,6817_2017_Staphylococcus aureus,2017,0.0
-f73dd2dc-d1dd-4fa6-bfe7-577c6d285584_MALDI1,817_2017_Staphylococcus aureus,2017,1.0
-f7a6745a-29be-4cb8-9000-d0b90989c654_MALDI1,33872_2017_Staphylococcus aureus,2017,0.0
-f902f0b6-669b-4327-b4c0-4072e37c45d4_MALDI1,8074_2017_Staphylococcus aureus,2017,1.0
-f9f49445-6284-4051-9179-3f1486ca8554_MALDI2,4546_2017_Staphylococcus aureus,2017,0.0
-faa387c4-ed2e-4b15-9afc-8d8362a76fd8_MALDI1,16614_2017_Staphylococcus aureus,2017,0.0
-fad5d10b-449b-492e-9b6d-4543b4b0032c_MALDI1,24643_2017_Staphylococcus aureus,2017,0.0
-fbdabdb8-0812-41d6-9138-e4003d390176_MALDI1,25092_2017_Staphylococcus aureus,2017,0.0
-fd0af571-87db-4a63-91e7-b0b3f0745d89_MALDI2,2699_2017_Staphylococcus aureus,2017,0.0
-fdab57be-979b-4117-846a-f467aea138de_MALDI1,127_2017_Staphylococcus aureus,2017,1.0
-ff005b28-f944-448d-a915-a0b05d57e232_MALDI1,21072_2017_Staphylococcus aureus,2017,1.0
-ffd9a0ee-1887-4d98-8897-04d8b56e6b52_MALDI1,32849_2017_Staphylococcus aureus,2017,0.0
-0181ac30-2078-4e40-ab62-6096cb09e239_MALDI1,36777_2018_Staphylococcus aureus,2018,0.0
-01e1de38-c857-4ad4-a79b-9f60dd193117_MALDI2,36659_2018_Staphylococcus aureus,2018,0.0
-0207c611-3eea-46d5-842f-bbe627404b33_MALDI1,15217_2018_Staphylococcus aureus,2018,0.0
-02cc8d90-67b6-466b-8cac-f5fec41e0a00_MALDI2,29873_2018_Staphylococcus aureus,2018,0.0
-030cb584-ad40-4de6-aa12-b2ad4c43d1af_MALDI2,31183_2018_Staphylococcus aureus,2018,0.0
-06097a06-0ef2-4b33-9fa5-2e0d1b5f667e_MALDI1,36919_2018_Staphylococcus aureus,2018,0.0
-060b131c-1305-40b1-a8ab-67594e4b8708_MALDI2,23692_2018_Staphylococcus aureus,2018,0.0
-061b6590-4b2b-4305-9d80-611b0fb7c1b9_MALDI2,14976_2018_Staphylococcus aureus,2018,0.0
-06bbc1b0-9b81-46b3-adb6-5cef2e85d22e_MALDI2,14948_2018_Staphylococcus aureus,2018,0.0
-08d16762-c71c-42db-a3bb-5c627b58df89_MALDI1,9482_2018_Staphylococcus aureus,2018,0.0
-09859fbf-b56d-4c91-878c-3cc365a68f4a_MALDI1,12384_2018_Staphylococcus aureus,2018,0.0
-0c22bdc6-d66f-4952-bd03-6b16f1601e10_MALDI1,6642_2018_Staphylococcus aureus,2018,0.0
-0e6e9ecc-8718-4cda-ac56-ae161e12292e_MALDI2,5802_2018_Staphylococcus aureus,2018,0.0
-108d4d43-a25d-46c3-a972-a3cebdd6d58b_MALDI1,26758_2018_Staphylococcus aureus,2018,0.0
-1168d24c-3fea-4521-94e4-66f8085027e2_MALDI2,4737_2018_Staphylococcus aureus,2018,0.0
-129ff918-f624-406b-9059-f002a027568c_MALDI2,6103_2018_Staphylococcus aureus,2018,0.0
-131153a8-44b9-4ce6-b4a2-724754771384_MALDI1,28747_2018_Staphylococcus aureus,2018,0.0
-1554b714-1f55-4434-b1d9-1181919ee6fb_MALDI2,20668_2018_Staphylococcus aureus,2018,0.0
-155da72f-2af5-4285-9db0-3b080ae6b985_MALDI2,195_2018_Staphylococcus aureus,2018,0.0
-156732c3-1be7-4b76-b110-c0eb4ecaebac_MALDI2,9268_2018_Staphylococcus aureus,2018,1.0
-19f95c0f-8648-4a28-8de4-58d82444856f_MALDI2,10789_2018_Staphylococcus aureus,2018,0.0
-1a412208-3449-4635-8d0a-6fbb16908353_MALDI2,14976_2018_Staphylococcus aureus,2018,0.0
-1a9e4991-96d9-41d4-8ad4-2450b9ece821_MALDI1,14066_2018_Staphylococcus aureus,2018,1.0
-1ab60c46-8593-4fc7-803c-30b8a7046488_MALDI1,36286_2018_Staphylococcus aureus,2018,0.0
-1cac4abb-b21b-4e20-99cc-df85c11c7921_MALDI1,36919_2018_Staphylococcus aureus,2018,0.0
-1d997bd9-5cf6-4f1e-ace7-8a5ea18ddec9_MALDI2,27455_2018_Staphylococcus aureus,2018,0.0
-1e61b5e6-2d2e-4fa0-9677-507d418f2e69_MALDI2,31183_2018_Staphylococcus aureus,2018,0.0
-1f3112d5-03e2-4287-91eb-e8214d9686d6_MALDI2,36659_2018_Staphylococcus aureus,2018,0.0
-1f49722e-ce46-4422-b257-d96d88d36e56_MALDI2,36659_2018_Staphylococcus aureus,2018,0.0
-1f778e69-dcf7-4735-9674-7fbde6024771_MALDI2,15125_2018_Staphylococcus aureus,2018,0.0
-23c2be4c-46c6-433e-8ef9-481adbbaf2fc_MALDI1,36919_2018_Staphylococcus aureus,2018,0.0
-273e7e87-0ea3-4281-84d5-f1c2fa91dbd7_MALDI2,14948_2018_Staphylococcus aureus,2018,0.0
-2801e425-b83a-4bfa-93ab-a75cc57a0b5a_MALDI2,18034_2018_Staphylococcus aureus,2018,1.0
-284f5bf6-6e63-4fd9-adce-b8a6d8eac86f_MALDI2,23184_2018_Staphylococcus aureus,2018,0.0
-28964fbf-7ef4-4a61-a1fe-620bfa19356a_MALDI2,17584_2018_Staphylococcus aureus,2018,0.0
-29cc2c93-3157-4493-86bd-8f7d4b7a28d0_MALDI2,36919_2018_Staphylococcus aureus,2018,0.0
-2edbb0ad-9164-4186-a794-54b71d632a92_MALDI2,195_2018_Staphylococcus aureus,2018,0.0
-300cb8f7-a965-4ae1-b323-21696c8cc44e_MALDI2,18852_2018_Staphylococcus aureus,2018,0.0
-3179575f-bdec-4111-8f5b-17164f53f9be_MALDI1,27035_2018_Staphylococcus aureus,2018,0.0
-31a89990-2745-4667-b0c2-6fe0871d7dd0_MALDI2,35138_2018_Staphylococcus aureus,2018,0.0
-32ecdc76-b3d3-448b-aa04-5d6eefc84dcb_MALDI1,13944_2018_Staphylococcus aureus,2018,1.0
-3648dccf-4ce5-4885-8537-2bd8a17b420e_MALDI1,639_2018_Staphylococcus aureus,2018,0.0
-36db5f83-6a62-42fd-bb28-56e7d185859f_MALDI2,102_2018_Staphylococcus aureus,2018,0.0
-3882e981-51a8-4aa3-8793-03e5738cdfb3_MALDI1,5499_2018_Staphylococcus aureus,2018,0.0
-396c0980-0693-4486-8f6c-09205b33724c_MALDI1,23457_2018_Staphylococcus aureus,2018,0.0
-3da1f536-837b-4abb-ab7c-d3d07416d470_MALDI2,36919_2018_Staphylococcus aureus,2018,0.0
-3f934464-cee2-42f8-8796-aa0e38589e23_MALDI2,6642_2018_Staphylococcus aureus,2018,0.0
-405a4dac-5334-4e28-a33d-fa76947079a9_MALDI2,15088_2018_Staphylococcus aureus,2018,0.0
-40ea621c-c224-4bb5-898a-c850738ab8cd_MALDI2,23184_2018_Staphylococcus aureus,2018,0.0
-42810965-0157-4244-8a91-00ddaf18c288_MALDI2,18159_2018_Staphylococcus aureus,2018,0.0
-432a27f6-f00d-481c-a344-69fa83b250dd_MALDI2,33479_2018_Staphylococcus aureus,2018,0.0
-4780876f-6c38-42c0-bcd3-9f049c7f57a0_MALDI2,35976_2018_Staphylococcus aureus,2018,0.0
-48970c73-8d69-468f-ad3b-4d20ff5a921f_MALDI2,5183_2018_Staphylococcus aureus,2018,0.0
-49dadb82-0c73-4005-88b8-733632f2451e_MALDI2,36147_2018_Staphylococcus aureus,2018,0.0
-4a4a052c-47bf-4a4d-9da8-36ee88f33f8a_MALDI2,22085_2018_Staphylococcus aureus,2018,0.0
-4c847150-358f-4900-bcf8-c4e2bfc16110_MALDI2,31183_2018_Staphylococcus aureus,2018,0.0
-4db3e598-f03c-475d-a220-fcba4d581695_MALDI1,13944_2018_Staphylococcus aureus,2018,1.0
-4ea8a7c8-0047-4259-bdea-2e9c756f2da7_MALDI1,36919_2018_Staphylococcus aureus,2018,0.0
-5125aa4e-1ad9-4fa7-8e76-5382cea73cb4_MALDI1,9482_2018_Staphylococcus aureus,2018,0.0
-516303ad-2a94-409c-b5b0-b4053ef28f7a_MALDI2,10789_2018_Staphylococcus aureus,2018,0.0
-5297d1d4-0f87-497a-8323-d715be903c8e_MALDI2,6642_2018_Staphylococcus aureus,2018,0.0
-52e6457f-6132-4343-a411-c9854fbb2275_MALDI1,23184_2018_Staphylococcus aureus,2018,0.0
-535fd185-6af7-411a-ab1e-452340facd3f_MALDI2,23401_2018_Staphylococcus aureus,2018,1.0
-564bb17f-2a07-4ccd-b47d-4f516bb0c1d7_MALDI1,33479_2018_Staphylococcus aureus,2018,0.0
-57221bbc-8b9c-4d32-8beb-a28ee1ec76e7_MALDI1,35976_2018_Staphylococcus aureus,2018,0.0
-58c0407a-1867-4a10-a980-d66cb8d78d79_MALDI1,21929_2018_Staphylococcus aureus,2018,0.0
-596cf27d-dfb5-4fa0-bd99-babe5050c986_MALDI2,35976_2018_Staphylococcus aureus,2018,0.0
-5a98c56f-d3cb-4ac0-b7a2-fdd1dc3604ef_MALDI2,15207_2018_Staphylococcus aureus,2018,0.0
-5ab81bb0-9d01-4dc1-99a8-bee3d7cad8e7_MALDI2,30488_2018_Staphylococcus aureus,2018,1.0
-5b255546-99c9-4d1d-975c-aa73645d2943_MALDI2,36944_2018_Staphylococcus aureus,2018,0.0
-5b571577-0efb-48ee-99dc-2ff1eaeea393_MALDI1,21434_2018_Staphylococcus aureus,2018,0.0
-5d8dd136-3efd-406e-bd23-909b2b008132_MALDI2,33479_2018_Staphylococcus aureus,2018,0.0
-5d8dd2ff-bd2b-4ff8-b3fe-c40fdb217338_MALDI2,2355_2018_Staphylococcus aureus,2018,0.0
-5e36dc0a-ac64-4efb-b06e-937842af1399_MALDI2,6642_2018_Staphylococcus aureus,2018,0.0
-5f706e95-bf12-43f9-b588-f0bdf28b3732_MALDI2,19754_2018_Staphylococcus aureus,2018,0.0
-6024e2ca-6822-4a71-8e13-7e4f2adb586c_MALDI1,6642_2018_Staphylococcus aureus,2018,0.0
-60e2b5ba-7da3-42e7-937b-b8377ce68f4f_MALDI2,827_2018_Staphylococcus aureus,2018,0.0
-654c549b-d45d-4ed7-b65e-ae94d6fc8cd2_MALDI1,9482_2018_Staphylococcus aureus,2018,0.0
-6752b3c0-bd2c-4bb4-bae1-d6850cb9a854_MALDI1,5034_2018_Staphylococcus aureus,2018,1.0
-6b9b6f30-fd48-491f-bf42-08ada1de3c24_MALDI1,12924_2018_Staphylococcus aureus,2018,0.0
-6c00cdfc-e11b-43f7-a7dd-592520eb9723_MALDI1,13944_2018_Staphylococcus aureus,2018,1.0
-6d4f6330-495d-410c-9eac-6b49e4670a1f_MALDI1,36586_2018_Staphylococcus aureus,2018,0.0
-6e57214b-2ede-48fa-9d61-99065a84f90c_MALDI2,28747_2018_Staphylococcus aureus,2018,0.0
-6e715bc1-8603-473d-a774-d16b86a620f7_MALDI2,23184_2018_Staphylococcus aureus,2018,0.0
-6e903baf-9eb2-456b-a9a9-33f85f14419d_MALDI1,13944_2018_Staphylococcus aureus,2018,1.0
-701db1ba-a370-4a4e-8050-b1419e796dc3_MALDI2,6964_2018_Staphylococcus aureus,2018,0.0
-753e514e-345a-44e8-980f-181bdd09971b_MALDI1,32399_2018_Staphylococcus aureus,2018,0.0
-7612b212-f98b-42f4-808c-2867a50db880_MALDI2,13875_2018_Staphylococcus aureus,2018,0.0
-7759cad7-7ed4-4c28-934e-24ace8275f83_MALDI1,28747_2018_Staphylococcus aureus,2018,0.0
-79053064-7708-4cbf-a407-9a1d844e573a_MALDI1,17239_2018_Staphylococcus aureus,2018,0.0
-796ff14e-fb27-4275-8916-638e45a9b5ff_MALDI1,15207_2018_Staphylococcus aureus,2018,0.0
-7994acd4-e55b-43a0-bda6-297049085a06_MALDI1,18034_2018_Staphylococcus aureus,2018,1.0
-7a0ae463-cfae-4e99-96e4-8cd9e7c98cef_MALDI2,17616_2018_Staphylococcus aureus,2018,0.0
-7a45f1e3-5916-4c8b-99f0-bdff21596826_MALDI2,27455_2018_Staphylococcus aureus,2018,0.0
-7b09a96a-fa9f-4a08-88f6-59fdece97aa2_MALDI2,6642_2018_Staphylococcus aureus,2018,0.0
-7b714a7a-b297-482c-a445-f72098338cb8_MALDI1,36286_2018_Staphylococcus aureus,2018,0.0
-7c2d9c79-39c3-45c9-9b33-24eed5cd5a32_MALDI2,31565_2018_Staphylococcus aureus,2018,0.0
-7d6b9f15-93bf-4ef1-b946-0c428dd464df_MALDI1,8261_2018_Staphylococcus aureus,2018,0.0
-836df13a-d05b-47a3-ab6b-54beb9bcbf26_MALDI1,13944_2018_Staphylococcus aureus,2018,1.0
-84a20e87-1975-45d2-9045-1596858d93e8_MALDI2,36659_2018_Staphylococcus aureus,2018,0.0
-84fe33f7-a41d-4d9b-ad6f-51f58606a5c3_MALDI2,12001_2018_Staphylococcus aureus,2018,1.0
-880513c1-ef30-4991-9a72-8c1fc4f2c300_MALDI1,25219_2018_Staphylococcus aureus,2018,0.0
-8875dce0-1ebf-48a0-b137-f590ae0de47c_MALDI2,29456_2018_Staphylococcus aureus,2018,0.0
-8a1678a4-a626-4291-9664-c28c4ebbfd82_MALDI2,102_2018_Staphylococcus aureus,2018,0.0
-8a4af68c-7e06-4913-b6f3-676e0cdf9a56_MALDI2,36262_2018_Staphylococcus aureus,2018,0.0
-9094da69-70e1-4d38-af2f-364793f2e921_MALDI1,13514_2018_Staphylococcus aureus,2018,0.0
-910d712e-e2c5-4f9a-9253-9a02ae3de358_MALDI1,8839_2018_Staphylococcus aureus,2018,0.0
-929d040d-db53-45d8-ac15-8ea1d0f157ae_MALDI2,7365_2018_Staphylococcus aureus,2018,0.0
-94abe034-6ed1-4b76-8482-1c36c2e0437b_MALDI2,27455_2018_Staphylococcus aureus,2018,0.0
-952c2e66-fe51-490d-ae9c-26f86bb4f50c_MALDI2,13944_2018_Staphylococcus aureus,2018,1.0
-974185c6-d355-4b80-a4aa-24e24d773bf7_MALDI2,11336_2018_Staphylococcus aureus,2018,0.0
-98b19593-ef53-495a-9047-9940765209a3_MALDI1,11737_2018_Staphylococcus aureus,2018,0.0
-9a95618e-4b63-43bd-840a-680db76f6db9_MALDI2,17323_2018_Staphylococcus aureus,2018,0.0
-9c5100e1-0a36-4e35-9371-90372bb0a1c0_MALDI1,23184_2018_Staphylococcus aureus,2018,0.0
-9dc8c3ec-947a-4923-892f-9c316bc66bc7_MALDI2,31183_2018_Staphylococcus aureus,2018,0.0
-9eef3edc-87c0-4f04-8ee8-8007ede0195b_MALDI1,17483_2018_Staphylococcus aureus,2018,0.0
-9f3aab19-2247-4640-8c10-52f21ff0600b_MALDI2,13514_2018_Staphylococcus aureus,2018,0.0
-a5c6b44e-2782-43a6-9f93-edc4d63c943d_MALDI1,14066_2018_Staphylococcus aureus,2018,1.0
-a5e23dc5-7d7c-4c84-b18b-4634a3c33a78_MALDI2,827_2018_Staphylococcus aureus,2018,0.0
-a62d7bca-36f6-4f3c-99a5-6d5070fae83d_MALDI2,34423_2018_Staphylococcus aureus,2018,1.0
-a8325fc6-a5fd-497a-b7c5-593350892943_MALDI1,36286_2018_Staphylococcus aureus,2018,0.0
-a9b02261-4b90-423e-8c2d-b27159d2091a_MALDI1,35855_2018_Staphylococcus aureus,2018,0.0
-ab30669f-fce8-4cd2-a520-d42b23ea89aa_MALDI2,37012_2018_Staphylococcus aureus,2018,1.0
-abc7abbb-709e-4de1-ad6f-340284984fb3_MALDI1,13514_2018_Staphylococcus aureus,2018,0.0
-ac6f7028-6df8-4c76-8d99-2527a037757e_MALDI2,27035_2018_Staphylococcus aureus,2018,0.0
-adbab1a4-fd5b-469c-8930-6c4c06b43c3d_MALDI2,23692_2018_Staphylococcus aureus,2018,0.0
-add757d4-74f2-47c0-901d-eeb14df67367_MALDI2,827_2018_Staphylococcus aureus,2018,0.0
-af03a94d-7ff0-4ff6-8aca-f85339bfe125_MALDI1,31183_2018_Staphylococcus aureus,2018,0.0
-b155df32-efb7-47a0-99c6-b0ab16a1a996_MALDI1,36286_2018_Staphylococcus aureus,2018,0.0
-b3737a79-01b7-464e-a967-dd42d4cec360_MALDI2,18034_2018_Staphylococcus aureus,2018,1.0
-b3b16ba4-f492-4ea5-bf4c-6a4699cb043f_MALDI2,11336_2018_Staphylococcus aureus,2018,0.0
-b4c37f36-2fb1-422a-a901-38cc56fd53ab_MALDI2,18417_2018_Staphylococcus aureus,2018,0.0
-b4d3f16f-5f03-4f07-acfb-a32f9e2a9fba_MALDI1,36708_2018_Staphylococcus aureus,2018,0.0
-b515057a-6d92-40e5-ba75-1de7aafbb01b_MALDI1,11737_2018_Staphylococcus aureus,2018,0.0
-b734d610-5081-4a92-b6c7-54a732fdedc3_MALDI1,5574_2018_Staphylococcus aureus,2018,0.0
-b79cab61-feeb-4bd8-96e9-152db34cecb2_MALDI2,15125_2018_Staphylococcus aureus,2018,0.0
-b905dd0d-918a-432f-a70a-f64d07f14701_MALDI2,23692_2018_Staphylococcus aureus,2018,0.0
-b99676e8-50c7-41df-9ec6-863f47379050_MALDI1,9835_2018_Staphylococcus aureus,2018,0.0
-b9bc101d-f4b9-4e58-b80a-e9dd45a7dc9b_MALDI2,35138_2018_Staphylococcus aureus,2018,0.0
-b9d62648-565e-4b0a-a6b6-aa9ea6cb4e60_MALDI2,10246_2018_Staphylococcus aureus,2018,0.0
-be6e4234-9525-447f-b53b-51e08048599a_MALDI1,6642_2018_Staphylococcus aureus,2018,0.0
-c0050e52-11fa-4111-bbf8-215e479badaf_MALDI2,7727_2018_Staphylococcus aureus,2018,0.0
-c202683f-f2fe-4756-a00a-2320932668e3_MALDI2,21742_2018_Staphylococcus aureus,2018,0.0
-c37e21da-c318-4a89-a7a9-397d4b1cd000_MALDI1,5034_2018_Staphylococcus aureus,2018,1.0
-c4959bb0-b06b-4b90-b523-882f79ab5402_MALDI2,29899_2018_Staphylococcus aureus,2018,0.0
-c839faba-e218-478a-a26c-ba010c2e79c1_MALDI1,13944_2018_Staphylococcus aureus,2018,1.0
-ca27d0da-de8f-4f2f-9b42-ea225b844370_MALDI1,6964_2018_Staphylococcus aureus,2018,0.0
-ca476977-da04-41d0-9b1d-65a2f25770e9_MALDI2,33479_2018_Staphylococcus aureus,2018,0.0
-cd5edf76-7acb-423e-b8b4-bd7a375c0194_MALDI2,36708_2018_Staphylococcus aureus,2018,0.0
-ce42ac28-9dba-415c-8b29-b7b08aab51a2_MALDI1,6964_2018_Staphylococcus aureus,2018,0.0
-ce9846d4-c6bd-4295-a33c-a389d2a15f0a_MALDI1,6964_2018_Staphylococcus aureus,2018,0.0
-d022bd40-ac8e-4380-b252-74f6f79d2ac6_MALDI2,23934_2018_Staphylococcus aureus,2018,0.0
-d0705ba4-9db6-41b9-8af8-55055bbaef41_MALDI2,11336_2018_Staphylococcus aureus,2018,0.0
-d26c26f2-97d2-4b2a-a1c7-c788f0d5798a_MALDI2,17404_2018_Staphylococcus aureus,2018,0.0
-d2927dbc-9595-4018-b3cf-f83eea136e96_MALDI2,27455_2018_Staphylococcus aureus,2018,0.0
-d375ff57-716d-4889-a8f1-8a37fc65182f_MALDI1,23457_2018_Staphylococcus aureus,2018,0.0
-d3cdcb87-8e87-4b21-9f58-2be1ca6bae04_MALDI1,20668_2018_Staphylococcus aureus,2018,0.0
-d52cd59d-3d8c-45f2-8a05-8336b0178819_MALDI2,29873_2018_Staphylococcus aureus,2018,0.0
-d564570d-9037-49cb-97e2-1f288eb807d3_MALDI2,30488_2018_Staphylococcus aureus,2018,1.0
-d56a8e49-8460-4981-960a-9f451d69ed81_MALDI1,9482_2018_Staphylococcus aureus,2018,0.0
-d6a742da-aae2-4fb8-81ed-5fcebc751e7d_MALDI1,5694_2018_Staphylococcus aureus,2018,0.0
-d6a9e7fa-c948-4ea5-a5d3-2b7808a0b5e3_MALDI2,36286_2018_Staphylococcus aureus,2018,0.0
-d7851871-0012-4f27-a01a-74efbfd69237_MALDI2,23184_2018_Staphylococcus aureus,2018,0.0
-d8f99526-1ed8-43eb-8a81-76b4bfd17ae3_MALDI2,11336_2018_Staphylococcus aureus,2018,0.0
-db9ab440-6c63-4a5d-95ef-b893a218fc56_MALDI2,3727_2018_Staphylococcus aureus,2018,0.0
-dd09c845-bb25-4600-9f5e-9a5e4c24af56_MALDI2,12001_2018_Staphylococcus aureus,2018,1.0
-df9ac593-2d01-445c-b31c-b5ec155893df_MALDI1,827_2018_Staphylococcus aureus,2018,0.0
-e11626a6-af39-44d0-bd8c-9e782cf8275d_MALDI2,195_2018_Staphylococcus aureus,2018,0.0
-e1b2a352-3416-4434-86ee-173eb360b0cc_MALDI2,29456_2018_Staphylococcus aureus,2018,0.0
-e21a59a4-19ec-4025-876f-0dc054541b7a_MALDI2,18305_2018_Staphylococcus aureus,2018,0.0
-e3b75bf0-615b-4cfd-947d-cc3f9de0b23c_MALDI2,17584_2018_Staphylococcus aureus,2018,0.0
-e41028ad-8d44-4425-ae65-590fe77f7897_MALDI2,28747_2018_Staphylococcus aureus,2018,0.0
-e43af1ea-f56b-4957-8d53-2b975b4856de_MALDI1,26758_2018_Staphylococcus aureus,2018,0.0
-e7810678-ed0c-42ec-9ec4-f8895f0dd192_MALDI1,639_2018_Staphylococcus aureus,2018,0.0
-e829c3f9-8f2a-43d4-af16-3d687eead8f7_MALDI2,27035_2018_Staphylococcus aureus,2018,0.0
-e9afb6d9-9c00-4fd8-89fa-31c680535fa7_MALDI2,10789_2018_Staphylococcus aureus,2018,0.0
-ec151b71-c0d1-456f-9446-1d8fc6efb40b_MALDI1,36919_2018_Staphylococcus aureus,2018,0.0
-ed313a33-f5b1-4fed-bb3d-51fd75068bc9_MALDI2,14066_2018_Staphylococcus aureus,2018,1.0
-ed8af634-175a-4797-b4a8-7983d356bf30_MALDI1,5574_2018_Staphylococcus aureus,2018,0.0
-ee5fca97-0a72-4962-9c28-164fcde5fdac_MALDI2,6103_2018_Staphylococcus aureus,2018,0.0
-eebb82be-40f8-4cf9-8d41-d194f88699ea_MALDI2,6642_2018_Staphylococcus aureus,2018,0.0
-f172b2c5-83b0-4ee7-bfd3-f39bd6b35f5f_MALDI2,7727_2018_Staphylococcus aureus,2018,0.0
-f3136bc2-1dc6-4ee2-9c41-0b4c966a3bb5_MALDI2,36286_2018_Staphylococcus aureus,2018,0.0
-f3674076-e802-4c5e-9c93-10b9e71c3825_MALDI2,14976_2018_Staphylococcus aureus,2018,0.0
-f3d5b110-8391-41e0-8059-9e91e05fa38b_MALDI1,1964_2018_Staphylococcus aureus,2018,0.0
-f3fd3f1e-db55-4b5b-bd08-54f9cba45f1c_MALDI2,23692_2018_Staphylococcus aureus,2018,0.0
-f422ad8e-c31b-456f-b218-b1ce9aec6719_MALDI2,22085_2018_Staphylococcus aureus,2018,0.0
-f42c44d9-a939-41c3-b0a6-df166154de08_MALDI1,14066_2018_Staphylococcus aureus,2018,1.0
-fb0469eb-1152-48eb-866a-24f38e36d6c6_MALDI1,5034_2018_Staphylococcus aureus,2018,1.0
-fb57195a-e964-40e3-9883-c54ef48bbbd6_MALDI2,6964_2018_Staphylococcus aureus,2018,0.0
-fc5cba66-71da-4b1f-badf-b9b012f7f613_MALDI2,19968_2018_Staphylococcus aureus,2018,0.0
-fcd956ef-fe5a-4560-b1aa-8a2fd33ebad3_MALDI2,14976_2018_Staphylococcus aureus,2018,0.0
-fef2ea82-be15-4e10-8685-77c42068455c_MALDI2,22681_2018_Staphylococcus aureus,2018,0.0
+567589cc-30c0-4d4d-b130-741273ec57b9,30803,2015,0.0
+67d4e9ee-df52-4500-aa51-641e3246d8e7,10501,2015,0.0
+7b9a5134-02ba-4c57-810e-a559497b1845,29416,2015,0.0
+ad798891-0939-49af-ba38-acf6ae186e8c,12815,2015,0.0
+d1b4b467-9d4e-4f19-a4c6-a80e4f9cc0bf,30803,2015,0.0
+ee38703c-83a0-48ea-88c6-a12f183b858a,14844,2015,0.0
+0057f21c-94f9-4f35-b8ff-969e187ef1f8,193,2016,1.0
+017e030d-b368-4939-9736-f72b8ac15843,28552,2016,0.0
+028189bb-7d8a-4461-9478-9e281ffd855d,27186,2016,0.0
+05981d73-231f-48eb-bc65-49b69037cd78,12414,2016,0.0
+06c09947-ac59-4547-9603-14b23860bb0c,28552,2016,0.0
+077ff6fb-789d-4286-9204-2d1b54843ebe,7495,2016,0.0
+0793f1d4-f464-4e51-8c7e-a60d8166cf3f,12414,2016,0.0
+07adc445-026d-48b5-abac-c5287557b4dd,24322,2016,1.0
+08c3d5f9-bca2-4923-a12d-25eddf226c89,23443,2016,0.0
+08dc2b96-2e4a-478a-883e-bc46f42886c6,13943,2016,0.0
+09a1f63b-5084-4fbc-b5ea-c272c12f9fbf,18857,2016,0.0
+0a053018-efb4-4413-9baf-9b1e80b1899f,2049,2016,0.0
+0bffe97f-7dc0-4e57-a2ad-41ffbee3ee55,16052,2016,1.0
+0e8e4f02-9116-4837-ab2f-aca35b403ed3,10648,2016,0.0
+0fb7823c-2f24-4977-a08a-5c3a6c744bea,10963,2016,0.0
+10f27684-5711-4a90-80e2-674768db1fbf,26645,2016,0.0
+1383f277-7102-4998-a6ee-66ee9684c18f,2049,2016,0.0
+14a576da-4022-4fab-b398-8527a5378307,15307,2016,1.0
+161b9503-8737-409c-9585-9d89ba1d02cc,27186,2016,0.0
+184a3461-cd8a-40c2-b39a-c0c3b25a164e,11134,2016,0.0
+1a62267b-318a-4aca-90ea-dd7aa256fcff,7495,2016,0.0
+1c389a3a-73c4-4c66-b1ac-7e77399c8d7a,27186,2016,0.0
+1c972796-60af-4424-aeca-555c08ad46df,16047,2016,0.0
+1d0d2b38-4bf6-4d01-9f17-638a7a3b7320,29416,2016,0.0
+1d4d5420-3b73-411a-992c-dcb2ee050d45,11526,2016,0.0
+1fd1c55e-0fd6-4641-9601-b8023e270a4c,22396,2016,1.0
+1ff738e8-199a-41b5-9609-ca1692492617,16052,2016,1.0
+204a89de-b03c-400d-a682-a677df423d22,19566,2016,1.0
+2121243a-fd39-4d1d-952d-f1d628f53857,28552,2016,0.0
+2167ab71-fc63-4973-a4a1-f2b2f66b30f0,1888,2016,1.0
+2234c231-d2cf-4073-9388-913739ef87f9,13908,2016,0.0
+2694bfef-6b69-452a-b46a-d17d4ebbfe3b,2115,2016,1.0
+298ab955-b491-45eb-bc05-ca9661f7a2c5,29416,2016,0.0
+2d681785-5dd1-4dc1-aec9-2dbc8a346778,16052,2016,1.0
+2dcd1702-48f8-480b-8691-28418e927858,1875,2016,1.0
+2f3fc4b2-ea3e-4f2c-8fde-5916c2b00f06,32574,2016,0.0
+3159e4a7-acbc-48fe-9818-be5fe392ed9e,11533,2016,0.0
+31f05244-ed9d-49a0-b661-1951ae8a0aed,15979,2016,0.0
+326930f2-56bd-4cd3-afc8-a80f88d32a33,32574,2016,0.0
+388584ea-85da-43e1-9c4d-09e172bc0176,24016,2016,0.0
+38f667ed-5254-4c4f-996e-995880394d0b,13078,2016,0.0
+3996550a-fa41-42ff-ad03-59520a545427,147,2016,0.0
+3c7390b5-ece2-4230-92e2-d579a6c22b33,10771,2016,0.0
+3e0093d7-6ada-4a0e-8a3e-0072e1d4d1b0,32574,2016,0.0
+3f2586be-e5f3-4c18-a8aa-ef4fa9dc4757,9931,2016,0.0
+4052287a-c33b-415d-81cb-c8c032260016,32574,2016,0.0
+413b1338-2822-459c-b1da-c0add4bc4c8e,1634,2016,1.0
+4288d3d9-fd87-4ebc-aefc-aef7c8153ec3,11526,2016,0.0
+44bd741f-ab58-4c1b-9f3e-a8c9e9f1fd83,13832,2016,0.0
+4d24d677-47f9-4ced-913d-db5dc381fc85,10648,2016,0.0
+4f180d67-e1b3-485b-91f4-efb5479e56d8,11526,2016,0.0
+4f3910f0-1a97-49d8-916f-5129976ab244,848,2016,0.0
+4fefcd56-3c5b-419d-aaed-96519c84f2ef,16052,2016,1.0
+510c99ef-e229-4570-8afa-c8d6f246e215,33141,2016,0.0
+52842c5f-6dbf-4cf0-a0b6-0aab032fc34a,33224,2016,0.0
+58d54ad6-bd44-4851-ad32-c923b2b6c6a7,2817,2016,1.0
+58f8c0dc-73d6-439c-83b9-8479e074bb8b,1786,2016,1.0
+59e5ba73-9ed6-479a-a96c-47fe24dbb038,16052,2016,1.0
+5a4378a6-f72a-4620-aa76-d2b452f2d7f8,2049,2016,0.0
+5ac60144-a12d-49a3-a2dd-533059228275,9271,2016,0.0
+5c475585-f21e-44de-8f79-500cf525be84,10963,2016,0.0
+5ee19c73-72df-486f-b0ba-3e2b8c828adc,265,2016,0.0
+5f6bf0a8-7825-4c89-abf3-366a4f07b30e,15821,2016,0.0
+65b4d945-844a-4c27-8681-e50802dfe0ba,12274,2016,0.0
+68cbe933-c60e-4e87-8287-f7eb3c79afc3,11009,2016,1.0
+6aa9f93d-d4c4-49e9-9cd4-b2e1851ffdb1,12417,2016,0.0
+6ac632c3-d9d4-4c32-922d-06e87bd44eaf,9385,2016,0.0
+6c04cf4a-bebf-4f14-8a42-057d12ad7fc9,22396,2016,1.0
+6ebf386e-3a6e-48bd-a4b4-7261b1d6cc88,29416,2016,0.0
+71d56f4e-e9d5-4c38-9ec8-44b5f94bd487,33141,2016,0.0
+71ff3bb4-7c86-467b-9fdf-df2b97215f9b,24016,2016,0.0
+734dd15b-eb60-4a7a-82e9-da071792ec5c,12417,2016,0.0
+73549ab3-2aac-4f0d-956a-f0a666f7a823,15821,2016,0.0
+741b3d5e-bfd9-4a3d-9da4-f919195e798e,13943,2016,0.0
+744ff429-79b1-4402-9e30-c4107fe1b959,8499,2016,0.0
+7496f868-cbbb-49d2-be02-3c0e3b260890,11526,2016,0.0
+75118564-65e1-44c5-9cbe-5a021f8a56d4,12414,2016,0.0
+769f1b92-9082-4149-8753-9eefec462d40,13248,2016,0.0
+76dd177f-bb34-45a1-80b2-f03a12807985,15664,2016,0.0
+794113f6-3523-4758-936c-c77fc955a547,147,2016,0.0
+7a37d7f1-d4b6-4ef3-a30a-e9386d67a956,15979,2016,0.0
+7b816bba-d173-4503-805c-a3837ee8855b,29416,2016,0.0
+7bb02b80-297d-4063-96e0-a83fbed04547,13943,2016,0.0
+7d620b52-2966-46d9-a470-5d18afd37e50,12417,2016,0.0
+7f781843-f57f-41ef-af16-904d147e4c32,28552,2016,0.0
+8179525b-caa0-4e7e-8f9e-06f67d482ba8,12414,2016,0.0
+820ab1f7-02f6-4176-a59f-1ce096d9285b,16047,2016,0.0
+82331f91-b4ff-4e65-9d0e-26284f4a0191,24016,2016,0.0
+82b4b1a3-1deb-47bc-8cd4-8563baef1866,10648,2016,0.0
+8322812c-f209-43ae-8baf-ad7df143c36f,32283,2016,0.0
+83ba20f8-8dc6-498f-bd34-daf1caaa232d,28552,2016,0.0
+848c8dcb-71d4-4782-b5d3-10b807a504b4,31839,2016,0.0
+85c452a8-db70-4f20-997a-653d8b925c2a,9237,2016,0.0
+86cbc7f8-ada1-4d9f-9045-ba4a83c04dc3,11009,2016,1.0
+87405ce4-f2ab-4040-ae09-db3c54c3c6cc,18858,2016,0.0
+889edcb8-a767-44f2-a0fe-ba1d0ba8d1c2,25159,2016,1.0
+88e255cc-eeb1-41d4-92f8-a7f6cd0f1b64,9931,2016,0.0
+89d954c7-7089-427d-b24c-2351f8120749,9271,2016,0.0
+8d9d5846-68b6-4910-bff5-928912a0363c,136,2016,0.0
+8f0c56b9-3802-49fd-a9a3-4dc29f15bc43,9931,2016,0.0
+8f193e3a-99bf-4071-8e8f-5cba31cf6858,18654,2016,0.0
+90542cb5-e413-43c2-a554-c98596889d65,15821,2016,0.0
+90fc0b1d-0482-40b8-821c-c8d44d2a2255,32641,2016,1.0
+921e006d-dec5-42c6-9f1d-50f0e842a126,11427,2016,0.0
+951d940e-7e9c-44d7-b95c-3bbe90484865,10648,2016,0.0
+95f3429b-88df-409a-a756-d4ff1ebc0ec3,20668,2016,0.0
+96fb0a0c-1837-45e4-b832-08fe03054ece,13832,2016,0.0
+974019b8-11da-4da3-9cd2-65d1b2bf133d,31839,2016,0.0
+99d603c8-7edc-4f99-85c9-ffca4783d103,1349,2016,0.0
+9af6f54e-a721-4285-8eb2-6d4a8aa9d164,1634,2016,1.0
+9cb464ae-47c5-4f06-b61d-d5f7d8422263,31439,2016,0.0
+9e0f73ef-54cc-46a3-80c0-4411bb4c1377,24016,2016,0.0
+9e16f1bb-7f76-4f19-9ca1-967f58bb4ebc,21481,2016,1.0
+9ffc173a-bc4f-4586-93ca-24372f1d36ca,12274,2016,0.0
+a0097695-fd08-4490-8562-e2afa78211d0,9271,2016,0.0
+a01bda45-d9a4-4e1c-b5a0-75d37d7d629a,10648,2016,0.0
+a01e7a9f-1b70-4278-b809-e0532449c4d4,10584,2016,0.0
+a0810a57-867b-434b-baff-d923d09ceba7,20792,2016,0.0
+a133021d-e5ca-46c3-a044-b9db7cd8aab3,29136,2016,1.0
+a388091c-f4b3-4649-8e2e-695421336e91,9931,2016,0.0
+a5be2fd8-0b0d-432a-90e7-d892eda5477e,817,2016,1.0
+a64e9663-4a50-46a1-9724-b04bb78b80e1,18374,2016,0.0
+a7feb907-02f7-447a-9929-a3aeb44d8d70,1853,2016,0.0
+a9a665c9-29be-4ac1-b664-621c53838933,32283,2016,0.0
+ac781be0-1e36-4d5c-90d7-059989eb8f6d,32878,2016,1.0
+ac928d6d-387f-407b-ab8c-dc7185685fd7,9931,2016,0.0
+ad2a79d9-c86f-4fa6-8e71-ec7d7a3cbc9b,25732,2016,0.0
+ad909fb5-8c28-4812-b6b9-0f495a088a8b,27097,2016,1.0
+af03f089-6ebb-498a-a037-b417835f727c,29499,2016,0.0
+b560d3af-f9f0-4388-a0ff-b53f4eaa25f4,29416,2016,0.0
+b5fdb633-fee9-43b6-b894-a870d0d55dfc,13908,2016,0.0
+b6c3cf89-1f41-49cd-8bb7-25329d846c4a,10963,2016,0.0
+b71ae93e-0f72-41ca-80e0-5cdb87328e2c,31795,2016,0.0
+bb127788-bafa-400d-9823-e8f70223665d,16086,2016,1.0
+bdb05e87-5bdd-41f0-b793-29171a93eb5b,12414,2016,0.0
+be2ad66d-d6db-4830-95ce-4a34c332a198,9307,2016,0.0
+c1ceca45-6b7d-4768-a00e-f820b2e0571d,16086,2016,1.0
+c1e5d453-bdbc-44ae-9755-a5e2369a1696,28552,2016,0.0
+c4c2bdb8-a943-4aaa-8341-68d0651b2e30,11427,2016,0.0
+c4d089d6-3c8c-4b67-b3c6-be4a5514c920,26645,2016,0.0
+c61cf5b6-7808-4c86-997f-47470f30c97c,23862,2016,0.0
+c74a217f-09d7-4d74-9c53-02493ea6265c,9931,2016,0.0
+c7e0d2fd-8e37-4c40-ab39-bcde2d479000,29416,2016,0.0
+c88b1817-3dde-4472-8ccb-1c1a8731333c,15307,2016,1.0
+c985bdfa-160a-4a22-ba06-be51de23c199,15821,2016,0.0
+cc07b37d-e3bd-43c8-93a5-a407702662c5,15276,2016,0.0
+cd9e810e-7284-4c3a-b752-a8e6f68be86c,9307,2016,0.0
+d0a411f9-930d-46b3-91ba-224295fc881e,30183,2016,0.0
+d0f03f46-af0c-415b-bc3c-dcf62a4d4aeb,15979,2016,0.0
+d58361f8-a500-4dfa-9aaa-493ffbe07fa3,1853,2016,0.0
+d64fe800-855c-4749-bbdf-ee010726ca52,15979,2016,0.0
+d797d26b-ca30-4f0b-b164-313440fd9a5c,24529,2016,0.0
+d9dedeed-fb0d-43fd-8d16-81ecc8f8ef13,15664,2016,0.0
+dafcb6db-6ea3-4b4f-8158-18446fadf2cd,15979,2016,0.0
+dce69cfd-2426-4580-9606-5df5cf59e721,29416,2016,0.0
+ddc1258c-06a4-4c67-b67b-23a5e83ad59d,1349,2016,0.0
+ddebaecb-3088-4d47-bd88-47d6b6e84417,29416,2016,0.0
+def30f84-1087-45c4-b628-53fea3becfb5,32641,2016,1.0
+df1685dc-b75f-431a-a13e-d20887855be6,1973,2016,1.0
+e1e1d1b2-206c-42f2-b46d-d36758b1c9e2,28552,2016,0.0
+e1ef1a03-ed3b-44d9-9ade-325f80e296a6,12613,2016,0.0
+e2f9db42-bbd7-45ee-abd5-9435841b4f50,29416,2016,0.0
+e6004ad0-ad34-4908-9f8b-bacdef16f5c5,16059,2016,0.0
+e84d8388-169e-41ff-8f14-624f7fcd77f6,26645,2016,0.0
+eb721b6e-3c4f-423e-a1f6-2cc9784fbcdb,1853,2016,0.0
+ecdecdde-e011-4f04-97b1-0aeb39733534,8419,2016,0.0
+ed5fdbfe-d06a-4fab-82cb-4cda6c357bb7,16059,2016,0.0
+ef4dab2b-503c-48b5-96e6-b32ae4e0cbfe,2205,2016,1.0
+f09d90eb-9a69-4b93-a9d1-21e38630a3b0,1853,2016,0.0
+f17bd922-fd48-4c5a-bfae-833e15c4a7a2,7495,2016,0.0
+f302bf4f-0904-4485-890a-06f04f11e2ac,25552,2016,0.0
+f3b7e680-534e-4477-a7d0-0a1c5ef2232c,32283,2016,0.0
+f3da196b-b042-4be0-a998-2cf244696d9d,27186,2016,0.0
+f40d0fdb-751c-469c-ad79-097d664cee48,6402,2016,1.0
+f4d15543-c901-4305-8c7b-5e6ea06b0b5f,27097,2016,1.0
+f5de11b5-bc85-4fa4-b3e8-fb1eb7919a83,8419,2016,0.0
+f6388614-43e8-4925-b3af-0e7fab072b58,32176,2016,1.0
+f6c03b98-00b9-4685-bf35-9c32636630c3,12414,2016,0.0
+f7a7014f-41ed-4403-b130-a254bbd1f9ae,15958,2016,1.0
+f8656149-7afa-4b5e-a8fe-b8d9f3a65edd,1853,2016,0.0
+ff1863d1-3866-4f52-b1c2-d5cf5a4d5cc5,10648,2016,0.0
+ffd2f70e-a502-4ded-bf1f-fc0a8523c713,1853,2016,0.0
+0136e217-fdb5-462d-8f66-2587e186b72b_MALDI1,6402,2017,1.0
+0234dc17-0c18-46f2-b20e-4770249c6270_MALDI1,34578,2017,0.0
+03046c3c-6b9a-4b92-a1e4-ece9377276b6_MALDI1,13078,2017,0.0
+04bd881a-6f08-4365-a00e-006f6262ce02_MALDI1,24067,2017,0.0
+04dd4011-36de-46ae-9a83-d299aa494f92_MALDI1,33717,2017,0.0
+083a2fba-748a-489b-aeaf-f909056a4a54_MALDI1,20668,2017,0.0
+0a971d4a-6469-4c21-afb3-adccc7472d5b_MALDI1,21072,2017,1.0
+0da5f21c-34c6-4e2b-93ee-6f2ef5c44d34_MALDI1,8076,2017,0.0
+0e2c4882-aa30-4467-a46d-6fbc1547a3b9_MALDI1,14242,2017,0.0
+0ec02dd4-f554-47a1-a1ad-67f477db5f23_MALDI1,19285,2017,0.0
+11ba7656-2bc9-4bec-9f8b-2be388d15bf5_MALDI2,9935,2017,0.0
+135a650d-d884-4ac4-b145-52590896b704_MALDI1,8931,2017,0.0
+15785eb0-3789-41e5-a38e-6bfe52fa1a6d_MALDI1,6101,2017,0.0
+15fda664-923e-4189-842f-ac2260bfc1ac_MALDI1,14944,2017,0.0
+16624b80-23af-47de-ab5f-4c068414504e_MALDI1,11711,2017,0.0
+17abf28e-73b4-4cfa-93ff-9442e5babbc0_MALDI1,14843,2017,0.0
+18c68fa2-8f6d-4017-8dfa-a92d76114477_MALDI1,28435,2017,0.0
+18d56f2e-0d96-4878-a676-de3f822abba2_MALDI1,13877,2017,0.0
+1901cfad-15d2-4c72-b133-ce7aaf58c840_MALDI1,28919,2017,0.0
+1981fedd-8902-443c-8da5-13b35256226b_MALDI1,27455,2017,0.0
+1d849e5c-d6af-4b54-b697-9c11ce7d2646_MALDI1,21072,2017,1.0
+226975e7-e16a-44d3-8e92-6440c5daff00_MALDI1,8076,2017,0.0
+26454bcf-33be-4974-a661-abb7655918d9_MALDI1,13078,2017,0.0
+26582fe6-e3ea-4fde-95dd-eb2dd7541586_MALDI1,16213,2017,0.0
+26eaeb3b-7462-48c4-aa22-54fa72cb8ca8_MALDI1,12414,2017,0.0
+27e7d85b-bc52-438d-8e6d-f2fcabb3b773_MALDI1,8076,2017,0.0
+287b9cc9-fbbb-456d-98c0-47c335ae9db0_MALDI1,34578,2017,0.0
+2d936f07-35c1-4f0f-b906-9693f705eb6c_MALDI1,27042,2017,0.0
+306576be-2c9d-46bd-8e4e-44537c7c4dc8_MALDI1,31839,2017,0.0
+31b78806-f356-438d-a1e5-2a06b37f48b5_MALDI1,18566,2017,0.0
+31f1ad6b-8676-4a42-97a6-d166e0db3201_MALDI1,34578,2017,0.0
+322cf66f-b747-47c9-a762-cce025e0bf4d_MALDI2,8734,2017,0.0
+33a342b3-1dc8-4dc6-946f-4cb9fc57a5a2_MALDI1,14701,2017,0.0
+340a3022-32cf-4e0d-8a2f-b54fa3daee7f_MALDI1,21072,2017,1.0
+3478669d-ca49-45ea-b93f-b172ff598fa6_MALDI1,21072,2017,1.0
+34bc36ed-39cb-4655-bc62-51e241c76cb7_MALDI1,34578,2017,0.0
+35bb1668-d2c9-4af5-8b43-b5e8d8cf6ceb_MALDI1,3179,2017,1.0
+36165552-66f9-4fef-8d7f-f6b837a45733_MALDI1,34423,2017,1.0
+36a2f845-23a7-46ba-b69e-5ed9313757e1_MALDI1,28919,2017,0.0
+371a883f-2939-4160-b370-59368702aef2_MALDI1,22007,2017,0.0
+38eb25a1-5257-4890-8f35-d36992716fe2_MALDI1,23479,2017,0.0
+39792d80-5c8a-4b4e-858e-73d76484eb6f_MALDI1,21072,2017,1.0
+3a3e02ff-fe6a-4f15-82e7-64fe8dd0e46d_MALDI1,33408,2017,0.0
+3a953e38-d805-42c1-aa68-b1f7b8ed49c0_MALDI1,28919,2017,0.0
+3c1fa815-a0bf-4136-80cf-f973af513b16_MALDI1,30824,2017,0.0
+3c5c78ab-591b-4421-bd43-9d0202319487_MALDI1,18566,2017,0.0
+3ddacf50-2676-4744-94a0-a75d341faedf_MALDI1,18259,2017,0.0
+3e65abb3-5c90-424f-a057-6a4a520b3c56_MALDI1,29416,2017,0.0
+3f20227d-1797-45c7-a223-9e3e96aa0567_MALDI1,27394,2017,0.0
+40d99644-d4ee-4b3a-8ff2-fab6b4ff11e8_MALDI1,10244,2017,0.0
+40d9fe00-46ad-4a6e-9e35-728cdce2ce6f_MALDI1,1684,2017,0.0
+4206acb2-abbd-4e07-b0ac-a28c2d0e3c0e_MALDI1,13078,2017,0.0
+4296e2a0-7b9c-4cc1-924a-da6b63c9d3be_MALDI1,34578,2017,0.0
+42cbd111-bd3e-46db-a8cb-d2a290ecf396_MALDI1,11711,2017,0.0
+43487090-cb88-4e72-a82a-2fd1e5c6e50f_MALDI1,9918,2017,0.0
+43d5e6b2-7f50-4445-842e-b4fe4634816d_MALDI1,14383,2017,0.0
+43e9b08d-9c40-4caa-bef2-500895a0696c_MALDI1,28919,2017,0.0
+44ba57c1-3eef-413c-a0c8-c31de7d13227_MALDI1,6101,2017,0.0
+4558c2f3-e03b-4f4d-b6e1-fcd4cb7f9c46_MALDI1,16882,2017,1.0
+463a9e60-eb29-41c8-ad54-981d4cd8fc4b_MALDI1,17033,2017,1.0
+476d5980-d3c3-401c-a7be-50518a470e1f_MALDI1,2468,2017,1.0
+47d59afb-d59f-40e7-b2ac-7349a0ac252f_MALDI1,25605,2017,0.0
+482d39fa-cd7e-474f-bede-5ec108f1c2cb_MALDI1,18566,2017,0.0
+48796f7a-6c0c-4a94-9a9f-d627fe308d2d_MALDI1,21072,2017,1.0
+4a121077-193f-4373-836d-ea045e71ec79_MALDI2,9935,2017,0.0
+4c4f51b9-3b29-47c5-8662-156c6be55031_MALDI1,23479,2017,0.0
+4e4d2803-36f8-48a5-95a2-1e2346ab15e2_MALDI1,14855,2017,0.0
+4e5ca643-22d5-42ca-8b81-796fc8ef27b3_MALDI1,14423,2017,0.0
+4edda18a-808a-4c95-8f1e-113d4d90a6e2_MALDI1,2011,2017,0.0
+4f25a427-6846-4f06-b3b8-45d29b2b9c6c_MALDI1,22323,2017,1.0
+501278b6-371b-4cea-923a-c80a252d5fad_MALDI1,4504,2017,0.0
+5047cfad-061b-4f93-811a-2296d9cd712c_MALDI1,7765,2017,0.0
+520d7532-8447-4415-a638-e3ddcb0014ef_MALDI1,18566,2017,0.0
+56aa5929-2490-4b53-ae9d-839f0c37e46b_MALDI1,16882,2017,1.0
+578f42bf-f4c8-4d2c-bec0-b197322ff7db_MALDI1,20668,2017,0.0
+5833e5d5-c258-4891-8ec3-c805892b0659_MALDI1,19566,2017,1.0
+59db9317-3920-4b51-8d5d-2bb1df2c0958_MALDI1,8076,2017,0.0
+5c23e589-f480-4e2b-96bd-3a197e5b8f61_MALDI1,34319,2017,0.0
+5e039742-d3c4-45e8-8695-b82eb18cfb38_MALDI1,4056,2017,0.0
+604cb933-054b-480d-8e5e-e3a911cac53d_MALDI1,20668,2017,0.0
+608bd7ec-0be8-4485-ae79-89665f2f47b7_MALDI1,16576,2017,0.0
+64373d1d-8b1d-45d2-bc9c-7ad538f27968_MALDI1,21072,2017,1.0
+64f03e70-6a80-4044-9aee-3c5b2aa0b932_MALDI1,18566,2017,0.0
+6541edc5-cbd5-4d2a-9aef-b106c83d6adc_MALDI1,21195,2017,0.0
+65e918bf-7310-4d10-badd-8411fc61af0d_MALDI1,13972,2017,0.0
+674ba755-ea02-47c5-b287-e91635b2b511_MALDI2,32708,2017,1.0
+676cfb26-2570-4bb9-b631-27e89696ef6a_MALDI2,9935,2017,0.0
+6775c9b0-c91b-4294-94a1-6ae9108d848b_MALDI2,16046,2017,0.0
+68ae394f-c44b-4260-bcfe-f2f921d85e05_MALDI1,9918,2017,0.0
+6ae340c5-721c-4b31-9a92-796fb13e122f_MALDI2,16046,2017,0.0
+6bea04bd-bb8c-4b78-b88b-95abc45a7745_MALDI1,8076,2017,0.0
+6c39fe30-5f48-44f9-bdf2-3be8aa3cd896_MALDI1,21072,2017,1.0
+6c9a3c12-8c9a-495d-a8e7-7a5f56e9d056_MALDI1,14423,2017,0.0
+7008769b-dba2-4180-9636-9d130347381a_MALDI1,9918,2017,0.0
+71351036-04f9-40cd-bf96-abc6a89082f5_MALDI1,6402,2017,1.0
+71aacda8-ac45-4a0a-9a42-113b0dde7604_MALDI1,16052,2017,1.0
+744a0883-6746-4393-9b9e-276e739643ce_MALDI2,4521,2017,1.0
+75453a65-b1b8-44a4-8854-9959b00432af_MALDI1,16882,2017,1.0
+759ec9c6-4751-4b74-b85a-a684768067a8_MALDI1,21321,2017,0.0
+79bdf0e8-ebed-4ab8-9940-9f7f3f9fc5af_MALDI1,24067,2017,0.0
+7a9c10a2-2b4d-4630-8c40-8cb330145d08_MALDI1,10631,2017,0.0
+7ba8f04d-9d57-4c1f-a963-9bc7acb44002_MALDI1,9918,2017,0.0
+7bde81ed-9de3-47eb-9612-d879e64709f6_MALDI1,6101,2017,0.0
+8065dfcc-ee90-4a09-b4eb-d8a3fc9b9e23_MALDI1,3959,2017,0.0
+81523b23-4b85-4616-8df0-ac84c086fff9_MALDI1,24067,2017,0.0
+81fd6f3b-42b2-4a53-9034-242290bae4df_MALDI2,28552,2017,0.0
+8205cae4-28f4-4103-be07-f129a5fedc71_MALDI1,11789,2017,0.0
+820a5fa3-ffda-4419-a31c-98cbeed8ac67_MALDI1,28732,2017,0.0
+831bb4c0-840d-42b7-a7c9-f81feaf170d7_MALDI1,14242,2017,0.0
+85127768-4611-4793-9ec1-ee8f51bddd34_MALDI1,18947,2017,1.0
+85350059-d026-416c-bbaa-b1b604e63834_MALDI1,11711,2017,0.0
+86427ef6-6898-42b4-afd5-639eecc4dfb7_MALDI1,16052,2017,1.0
+86f61fd0-9f5c-4c5e-8978-be65cc242ef1_MALDI1,24067,2017,0.0
+8734c335-dbb1-4cb8-83f5-cb6c59fdb392_MALDI1,27042,2017,0.0
+8774b5a0-396e-4b20-910e-d46888353945_MALDI1,29416,2017,0.0
+88a1b3a1-61fe-4a36-9952-773f1502f0a5_MALDI1,11711,2017,0.0
+89f7bf57-5c59-4ad9-b88a-21d0397748cc_MALDI1,14242,2017,0.0
+8ac61da9-e879-471d-8859-fedda8d182b2_MALDI1,29416,2017,0.0
+8bf7ef4d-d4b0-4a78-997f-3c6c7fcf2570_MALDI1,7901,2017,0.0
+8e400f79-56e2-4b79-99a0-1a2ecce600f2_MALDI1,30824,2017,0.0
+8ece44f7-c585-428a-9856-51a8bb692a97_MALDI1,29416,2017,0.0
+95f5cdbb-5e1c-4079-8d0e-ba34121416cb_MALDI1,6101,2017,0.0
+9679b340-ccd9-4b01-bc7c-b56c5540439d_MALDI1,7765,2017,0.0
+97bff196-ade4-4eb2-9947-af4daa36821b_MALDI1,20668,2017,0.0
+97ff75c5-9fbb-47cb-ae11-f0366bf0230e_MALDI1,11711,2017,0.0
+9805c633-690a-4761-8716-5bd050ad62ec_MALDI1,2922,2017,0.0
+99464f8c-ae57-474d-802a-85b183e4ec4c_MALDI1,3648,2017,0.0
+9b28fa94-e4d6-4d63-925c-e6db24835956_MALDI1,18259,2017,0.0
+9c23df8a-c749-43ef-8798-87512655a472_MALDI1,16529,2017,0.0
+9c5c0484-e195-4cef-860e-7ac38f6a7d03_MALDI1,7765,2017,0.0
+9da4b80d-ef58-49bf-97bd-5c59c2ccc2df_MALDI1,12624,2017,0.0
+9f1e08a4-3853-452e-8a94-c4159c8be0dc_MALDI1,9918,2017,0.0
+a0a4ad73-e5b3-4f3b-b333-4d7005a6632d_MALDI1,7901,2017,0.0
+a0be66bf-a0e4-409b-884e-d03d4c032cb9_MALDI1,6101,2017,0.0
+a13428b1-42be-4a63-b284-a1ca466bcf88_MALDI1,27412,2017,0.0
+a1916677-5b7e-4f2d-b53a-4c5bbdfa1a2d_MALDI2,17178,2017,0.0
+a826e67a-0935-46b6-8078-47382ce2144e_MALDI1,4056,2017,0.0
+a9306567-b87a-4989-850c-77fc7a5e29a3_MALDI1,6101,2017,0.0
+ab5b8755-94d5-4d6d-a751-d39874b6d767_MALDI1,34423,2017,1.0
+ac432aab-94ef-443e-b038-b347e50f4291_MALDI1,16877,2017,1.0
+ac856646-b3d4-4f23-9e2e-8863d0529a7d_MALDI1,16576,2017,0.0
+acbaa7cb-6951-42c7-b3bd-3a5bb8281cb3_MALDI1,12447,2017,0.0
+af31b51d-26e6-4ac6-906a-7a2220db16b5_MALDI1,25147,2017,0.0
+afca0fab-9b8a-43f3-90c5-6a4e171ec376_MALDI1,27412,2017,0.0
+b040b3b6-2a8b-4cf1-942b-d3ce03840f32_MALDI1,817,2017,1.0
+b14e3173-a38c-49ad-b3af-b5135c152212_MALDI1,9918,2017,0.0
+b274d473-0e40-4947-a162-4ff59d807454_MALDI1,22007,2017,0.0
+b2efe003-77ee-44a0-9af0-96bcbe193850_MALDI1,23742,2017,0.0
+b3eb0841-d23a-4e63-a7b9-da63671fe94c_MALDI1,3625,2017,0.0
+b46bacd2-1d1b-4b22-89b3-44f9cc503001_MALDI1,34578,2017,0.0
+b49120c2-b039-481a-843d-22b45e268580_MALDI1,28919,2017,0.0
+b6ea1299-358f-454d-8891-46da8411c51d_MALDI1,8076,2017,0.0
+b7e78e02-0be7-4715-a72d-6c9018758ebb_MALDI1,34578,2017,0.0
+b9ef5850-d481-420f-b659-fbc8dd63b966_MALDI2,28552,2017,0.0
+ba194bb2-6d2c-484c-82fc-197dd72f92eb_MALDI1,10771,2017,0.0
+bb6ba628-0e92-45d3-bf72-2feb49ada9d6_MALDI1,16447,2017,0.0
+bc11e899-be1c-4d96-9a8b-3a95eeb5173d_MALDI1,33717,2017,0.0
+bfc5c170-b5b3-4127-b92e-8cb79140c164_MALDI1,21072,2017,1.0
+c0033fcb-d095-4b6a-924a-ac22bddfd062_MALDI1,6376,2017,0.0
+c03eb11c-a6c7-412b-a694-2d8d40f49e46_MALDI1,13078,2017,0.0
+c08e64f3-f2c5-49d1-a724-af5195c90567_MALDI1,9918,2017,0.0
+c1aa900d-5d18-4895-becc-ea91990ab90c_MALDI1,34918,2017,0.0
+c1b499ee-373a-40b3-8143-cee4943d59a2_MALDI1,31839,2017,0.0
+c365ad56-ebcb-420f-8755-9f3b1659b600_MALDI1,2162,2017,0.0
+c3b55cfb-e45f-447e-afab-95e46442bdc5_MALDI1,1701,2017,0.0
+c3daf185-abff-43cb-97b9-76794408df68_MALDI1,21072,2017,1.0
+c67d6688-1c47-41f7-92ef-fe0b7675143c_MALDI1,6454,2017,0.0
+c6d5daba-0c40-43d9-9b83-81a6585160af_MALDI1,11711,2017,0.0
+c72cb89d-2a95-4627-b9f7-24d68d971aba_MALDI1,11711,2017,0.0
+c8d377b5-b06e-4750-abc2-c1be016bae3f_MALDI2,4504,2017,0.0
+ca30a3ab-a61c-48ba-a44d-221192fc6e7a_MALDI1,2051,2017,1.0
+cf7ea95f-0d91-49f8-aa5e-6d83dcbbd90d_MALDI1,16576,2017,0.0
+d002808a-2e00-4c36-9a92-bee6852488a4_MALDI1,16529,2017,0.0
+d1923f65-8bff-48ad-aa95-878755506116_MALDI1,17033,2017,1.0
+d2d1487f-8574-41d5-b850-950f4f5b2ee5_MALDI1,21966,2017,0.0
+d3b624cf-0e01-466f-84f2-3a1da7de0b62_MALDI1,13877,2017,0.0
+d7903ad1-628d-4628-8dab-63f48b364464_MALDI1,6102,2017,0.0
+d9beca76-d402-4b29-914e-89b9dc043aaa_MALDI1,6101,2017,0.0
+dabed574-f6df-4a74-a520-967aedd94e49_MALDI1,24026,2017,0.0
+dc5b7263-b636-4984-b0c9-df86665a4500_MALDI1,12996,2017,0.0
+df80020b-d236-4ab2-be2b-ab64fe41f66a_MALDI1,20668,2017,0.0
+e1266e14-aa69-4bd4-871a-9e80e6c22008_MALDI1,452,2017,0.0
+e4d35b84-df0c-4418-9f35-842f7f7398ba_MALDI1,16447,2017,0.0
+e59e2fb1-e157-4e50-b983-aff27f362426_MALDI2,15958,2017,1.0
+e6914064-73f9-4847-8e3f-20aa2c1b2022_MALDI1,34423,2017,1.0
+e72f2fd1-69b2-462b-a486-96c547991ea1_MALDI1,27455,2017,0.0
+e8ae7c30-f3df-455b-971f-a85692039b22_MALDI1,34423,2017,1.0
+eadcc98f-845a-4c34-bbe5-db07b9251b4a_MALDI1,9448,2017,0.0
+eb2ba2af-a6fd-4273-8d8a-19e0f63168ef_MALDI1,11789,2017,0.0
+ece697b0-49ae-4803-a381-1d9a89dd3cfe_MALDI1,14423,2017,0.0
+ee0aff9f-ac28-4a6c-a5d4-9b77b19abe31_MALDI1,19179,2017,0.0
+ef73e258-65c7-4483-9863-ec23f0c17e63_MALDI1,30824,2017,0.0
+efae8165-525b-42fc-bf04-72ca2453f1c4_MALDI1,2051,2017,1.0
+f08775df-5c11-47ea-8469-7ea0215edde4_MALDI2,35654,2017,0.0
+f0f5467a-fc9c-4118-9367-fe95e9dbb1b6_MALDI1,27042,2017,0.0
+f10393c0-8725-493e-9856-971aeb9a65be_MALDI1,7901,2017,0.0
+f6477497-4fd3-427e-83e5-18da6bf696b9_MALDI1,2011,2017,0.0
+f6e10263-766d-49e0-8bc7-dec72a44c816_MALDI1,25147,2017,0.0
+f7214553-003e-4fef-aa9a-2359a8e58d11_MALDI1,27042,2017,0.0
+f73dd2dc-d1dd-4fa6-bfe7-577c6d285584_MALDI1,817,2017,1.0
+f84af741-d4c9-4f60-8431-8dd63bdf35a0_MALDI1,27042,2017,0.0
+f94a27fd-3bcf-467f-9edc-cdb375cfa2ee_MALDI1,4056,2017,0.0
+fdab57be-979b-4117-846a-f467aea138de_MALDI1,127,2017,1.0
+ff005b28-f944-448d-a915-a0b05d57e232_MALDI1,21072,2017,1.0
+01e1de38-c857-4ad4-a79b-9f60dd193117_MALDI2,36659,2018,0.0
+023935c6-d33b-4723-bb81-4652953818cd_MALDI1,19261,2018,0.0
+02f772fb-f293-40e9-899d-6123760b45d0_MALDI1,17141,2018,0.0
+0544e2d9-850f-44cc-b650-798f620e37cb_MALDI2,29014,2018,1.0
+05dad1e6-be57-4375-85f8-a5eaa6710b25_MALDI2,31839,2018,0.0
+0ad5414b-363f-457e-9aa4-88b54f9cfbb9_MALDI1,7761,2018,0.0
+0b1a83a7-575c-4586-b397-7c1fa8bae84f_MALDI2,37038,2018,0.0
+0bbee3c5-2c0d-4890-9b3f-0883dc43d6c0_MALDI2,17432,2018,0.0
+0ca6556e-baec-4e4b-bac7-9843dd36ea1a_MALDI1,9093,2018,0.0
+0df76a47-3a00-4ad5-8f52-cf38fb5e07fb_MALDI2,14616,2018,0.0
+0fe2e4aa-d8ff-411a-8a6d-c79774194aec_MALDI2,19538,2018,0.0
+108d4d43-a25d-46c3-a972-a3cebdd6d58b_MALDI1,26758,2018,0.0
+11c3cea0-7053-4350-bd6d-90ac3159b4f2_MALDI2,30586,2018,0.0
+129ff918-f624-406b-9059-f002a027568c_MALDI2,6103,2018,0.0
+14ed5698-171e-429e-99e9-69cf3866c3d9_MALDI2,6402,2018,1.0
+1554b714-1f55-4434-b1d9-1181919ee6fb_MALDI2,20668,2018,0.0
+15982ec2-2598-452a-bf57-b1b464424af2_MALDI1,8242,2018,0.0
+15bf7fda-daab-423b-b9da-8c41a1361214_MALDI2,12414,2018,0.0
+1709ce96-7704-4f42-89fa-af4b13938578_MALDI1,114,2018,0.0
+1805562a-92be-400c-ba35-00dba52bbb3f_MALDI2,7003,2018,0.0
+1987177e-6ba3-4a20-848e-f7d9b5184277_MALDI2,10584,2018,0.0
+1a9e4991-96d9-41d4-8ad4-2450b9ece821_MALDI1,14066,2018,1.0
+1c5afdde-d67f-444e-a77a-713b7c80f49b_MALDI1,17456,2018,0.0
+1d997bd9-5cf6-4f1e-ace7-8a5ea18ddec9_MALDI2,27455,2018,0.0
+1f253fe2-14e3-42a3-bea0-a75d38ae3e54_MALDI2,5739,2018,0.0
+1f3112d5-03e2-4287-91eb-e8214d9686d6_MALDI2,36659,2018,0.0
+1f49722e-ce46-4422-b257-d96d88d36e56_MALDI2,36659,2018,0.0
+1f778e69-dcf7-4735-9674-7fbde6024771_MALDI2,15125,2018,0.0
+205735ed-2b35-40ff-b02f-f73e4aee9acb_MALDI2,22386,2018,1.0
+2452dd4a-c376-4501-be60-4a3538cf85b7_MALDI2,114,2018,0.0
+25bef04c-e5d4-43fa-9828-276b2e9ec07f_MALDI2,17928,2018,0.0
+25d94106-5a61-445b-a2a4-adf5cbe93924_MALDI2,24299,2018,0.0
+2846e3f4-cdcb-47db-92a1-aa225494c379_MALDI1,23704,2018,0.0
+2c9a2672-3809-4e06-9e57-ce1036c77654_MALDI1,36642,2018,0.0
+2cf96ad8-acad-461e-b134-8410ee869969_MALDI2,114,2018,0.0
+2d8b6b71-9533-4b4a-b2f4-5757ead029af_MALDI1,9093,2018,0.0
+2d91b1b1-f929-4113-99ed-a91830cb0da0_MALDI2,35706,2018,0.0
+2fab58e6-4d1b-4bab-86c2-fc7242987655_MALDI2,19261,2018,0.0
+345cbe5e-ad31-4d5d-8b82-9e6b60f06cec_MALDI1,17456,2018,0.0
+355318fd-4502-4fc2-bf31-b98cf86840ae_MALDI2,18912,2018,0.0
+358433e0-a782-4bfe-9c92-a14a7b204c73_MALDI1,10694,2018,0.0
+36b946dc-cef6-469c-a386-d795160e4592_MALDI2,27551,2018,0.0
+36bef237-6b23-4ab6-918d-48c13d2077c9_MALDI1,36717,2018,1.0
+3717de2c-4b7a-4f52-bcb4-19440dfa15d5_MALDI1,467,2018,0.0
+396c0980-0693-4486-8f6c-09205b33724c_MALDI1,23457,2018,0.0
+39b47243-ffd3-4a94-8abe-18763d9390ca_MALDI2,114,2018,0.0
+3a1a58cb-376b-4789-9807-4ee3353d2a6a_MALDI1,36642,2018,0.0
+3a8a99a6-f07a-4483-bd81-21acf22aefb6_MALDI1,28257,2018,0.0
+3b31d084-e4b2-4c09-bd88-938d506a65a3_MALDI1,114,2018,0.0
+3c7498b4-f5de-411e-8d15-a407274df219_MALDI1,13643,2018,0.0
+3cf247b2-2dd7-4a87-8e7d-868c908400a7_MALDI2,114,2018,0.0
+3df09873-59be-4011-83fb-6b7f902c23ac_MALDI2,862,2018,0.0
+3f28ca3b-9aa5-4bdb-b505-49128dd7b58a_MALDI1,17141,2018,0.0
+403b35fe-e144-41d8-9197-0958053b9ee8_MALDI1,37248,2018,0.0
+435e2192-cebb-4238-b844-45e9375fff6b_MALDI2,28927,2018,1.0
+46f52c6f-f53c-45ec-8715-cf5954e68d15_MALDI2,8482,2018,0.0
+491e3ed9-2b39-4117-9d45-a342bb920422_MALDI2,9962,2018,0.0
+495f615d-75a6-44a9-b51e-0335e55b5199_MALDI2,29014,2018,1.0
+4ea95492-3790-4ffd-a774-07cf0e43fe50_MALDI1,114,2018,0.0
+5100be73-0c79-4f26-9dab-e713f284cae2_MALDI1,19566,2018,0.0
+51cd7e27-8297-45f9-88fe-c0b3e77eea00_MALDI1,9962,2018,0.0
+54ff02d6-550b-4bf8-b693-194add8e7eff_MALDI2,27551,2018,0.0
+55c1a40e-abee-4161-9cb3-dba01f58f830_MALDI1,8235,2018,0.0
+5650fc64-6c45-4e09-a548-cd6b66ffe3e1_MALDI2,14938,2018,0.0
+57ea0cee-ec76-41f0-ae84-d798927edba7_MALDI1,7939,2018,0.0
+5837386c-0402-464c-a953-b4513a33ad82_MALDI2,12535,2018,0.0
+58781562-b2d8-4068-952c-5a49626ba7d7_MALDI2,19351,2018,0.0
+5901d634-3f5e-4d67-856f-47d28f246b3c_MALDI1,9962,2018,0.0
+593ab4b8-c4f9-4815-92fc-b864d3db914e_MALDI2,22025,2018,0.0
+5b571577-0efb-48ee-99dc-2ff1eaeea393_MALDI1,21434,2018,0.0
+5b57f138-1a06-4af1-a615-1f7e3f3d52d0_MALDI2,9962,2018,0.0
+5ba0a83f-2426-4b2f-bacf-eaefbfc8b415_MALDI2,5388,2018,0.0
+5d58c605-1df2-4cb4-a1aa-f62726059f3b_MALDI2,5,2018,1.0
+5d7180b0-9618-4c11-adf5-4feb3d1b545c_MALDI2,37024,2018,0.0
+5d8dd2ff-bd2b-4ff8-b3fe-c40fdb217338_MALDI2,2355,2018,0.0
+5e11d6f7-7737-4126-a115-fdb4cdc0ba95_MALDI2,12414,2018,0.0
+5e49ae87-a3fd-44be-9d52-e71bbb7da614_MALDI1,8153,2018,0.0
+5f9d13c1-b08b-4ca0-9d05-38df26ce260f_MALDI2,6402,2018,1.0
+612b8950-fcbc-4d11-a352-4300e614c895_MALDI2,31245,2018,1.0
+61f99ff9-ba18-4ca6-b06b-262f87118844_MALDI2,114,2018,0.0
+63ac1b5f-b388-47de-8927-e5f7beae770a_MALDI2,9895,2018,1.0
+64558ac8-01f6-426b-aa29-44468f428ed6_MALDI2,19261,2018,0.0
+6479b0d0-9889-4974-a178-dec58c2b824f_MALDI2,114,2018,0.0
+6865b441-c90f-4109-a9ed-5fc4cd8db020_MALDI1,24525,2018,0.0
+68ac46b5-1e18-49ab-9179-7ef11619d8d7_MALDI2,114,2018,0.0
+6ba7c9b8-8092-466e-8071-b2f333a056e3_MALDI2,114,2018,0.0
+6d1acdd8-0d63-4c85-ba50-4934e9527fc4_MALDI2,114,2018,0.0
+6d2ca894-0862-4a51-861d-e5c30b597698_MALDI1,5,2018,1.0
+7000a531-ba03-453c-aa17-db320a23cc24_MALDI2,2775,2018,0.0
+701db1ba-a370-4a4e-8050-b1419e796dc3_MALDI2,6964,2018,0.0
+73529127-6957-42fa-a647-a5ffc87b6384_MALDI1,12467,2018,0.0
+7379d937-818b-49c7-8f65-83d2bdfffd86_MALDI1,36642,2018,0.0
+743bbb70-8c10-4bd4-9140-c786ac67afaa_MALDI2,32641,2018,1.0
+75a295fb-2d32-46b4-ad26-d8ebc8fc4c99_MALDI2,32641,2018,1.0
+75d6039d-4bbe-4069-adf5-a00aee5211ec_MALDI1,12223,2018,0.0
+7612b212-f98b-42f4-808c-2867a50db880_MALDI2,13875,2018,0.0
+78f20c9f-8c87-45d3-b015-90378b874894_MALDI2,19261,2018,0.0
+7a44235d-f6b2-4a2a-b74f-bd59f9b30de3_MALDI1,31839,2018,0.0
+7a444da3-66ce-4384-a211-88fdabaf79d8_MALDI2,9962,2018,0.0
+7a45f1e3-5916-4c8b-99f0-bdff21596826_MALDI2,27455,2018,0.0
+7e69664e-b2a5-453e-959f-f031fecdc2f0_MALDI2,27551,2018,0.0
+7fba148f-57ee-4fa4-a385-d9d1f3f72f0b_MALDI1,3436,2018,0.0
+7fc1f799-91a6-4193-b11c-9335120956b5_MALDI2,11769,2018,1.0
+84a20e87-1975-45d2-9045-1596858d93e8_MALDI2,36659,2018,0.0
+854a8d79-97fd-4c54-a8fc-4fdfd3191711_MALDI2,35995,2018,0.0
+854b9ec1-9432-4e13-9462-544998d0ec68_MALDI1,7003,2018,0.0
+8581d9c3-7567-4d79-b046-6020e9b76dc2_MALDI1,17141,2018,0.0
+8700ee8a-89ba-49fd-9967-23ea73cc2144_MALDI2,19538,2018,0.0
+88dfed4f-67b7-423e-b745-34e7fc9b857a_MALDI2,36179,2018,0.0
+88f0bfb8-a08b-4ddd-91e0-1cbe181ad55e_MALDI1,21527,2018,0.0
+8b84d315-b1c2-4609-89c7-fae336272872_MALDI1,19538,2018,0.0
+8cba2565-0e2a-4b73-adde-d47b7d9a70b5_MALDI1,32641,2018,1.0
+8ffc95ff-53f7-486b-af2c-461de4f7a0d6_MALDI2,2521,2018,1.0
+93324fe5-535c-4458-9886-8a9a8668b1a4_MALDI2,3683,2018,0.0
+94abe034-6ed1-4b76-8482-1c36c2e0437b_MALDI2,27455,2018,0.0
+9615394b-6d4d-49ce-8828-3f432e149eff_MALDI2,114,2018,0.0
+965036eb-8cda-4ee1-92e9-de52dc10e8fd_MALDI1,17356,2018,0.0
+971415f8-5080-4d7b-8662-4d280fed7b3f_MALDI2,17466,2018,0.0
+9795150d-be30-4037-a947-753fd329c421_MALDI2,114,2018,0.0
+9d1e6369-3633-4752-8144-8a089fc5ff37_MALDI2,21527,2018,0.0
+9dde08bd-1978-4127-a204-e24fc4a51557_MALDI2,2775,2018,0.0
+9f6b2182-bc55-46d6-a563-8d71130b0729_MALDI2,114,2018,0.0
+a47ace0e-87b8-4733-b4ec-e4435a82b822_MALDI2,22386,2018,1.0
+a48f0433-dcb8-4167-9b52-b7fae3354bda_MALDI1,17652,2018,0.0
+a4b722cc-4857-40c7-8b51-2cf603ee4caa_MALDI2,3683,2018,0.0
+a50e8067-d4ee-4ad7-be2f-233d72d5522f_MALDI1,13643,2018,0.0
+a5acd786-9375-4815-ba18-e0fa62fe10a5_MALDI2,114,2018,0.0
+a5c6b44e-2782-43a6-9f93-edc4d63c943d_MALDI1,14066,2018,1.0
+a5dc83fd-7e31-4bf3-bcee-65b3bc7a16f6_MALDI1,17356,2018,0.0
+a62d7bca-36f6-4f3c-99a5-6d5070fae83d_MALDI2,34423,2018,1.0
+a6d071fa-91d1-4135-8516-4af6336292a5_MALDI1,5338,2018,0.0
+a752754d-a64f-4cef-9bb7-6992608a3cd7_MALDI1,20743,2018,0.0
+a9819ad8-5672-455b-ae7e-922b842c545b_MALDI1,9962,2018,0.0
+ac5a1a71-1428-4faf-a71f-3bc15d6c8be8_MALDI2,11769,2018,1.0
+ac97def1-45ae-4f5c-bedf-2e470af29682_MALDI1,17652,2018,0.0
+ad493361-64b3-4244-a06d-b75b9fa6d9dd_MALDI2,19538,2018,0.0
+ad646663-858f-45d2-b870-8e5d23c7d537_MALDI1,7939,2018,0.0
+b0051a0f-0fe3-4f06-b36d-b9ce510ee53b_MALDI1,34005,2018,0.0
+b0232475-33f7-48c3-a588-067853176a3f_MALDI1,11786,2018,0.0
+b0b5f01b-b852-4969-a9ea-ac73855e47d0_MALDI2,9881,2018,0.0
+b25a6db2-6e62-4dfa-b892-4c0351f36ece_MALDI2,17652,2018,0.0
+b33d87e8-acea-4ad1-90c1-1afe7d0e7346_MALDI2,6402,2018,1.0
+b3520a96-f4d3-45f3-ae7a-d188224cacca_MALDI1,36406,2018,0.0
+b43d1439-cff6-4446-a66b-6444a679a98a_MALDI1,2712,2018,0.0
+b595a0df-a8d8-449f-ba55-8a7b3006766d_MALDI1,7761,2018,0.0
+b5d1304b-7e56-4455-bffe-ec328b1a049d_MALDI2,28983,2018,0.0
+b5efe5e9-56a5-4376-934d-c0bb0d259df3_MALDI2,36717,2018,1.0
+b6061a99-1f9e-471f-935d-a2c486dd0e5a_MALDI2,5388,2018,0.0
+b79cab61-feeb-4bd8-96e9-152db34cecb2_MALDI2,15125,2018,0.0
+b8660dde-fa0a-4beb-8667-6b71c8f55998_MALDI2,12414,2018,0.0
+b9937d73-975a-4f6b-9916-8609363f9b64_MALDI1,2775,2018,0.0
+bb26a67d-e287-4c8b-ba20-22c68e5026fa_MALDI1,8235,2018,0.0
+bbfbf0cf-c9c9-4bff-a9ff-1977bee0d0e6_MALDI2,22386,2018,1.0
+bde8b2e6-cf70-400d-9978-723c3c9fc243_MALDI1,17613,2018,0.0
+be041679-2419-4c6c-a7a3-779834322c26_MALDI2,17356,2018,0.0
+c0628a3f-a4ad-40fa-852c-ff07f9ec396c_MALDI1,5388,2018,0.0
+c202683f-f2fe-4756-a00a-2320932668e3_MALDI2,21742,2018,0.0
+c24166b0-4c7e-41da-984e-e2fe7f4ff9f4_MALDI2,4829,2018,0.0
+c5c517c5-c59c-48e7-959c-2e8664e8d3d6_MALDI2,3679,2018,1.0
+ca27d0da-de8f-4f2f-9b42-ea225b844370_MALDI1,6964,2018,0.0
+ccd4f012-2559-4846-b349-b7b1ba4c4bf6_MALDI1,17356,2018,0.0
+ce42ac28-9dba-415c-8b29-b7b08aab51a2_MALDI1,6964,2018,0.0
+ce955251-6b1d-4bb4-aa3e-8ad3e6ec3550_MALDI2,6101,2018,0.0
+ce9846d4-c6bd-4295-a33c-a389d2a15f0a_MALDI1,6964,2018,0.0
+cf91a720-27d1-4aee-af46-48f6a0fdd904_MALDI2,6402,2018,1.0
+d0338e5f-f7e5-48c3-b997-633de94c7eb3_MALDI1,27551,2018,0.0
+d165dc86-b3d2-4b5c-bd57-1c9093bf014e_MALDI1,7003,2018,0.0
+d238728a-8a32-4c5b-9337-ac1122ceda52_MALDI2,22386,2018,1.0
+d2927dbc-9595-4018-b3cf-f83eea136e96_MALDI2,27455,2018,0.0
+d2c17c80-1f15-452c-9d19-475435c9f5aa_MALDI1,25247,2018,0.0
+d375ff57-716d-4889-a8f1-8a37fc65182f_MALDI1,23457,2018,0.0
+d3cdcb87-8e87-4b21-9f58-2be1ca6bae04_MALDI1,20668,2018,0.0
+d5749e77-ddec-400e-922c-604ed4829988_MALDI2,5388,2018,0.0
+d6a742da-aae2-4fb8-81ed-5fcebc751e7d_MALDI1,5694,2018,0.0
+d6e13616-04ae-458c-a748-cdf8366ee35f_MALDI2,22323,2018,1.0
+d73503ca-a05f-4a8c-b13f-e91864b76748_MALDI1,24525,2018,0.0
+d7ff8575-6398-425c-ad8d-6d76e014f2a1_MALDI2,18912,2018,0.0
+da0d12cf-d50b-433d-8a2a-b83baa64b25a_MALDI2,22386,2018,1.0
+db9ab440-6c63-4a5d-95ef-b893a218fc56_MALDI2,3727,2018,0.0
+dbaac996-531f-4471-bc90-c7abb670d578_MALDI2,114,2018,0.0
+dd01b184-bd2a-4bc4-a698-4ce3e7d15756_MALDI1,36717,2018,1.0
+de746893-3a78-4177-8119-2765bc5c66e7_MALDI2,6402,2018,1.0
+dfbcb420-59d2-4cde-b9d1-8b21aed69c41_MALDI2,24299,2018,0.0
+e0a63af2-4aa2-4a4f-bfb1-d2ef4aef62fe_MALDI2,114,2018,0.0
+e286c249-ceb1-48b8-9b8d-a632123b3c6d_MALDI2,7295,2018,0.0
+e42fc541-ffbb-4dfc-93f8-88c1e101b5d9_MALDI2,8235,2018,0.0
+e43af1ea-f56b-4957-8d53-2b975b4856de_MALDI1,26758,2018,0.0
+e674e4b5-b9fd-407f-8645-646ff1946c79_MALDI1,25483,2018,0.0
+e6d1298b-890f-4d3f-8989-f2d68dfd673b_MALDI2,22323,2018,1.0
+e792a838-27e6-4fce-9ec2-2ed75384ef3d_MALDI2,5871,2018,1.0
+e857f662-79dc-4afc-9f47-83f37ef196e2_MALDI1,30223,2018,1.0
+ea9c8e04-f770-4cc2-83b0-8d1a27b4d3e6_MALDI2,29416,2018,0.0
+ecf55a5d-2615-4722-bb9a-9b5ef72a2153_MALDI2,21671,2018,0.0
+ed2bf991-8b22-4421-a526-680015671994_MALDI1,10694,2018,0.0
+ed313a33-f5b1-4fed-bb3d-51fd75068bc9_MALDI2,14066,2018,1.0
+ee4e1963-231a-4861-9051-c335eeb9cfa3_MALDI2,2775,2018,0.0
+ee5fca97-0a72-4962-9c28-164fcde5fdac_MALDI2,6103,2018,0.0
+eece54be-38dd-4e08-8685-41841a057b20_MALDI2,114,2018,0.0
+ef0e02a0-8718-47dd-bd6e-cc09b27d27da_MALDI1,36717,2018,1.0
+f42c44d9-a939-41c3-b0a6-df166154de08_MALDI1,14066,2018,1.0
+f8568a67-66b9-4024-8681-5b65d546b34d_MALDI2,37024,2018,0.0
+f8c5cf40-bcbe-4e71-aeb5-2d6dbb5d0ec5_MALDI1,10526,2018,0.0
+f8d3ebb9-0d2a-49f3-80f4-f3f217661202_MALDI1,11769,2018,1.0
+f910b88c-2adb-404e-8791-52ff6bba7427_MALDI1,5739,2018,0.0
+fa285feb-820c-4b3d-bdce-d29669b330cb_MALDI2,22228,2018,1.0
+fb57195a-e964-40e3-9883-c54ef48bbbd6_MALDI2,6964,2018,0.0
+fb6061c2-c6f1-4708-9d31-9450c3806df4_MALDI2,26243,2018,0.0
+fbfc1f0d-2e5c-4fd8-b63d-81ef6d5c3d23_MALDI2,22386,2018,1.0
+fce8c978-1f6e-4fe7-9f72-750621456b00_MALDI1,16967,2018,0.0
+fe72a46e-021e-4f0c-b81e-c4c4507e5aa8_MALDI2,114,2018,0.0

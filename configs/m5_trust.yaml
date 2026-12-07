@@ -1,0 +1,22 @@
+# M5 (RQ-d): calibration, recalibration and abstention on SAVED development predictions.
+# No model is trained and no test data are read. Run after baseline_tuned, m3_tuned and
+# m4_temporal_dev:  python -m amr_maldi.trust --config configs/m5_trust.yaml
+name: m5_trust
+seed: 42
+n_boot: 1000
+sources:
+  - {name: cv_baselines, kind: cv, path: results/baseline_tuned/cv_predictions.csv}
+  - {name: cv_m3, kind: cv, path: results/m3_tuned/cv_predictions.csv}
+  - {name: temporal_dev, kind: temporal, path: results/m4_temporal_dev/temporal_dev_predictions.csv}
+calibration:
+  methods: [none, platt, temperature, isotonic]
+  n_bins: 10
+  crossfit_splits: 2   # calibrator fitted on half of the validation patients, applied to the other half
+abstention:
+  min_calls: 10
+  # Limits on the error among early calls. A false "susceptible" call (resistant isolate)
+  # is the dangerous one, so it gets the strict limit.
+  policies:
+    - {max_false_susceptible: 0.02, max_false_resistant: 0.10}
+    - {max_false_susceptible: 0.05, max_false_resistant: 0.10}
+    - {max_false_susceptible: 0.10, max_false_resistant: 0.20}
