@@ -51,7 +51,9 @@ def _label_positions(mz: list[float], y: list[float], ymax: float, min_gap: floa
     return pos
 
 
-def figure(imp: pd.DataFrame, regions: pd.DataFrame, out: Path, peak_mz: float, n_label: int):
+def figure(
+    imp: pd.DataFrame, regions: pd.DataFrame, out: Path, peak_mz: float, n_label: int, k: int
+):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
 
@@ -81,7 +83,12 @@ def figure(imp: pd.DataFrame, regions: pd.DataFrame, out: Path, peak_mz: float, 
             pos = _label_positions(top["peak_mz"].tolist(), ys, ymax)
             for (_, row), yl in zip(top.iterrows(), pos, strict=True):
                 star = "*" if row["consensus_other_method"] else ""
-                tag = " (HH)" if "screening" in str(row.get("region_reading", "")) else ""
+                reading = str(row.get("region_reading", ""))
+                tag = (
+                    " (HH)"
+                    if reading.startswith("tracks")
+                    else (" (mixed)" if reading.startswith("mixed") else "")
+                )
                 ax.text(
                     row["peak_mz"] + 60,
                     yl,
@@ -106,9 +113,9 @@ def figure(imp: pd.DataFrame, regions: pd.DataFrame, out: Path, peak_mz: float, 
         axes[0].legend(handles=handles, fontsize=7, frameon=False, loc="upper right")
         axes[-1].set_xlabel("m/z (Da)")
         fig.suptitle(
-            f"{sp} / {dr}: main importance regions (top-k bins merged, mean over 5 CV folds)\n"
-            "(HH) = region separates HospitalHygiene (screening) spectra but not R/S among "
-            "clinical spectra",
+            f"{sp} / {dr}: main importance regions (top-{k} bins merged, mean over 5 CV folds)\n"
+            "(HH) = separates HospitalHygiene (screening) spectra, not R/S among clinical spectra; "
+            "(mixed) = both",
             fontsize=9,
         )
         fig.tight_layout()
@@ -127,6 +134,7 @@ def workstation_check(regions: pd.DataFrame) -> pd.DataFrame:
                 for y in sorted(train["year"].unique())
             ]
         ).drop_duplicates("code")
+        # only the holdout_train codes are looked up; all other strat rows are discarded
         w = train["code"].map(ws.set_index("code")["workstation"])
         if w.isna().any():
             raise ValueError(f"{int(w.isna().sum())} codes without workstation")
@@ -138,15 +146,22 @@ def workstation_check(regions: pd.DataFrame) -> pd.DataFrame:
         r["auroc_resistance_all"] = [region_auroc(X, y, s, e) for s, e in spans]
         r["auroc_resistance_clinical"] = [region_auroc(X[~hh], y[~hh], s, e) for s, e in spans]
         r["auroc_hospital_hygiene"] = [region_auroc(X, hh, s, e) for s, e in spans]
-        # Descriptive heuristic (thresholds chosen by hand, not tuned): a region "tracks
-        # screening" if it separates HospitalHygiene (|AUROC - 0.5| >= 0.2) but not R/S among
-        # clinical spectra (|AUROC - 0.5| < 0.05); "R/S signal in clinical spectra" if
-        # |AUROC_clinical - 0.5| >= 0.05; otherwise "unclear".
+        # Descriptive heuristic (thresholds chosen by hand, not tuned). In-sample: the AUROCs
+        # use the same holdout_train spectra that selected the regions (optimistic).
+        # With hh = |AUROC_HH - 0.5| and clin = |AUROC_R/S among clinical spectra - 0.5|:
+        #   "tracks screening (HospitalHygiene)": hh >= 0.2 and clin < 0.05
+        #   "mixed (screening and clinical R/S)": hh >= 0.2 and clin >= 0.05
+        #   "R/S signal in clinical spectra":     hh < 0.2 and clin >= 0.05
+        #   "unclear": otherwise
         hh_sep = (r["auroc_hospital_hygiene"] - 0.5).abs()
         clin = (r["auroc_resistance_clinical"] - 0.5).abs()
         r["region_reading"] = [
-            "tracks screening (HospitalHygiene)"
-            if a >= 0.2 and b < 0.05
+            (
+                "mixed (screening and clinical R/S)"
+                if b >= 0.05
+                else "tracks screening (HospitalHygiene)"
+            )
+            if a >= 0.2
             else ("R/S signal in clinical spectra" if b >= 0.05 else "unclear")
             for a, b in zip(hh_sep, clin, strict=True)
         ]
@@ -171,7 +186,7 @@ def main(argv: list[str] | None = None) -> None:
     out = Path(args.out)
     (out / "figures").mkdir(parents=True, exist_ok=True)
     regions.to_csv(out / "main_regions.csv", index=False, lineterminator="\n")
-    figure(imp, regions, out / "figures", args.peak_mz, args.n_label)
+    figure(imp, regions, out / "figures", args.peak_mz, args.n_label, args.k)
     cols = ["species", "method", "region_rank", "peak_mz", "importance_real"]
     cols += ["ratio_real_vs_permuted", "consensus_other_method"]
     cols += [c for c in regions.columns if c.startswith("auroc_")]
