@@ -7,8 +7,11 @@
 # 5-fold CV for model selection, mean +- std over 10 shuffled train/test splits.
 # Abstract of the published version: AUROC 0.80 (S. aureus), 0.74 (E. coli),
 # 0.74 (K. pneumoniae) for the best model per pair, consistent with the table below.
-# TODO(team): double-check every number against Fig. 2 of the published article
-# before putting it on the poster.
+# VERIFICATION (Session 28, partial): the best-model AUROC per pair (S. aureus 0.80
+# LightGBM, E. coli 0.74 LightGBM, K. pneumoniae 0.74 MLP) matches the abstract of the
+# published article (PubMed PMID 35013613). NOT verified: the other per-model values and
+# every AUPRC (Fig. 2 not accessible: the article is not open access and not in PMC).
+# Treat those as provisional on the poster.
 source: "Weis et al. 2022, Nat Med (bioRxiv v2, Fig. 2), DRIAMS-A"
 metrics: [auroc, auprc]
 reference:

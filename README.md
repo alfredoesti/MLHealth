@@ -30,7 +30,7 @@ Optional (if time allows): **RQ-a** representation (binned vs. peaks vs. learned
 
 ## 4. Methods
 
-1. **Reproduced baseline** (Weis 2022): logistic regression, LightGBM and MLP on binned spectra.
+1. **Baseline in the style of Weis 2022**: logistic regression, LightGBM and MLP on binned spectra (same model families; our CV numbers are higher than theirs and the gap is not fully explained, see `docs/MILESTONES.md`, M2).
 2. At least two further methods, justified against the problem (e.g. 1D-CNN, PIKE kernel on peaks, multi-species/drug model).
 3. Same evaluation pipeline, same data reductions and same tuning effort for every method.
 
@@ -78,7 +78,7 @@ Every poster figure/table is generated from a config:
 python -m amr_maldi.run --config configs/<experiment>.yaml
 ```
 
-`docs/REPRODUCE.md` (filled in as we go) maps figure -> config -> command.
+`docs/REPRODUCE.md` maps every table and figure -> config -> command.
 
 ## 9. How we work
 
