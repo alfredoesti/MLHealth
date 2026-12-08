@@ -1,0 +1,26 @@
+logreg {'scaler': 'none', 'C': 0.001, 'penalty': 'l1'} saga: 0.4s auc=0.500 n_iter=[1]
+logreg {'scaler': 'none', 'C': 1.0, 'penalty': 'l1'} saga: 0.9s auc=0.500 n_iter=[7]
+logreg {'scaler': 'standard', 'C': 1000.0, 'penalty': 'l2'} lbfgs: 0.9s auc=0.706 n_iter=[29]
+logreg {'scaler': 'standard', 'C': 0.001, 'penalty': 'l2'} lbfgs: 1.0s auc=0.774 n_iter=[49]
+logreg {'scaler': 'standard', 'C': 0.001, 'penalty': 'l1'} saga: 1.0s auc=0.500 n_iter=[4]
+logreg {'scaler': 'standard', 'C': 1.0, 'penalty': 'l2'} lbfgs: 1.2s auc=0.739 n_iter=[99]
+logreg {'scaler': 'standard', 'C': 0.001, 'penalty': 'l1'} liblinear: 1.2s auc=0.500 n_iter=[0]
+logreg {'scaler': 'none', 'C': 1.0, 'penalty': 'l2'} saga: 2.1s auc=0.570 n_iter=[26]
+logreg {'scaler': 'none', 'C': 0.001, 'penalty': 'l2'} saga: 2.1s auc=0.567 n_iter=[24]
+logreg {'scaler': 'standard', 'C': 1.0, 'penalty': 'l1'} liblinear: 1.6s auc=0.753 n_iter=[15]
+logreg {'scaler': 'standard', 'C': 1000.0, 'penalty': 'l1'} liblinear: 1.6s auc=0.729 n_iter=[12]
+[LightGBM] [Fatal] Check failed: (config->bagging_freq > 0 && config->bagging_fraction < 1.0f && config->bagging_fraction > 0.0f) || (config->feature_fraction < 1.0f && config->feature_fraction > 0.0f) at /Users/runner/work/LightGBM/LightGBM/lightgbm-python/src/boosting/rf.hpp, line 38 .
+
+lightgbm {'boosting_type': 'rf', 'n_estimators': 200, 'learning_rate': 0.1}: ERROR LightGBMError Check failed: (config->bagging_freq > 0 && config->bagging_fraction < 1.0f && co (4.3s)
+[LightGBM] [Fatal] Check failed: (config->bagging_freq > 0 && config->bagging_fraction < 1.0f && config->bagging_fraction > 0.0f) || (config->feature_fraction < 1.0f && config->feature_fraction > 0.0f) at /Users/runner/work/LightGBM/LightGBM/lightgbm-python/src/boosting/rf.hpp, line 38 .
+
+lightgbm {'boosting_type': 'rf', 'n_estimators': 25, 'learning_rate': 0.1}: ERROR LightGBMError Check failed: (config->bagging_freq > 0 && config->bagging_fraction < 1.0f && co (5.0s)
+lightgbm {'boosting_type': 'goss', 'n_estimators': 25, 'learning_rate': 0.1} : 10.6s auc=0.777 n_iter=None
+lightgbm {'boosting_type': 'dart', 'n_estimators': 25, 'learning_rate': 0.1} : 12.4s auc=0.773 n_iter=None
+lightgbm {'boosting_type': 'gbdt', 'n_estimators': 25, 'learning_rate': 0.1} : 12.9s auc=0.810 n_iter=None
+logreg {'scaler': 'standard', 'C': 0.001, 'penalty': 'l2'} saga: 16.5s auc=0.774 n_iter=[289]
+logreg {'scaler': 'standard', 'C': 1.0, 'penalty': 'l2'} saga: 27.3s auc=0.733 n_iter=[500]
+lightgbm {'boosting_type': 'goss', 'n_estimators': 200, 'learning_rate': 0.1} : 36.0s auc=0.824 n_iter=None
+logreg {'scaler': 'standard', 'C': 1.0, 'penalty': 'l1'} saga: 53.3s auc=0.745 n_iter=[500]
+lightgbm {'boosting_type': 'gbdt', 'n_estimators': 200, 'learning_rate': 0.1} : 57.2s auc=0.814 n_iter=None
+lightgbm {'boosting_type': 'dart', 'n_estimators': 200, 'learning_rate': 0.1} : 57.2s auc=0.819 n_iter=None

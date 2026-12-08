@@ -29,6 +29,9 @@ Approximate times are for one 16-thread laptop.
 | Output | Command | Time |
 |---|---|---|
 | `results/baseline_tuned/cv_summary.csv`, `cv_per_fold.csv` (M2: LR, LightGBM, MLP) | `python -m amr_maldi.run --config configs/baseline_tuned.yaml` | ~2 h 10 |
+| `results/m2_ablation_untuned/`, `results/m2_ablation_tuned/` (Task 1: untuned vs tuned LR/LightGBM/MLP, same folds, same machine) | `python -m amr_maldi.run --config configs/m2_ablation_untuned.yaml` and `python -m amr_maldi.run --config configs/m2_ablation_tuned.yaml` | ~5 min and ~1 h 15 (Mac M5 Pro, in parallel with other runs) |
+| `results/m2_ablation/untuned_vs_tuned_{per_fold,summary}.csv` (paired fold-by-fold differences) | `python scripts/ablation_compare.py --a results/m2_ablation_untuned/cv_per_fold.csv --b results/m2_ablation_tuned/cv_per_fold.csv --label untuned_vs_tuned --out results/m2_ablation` | seconds |
+| `results/m2_ablation/windows_vs_mac_tuned_{per_fold,summary}.csv` (same config, Windows vs Mac) | `python scripts/ablation_compare.py --a results/baseline_tuned/cv_per_fold.csv --b results/m2_ablation_tuned/cv_per_fold.csv --label windows_vs_mac_tuned --out results/m2_ablation` | seconds |
 | `results/m3_tuned/cv_summary.csv`, `cv_per_fold.csv` (M3: PIKE-GP, 1D-CNN) | `python -m amr_maldi.run --config configs/m3_tuned.yaml` | ~3 h 15 |
 | `results/weis_comparison/weis_comparison.{csv,md}` (M2 vs Weis 2022) | `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv --out results/weis_comparison` | seconds |
 | `results/m4_temporal_dev/temporal_dev.csv` (M4: 2015-2016 -> 2017) | `python -m amr_maldi.generalisation --config configs/m4_temporal_dev.yaml` | ~15 min |
@@ -37,6 +40,8 @@ Approximate times are for one 16-thread laptop.
 | fixed per-pair hyper-parameters in `configs/m4_adaptation_hospital.yaml`, `configs/m6_interpret.yaml` | `python scripts/select_fixed_params.py --cv results/baseline_tuned/cv_per_fold.csv results/m3_tuned/cv_per_fold.csv --tuning-config configs/baseline_tuned.yaml configs/m3_tuned.yaml --config configs/m4_adaptation_hospital.yaml configs/m6_interpret.yaml` | seconds |
 | `results/m4_adaptation_temporal/adaptation_summary.csv` and `figures/` (M4 adaptation in time) | `python -m amr_maldi.adaptation --config configs/m4_adaptation_temporal.yaml --mode temporal` | ~1 h 40 |
 | `results/m6_interpret/*.csv` and `figures/` (M6) | `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml` | ~1 h 30 |
+| `results/m6_interpret_mac/*.csv`, `importance.csv` (not committed, 6.8 MB) and `figures/importance_*.png` (Task 4: M6 rerun on the Mac without PIKE-GP) | `python -m amr_maldi.interpret_run --config configs/m6_interpret_mac.yaml` | ~2 h 35 (Mac, in parallel with other runs) |
+| `results/m6_interpret_mac/main_regions.csv` and `figures/importance_regions_*.png` (Task 4: main m/z regions, HospitalHygiene check) | `python scripts/mark_importance_regions.py --importance results/m6_interpret_mac/importance.csv --out results/m6_interpret_mac --workstation-check` | ~1 min |
 | `results/temporal_shortcut/*.csv` (year shortcut and prevalence-matched AUPRC) | `python scripts/temporal_shortcut_check.py --out results/temporal_shortcut` | seconds |
 | `results/m5_trust/final_thresholds_{external,temporal}.csv` (abstention thresholds for the final run) | `python scripts/abstention_thresholds.py --config configs/m5_trust.yaml` | seconds |
 
@@ -50,10 +55,18 @@ Only with the team's go-ahead; the pre-registration is in `docs/BITACORA.md`.
 | `results/m4_final/final_external.csv`, `final_external_abstention.csv` (B, C, D) | `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode external --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_external.csv` |
 | `results/m4_adaptation_hospital/adaptation_summary.csv`, `adaptation_metrics.csv` (M4 adaptation A -> B/C/D) | `python -m amr_maldi.adaptation --config configs/m4_adaptation_hospital.yaml --mode hospital --confirm-final-evaluation` |
 | `results/m6_interpret/site_shortcut.csv` (can spectra predict the hospital?) | `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation` |
+| `results/weis_protocol/*.csv` (Task 6a: Weis 2022 protocol inside holdout_train, all spectra; predictions not committed) | `python -m amr_maldi.weis_protocol --config configs/weis_protocol.yaml` | ~2 h 40 (Mac, 12 jobs) |
+| `results/weis_protocol_no_hygiene/*.csv` (Task 6b: same, HospitalHygiene spectra excluded as in the authors' code) | `python -m amr_maldi.weis_protocol --config configs/weis_protocol_no_hygiene.yaml` | ~1 h 35 (Mac, 12 jobs) |
+| `results/weis_comparison/hygiene_subset_{per_fold,summary}.csv` (Task 2: CV predictions scored with and without HospitalHygiene spectra) | first run `configs/m2_ablation_untuned.yaml` and `configs/m2_ablation_tuned.yaml` (Task 1, PR #20; they write the uncommitted `cv_predictions.csv`), then `python scripts/hygiene_subset_check.py --predictions results/m2_ablation_untuned/cv_predictions.csv results/m2_ablation_tuned/cv_predictions.csv --out results/weis_comparison` | ~1 min (after the runs) |
 | `results/m4_final/prevalence_matched.csv` (pre-registered dev vs final AUPRC at matched prevalence) | `python scripts/prevalence_matched_final.py --out results/m4_final` (needs the predictions of the four runs above and of the development runs) |
 
 `site_shortcut.csv` comes from the final run at `e8cc52b` (it writes no run_info; provenance in `logs/final_eval_2026-12-07/`), while the other files in `results/m6_interpret/` come from the development rerun at `8241674`. The hospital adaptation and site-shortcut runs were authorised by the team only inside this single final evaluation
 (logbook Session 23). The exact runner used is `logs/final_eval_2026-12-07/run.ps1`.
+
+Note on `results/m4_adaptation_hospital/`: `n_target_labelled` is the nominal size; the labelled
+set is `pool[:k]`, so in sites whose adaptation pool (about half of the site's spectra) is smaller
+than k, fewer spectra are labelled (at 200: ~106 E. coli@B, ~76 K. pneumoniae@B, ~172 S. aureus@B,
+~184 K. pneumoniae@C; logbook Session 28).
 
 ## Files that are not versioned
 

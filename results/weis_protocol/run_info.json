@@ -1,0 +1,147 @@
+{
+  "config": {
+    "name": "weis_protocol",
+    "seed": 42,
+    "site": "A",
+    "n_jobs": 12,
+    "protocol": {
+      "n_splits": 10,
+      "test_size": 0.2,
+      "inner_splits": 5,
+      "metric": "auroc"
+    },
+    "pairs": [
+      {
+        "species": "Staphylococcus aureus",
+        "drug": "Oxacillin"
+      },
+      {
+        "species": "Escherichia coli",
+        "drug": "Ceftriaxone"
+      },
+      {
+        "species": "Klebsiella pneumoniae",
+        "drug": "Ceftriaxone"
+      }
+    ],
+    "models": {
+      "logreg": {
+        "fixed": {
+          "solver": "lbfgs",
+          "l1_solver": "liblinear",
+          "max_iter": 500,
+          "class_weight": "balanced"
+        },
+        "grid": [
+          {
+            "scaler": [
+              "none",
+              "standard"
+            ],
+            "C": [
+              0.001,
+              0.01,
+              0.1,
+              1.0,
+              10.0,
+              100.0,
+              1000.0
+            ],
+            "penalty": [
+              "l1",
+              "l2"
+            ]
+          },
+          {
+            "scaler": [
+              "none",
+              "standard"
+            ],
+            "penalty": [
+              "none"
+            ]
+          }
+        ]
+      },
+      "lightgbm": {
+        "fixed": {
+          "class_weight": "balanced",
+          "n_jobs": 1
+        },
+        "grid": {
+          "boosting_type": [
+            "gbdt",
+            "goss"
+          ],
+          "n_estimators": [
+            50,
+            200
+          ],
+          "learning_rate": [
+            0.01,
+            0.1,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "git_commit": "0bcc3a5cfe15bbefbfe35c010e8f4b034cfc5792",
+  "timestamp_utc": "2026-12-08T21:20:41+00:00",
+  "partitions_used": "holdout_train only (outer 80/20 splits inside it; no test data)",
+  "excluded_by_workstation": {
+    "Staphylococcus_aureus_Oxacillin": {},
+    "Escherichia_coli_Ceftriaxone": {},
+    "Klebsiella_pneumoniae_Ceftriaxone": {}
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0"
+  },
+  "split_hashes": {
+    "Staphylococcus_aureus_Oxacillin": {
+      "holdout_train.csv": "2b168764db8721d2c50a3d2d1acef8dc0b10912427da5d8e7322ab15cdebc9f6",
+      "cv_fold0_train.csv": "112f4df8e175da72a2c954d257e8e4d2931f42a8d87bf9868e41379efff444e0",
+      "cv_fold0_val.csv": "152c56e94a3e82484fb39c9b86eb723a0a1c7c236d86a00a85bf429e1f25d8e6",
+      "cv_fold1_train.csv": "57426c8eab3c06167a6f8d7c984161e5a1b9b4cee126fa90e7a942479aaa1b68",
+      "cv_fold1_val.csv": "b9fb830b41f7ede05c0a111bebfb2b409c3b9cb98ce98dcf6957569e8c08704b",
+      "cv_fold2_train.csv": "2bd36e389257b7b8426c53aea037330366f169af8a6e339171ac0ab1a236791b",
+      "cv_fold2_val.csv": "e7f5f8b194a4c5428a1e9ff661ebc4538c99e7e35b40bacb96ec6f61b55e8eaf",
+      "cv_fold3_train.csv": "38ebf763fadd9b3b030612ba2fc0f189cf525d4162ca9a457928a74a4a748369",
+      "cv_fold3_val.csv": "ef7c0d3c3efeeb46fe2ba73cd9e8ddf9fce5e79dc5728c18e2205b4af24f4984",
+      "cv_fold4_train.csv": "b390dd4e5ec4de52b72f147f455ded196e21a546cbf498c1b7e046866268ffd9",
+      "cv_fold4_val.csv": "6a1f6f2d7fb019fb6fcb58ded78982ea63316185b3aa0f8f1f42c4a818614113",
+      "temporal_train.csv": "2ea3c78d48c30391cce09a2a5f1307affe81a7208f628324162fa770be3f8ab2"
+    },
+    "Escherichia_coli_Ceftriaxone": {
+      "holdout_train.csv": "45c054f4e71245befd6f32bb3483f4ffc16326b9474d335f5c6ee8d1c611769a",
+      "cv_fold0_train.csv": "dc8189a1709807a9e5d5e8f85bf411d19764c108c4eaae6b21af6b37d11dd4f1",
+      "cv_fold0_val.csv": "3c60aa7d9c7b0796cd73160156a47d1c34e3bd0ca6ae11b64bfe609601135c4d",
+      "cv_fold1_train.csv": "b746b64f5f086048d8b5f7eb2b93b4c28cea87593120f8886e721f9f844eca14",
+      "cv_fold1_val.csv": "f88fc15d96a0726b32881aff3c10a8bfe950b756a164760352b9f418064b3ed6",
+      "cv_fold2_train.csv": "0de87202badd3ecae3c5ec465e44ceacb3cefc3f0479ad195381ab8f582d6104",
+      "cv_fold2_val.csv": "b82d76398f30b88464579712d0eeca02992553e89e5b6d349164b3cfd201845b",
+      "cv_fold3_train.csv": "b398f9e125b92a6d023340be93d638975adc9edd41fb92dc1cc0a0a9e99b0e4f",
+      "cv_fold3_val.csv": "d62652687e5520eb9601a8ccc38fd6996736dd878cc79c6887416f438293b3d7",
+      "cv_fold4_train.csv": "ce8aa0b59dc297ebd25e39e32198b3a490851584d72f8c95c4cbc8159f3c6fb1",
+      "cv_fold4_val.csv": "94984ff1be04b99ed0cc6c77b1b480fa3945a680804155a13a6376d383e9363e",
+      "temporal_train.csv": "e6d3613391203fde374a637c1df183cb5ac81338aa7878ce87f96531738cf402"
+    },
+    "Klebsiella_pneumoniae_Ceftriaxone": {
+      "holdout_train.csv": "c7600114f171e941f710291223511cf937b6f0fab2e210b3c44d95754faaf7b7",
+      "cv_fold0_train.csv": "fc1012ee2be0e807fdd8e28f88f9c36acd5b7a4f86547a99848e19576df5d505",
+      "cv_fold0_val.csv": "dcf42d6789ffdbbe5e45c3c03d1a20ade2f87b8a18e5d52e2a10cf2daa3b382f",
+      "cv_fold1_train.csv": "f9bdf23fa4e2a2cb69ef28f6b8566c04f828433a36c464a88e120ba8b933c67c",
+      "cv_fold1_val.csv": "a4aa42ff598e3087719c6e4304a07865405a22865aa16c7e45b1d29de1c056ca",
+      "cv_fold2_train.csv": "99de5347dba63f182ff5fac704a4ca24546c01f4e5ff0ed4f71dd314fdc6141e",
+      "cv_fold2_val.csv": "4a9e4ad0c8920b7caa174bb4109dc42886caee1b3e7cd161d558a5789e619beb",
+      "cv_fold3_train.csv": "4cc346ba519394bc5f4144ecf5e9e7d1723e5748cbc7c4372d61f914e3042b0b",
+      "cv_fold3_val.csv": "ba5ed92dc97dfd2ff999cd3d8a363767a0216bb28ef1b9ddd79bce00ae138fed",
+      "cv_fold4_train.csv": "e86bc8cded68d4bb24071755e348499cacec70ef26840de19d2055630d374dd8",
+      "cv_fold4_val.csv": "a72e380077de2543c7dcc01356c41534705293684e1140623dadba8626594ac0",
+      "temporal_train.csv": "be0d6305f104df3ac8826a5b19cedb512c5e2012579d0c7521b530b7e6cb1e85"
+    }
+  }
+}

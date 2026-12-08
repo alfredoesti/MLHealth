@@ -1,0 +1,80 @@
+[2026-12-08 19:43:12] START weis_protocol @ 0bcc3a5cfe15bbefbfe35c010e8f4b034cfc5792
+[weis_protocol] Staphylococcus aureus / logreg: split 0 done
+[weis_protocol] Staphylococcus aureus / logreg: split 1 done
+[weis_protocol] Staphylococcus aureus / logreg: split 2 done
+[weis_protocol] Staphylococcus aureus / logreg: split 3 done
+[weis_protocol] Staphylococcus aureus / logreg: split 4 done
+[weis_protocol] Staphylococcus aureus / logreg: split 5 done
+[weis_protocol] Staphylococcus aureus / logreg: split 6 done
+[weis_protocol] Staphylococcus aureus / logreg: split 7 done
+[weis_protocol] Staphylococcus aureus / logreg: split 8 done
+[weis_protocol] Staphylococcus aureus / logreg: split 9 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 0 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 1 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 2 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 3 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 4 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 5 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 6 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 7 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 8 done
+[weis_protocol] Staphylococcus aureus / lightgbm: split 9 done
+[weis_protocol] Escherichia coli / logreg: split 0 done
+[weis_protocol] Escherichia coli / logreg: split 1 done
+[weis_protocol] Escherichia coli / logreg: split 2 done
+[weis_protocol] Escherichia coli / logreg: split 3 done
+[weis_protocol] Escherichia coli / logreg: split 4 done
+[weis_protocol] Escherichia coli / logreg: split 5 done
+[weis_protocol] Escherichia coli / logreg: split 6 done
+[weis_protocol] Escherichia coli / logreg: split 7 done
+[weis_protocol] Escherichia coli / logreg: split 8 done
+[weis_protocol] Escherichia coli / logreg: split 9 done
+[weis_protocol] Escherichia coli / lightgbm: split 0 done
+[weis_protocol] Escherichia coli / lightgbm: split 1 done
+[weis_protocol] Escherichia coli / lightgbm: split 2 done
+[weis_protocol] Escherichia coli / lightgbm: split 3 done
+[weis_protocol] Escherichia coli / lightgbm: split 4 done
+[weis_protocol] Escherichia coli / lightgbm: split 5 done
+[weis_protocol] Escherichia coli / lightgbm: split 6 done
+[weis_protocol] Escherichia coli / lightgbm: split 7 done
+[weis_protocol] Escherichia coli / lightgbm: split 8 done
+[weis_protocol] Escherichia coli / lightgbm: split 9 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 0 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 1 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 2 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 3 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 4 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 5 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 6 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 7 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 8 done
+[weis_protocol] Klebsiella pneumoniae / logreg: split 9 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 0 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 1 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 2 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 3 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 4 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 5 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 6 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 7 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 8 done
+[weis_protocol] Klebsiella pneumoniae / lightgbm: split 9 done
+                 species         drug     model  n_test_mean  n_test_std  prevalence_test_mean  prevalence_test_std  auroc_mean  auroc_std  auprc_mean  auprc_std  sens_at_spec90_mean  \
+0       Escherichia coli  Ceftriaxone  lightgbm        789.5      39.649                 0.208                0.015       0.857      0.024       0.739      0.045                0.664   
+1       Escherichia coli  Ceftriaxone    logreg        789.5      39.649                 0.208                0.015       0.828      0.016       0.676      0.044                0.602   
+2  Klebsiella pneumoniae  Ceftriaxone  lightgbm        452.5      21.910                 0.157                0.030       0.777      0.030       0.598      0.053                0.562   
+3  Klebsiella pneumoniae  Ceftriaxone    logreg        452.5      21.910                 0.157                0.030       0.797      0.052       0.610      0.093                0.566   
+4  Staphylococcus aureus    Oxacillin  lightgbm        610.8      33.638                 0.191                0.019       0.881      0.032       0.783      0.047                0.729   
+5  Staphylococcus aureus    Oxacillin    logreg        610.8      33.638                 0.191                0.019       0.886      0.032       0.753      0.055                0.736   
+
+   sens_at_spec90_std  ece_mean  ece_std  brier_mean  brier_std  inner_score_mean  inner_score_std  
+0               0.043     0.090    0.015       0.105      0.014             0.857            0.006  
+1               0.045     0.201    0.046       0.160      0.022             0.835            0.005  
+2               0.083     0.103    0.024       0.105      0.024             0.769            0.015  
+3               0.096     0.159    0.024       0.139      0.017             0.781            0.021  
+4               0.057     0.092    0.016       0.093      0.016             0.883            0.015  
+5               0.052     0.114    0.024       0.106      0.008             0.885            0.012  
+real 9449.91
+user 44034.78
+sys 9866.83
+[2026-12-08 22:20:42] EXIT weis_protocol code=0
