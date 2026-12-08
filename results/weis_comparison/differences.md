@@ -11,7 +11,7 @@ PMC): rows marked *not verified* could not be checked.
 | Aspect | Weis et al. 2022 | Ours (M2, `configs/baseline_tuned.yaml`) | Effect tested? |
 |---|---|---|---|
 | Site, years | DRIAMS-A, all years (`'*'`) | DRIAMS-A 2015-2018 | - |
-| **Sample filter** | **excludes workstation `HospitalHygiene`** (screening samples) | **none**: 312 / 516 / 177 HospitalHygiene spectra in holdout_train (10-13%), **97-98% resistant, 48-58% of all resistant labels** | **yes** (below) |
+| **Sample filter** | **excludes workstation `HospitalHygiene`** (screening samples) | **none**: 312 / 516 / 177 HospitalHygiene spectra in holdout_train (10.4% / 13.1% / 7.6%), **97-98% resistant, 48-58% of all resistant labels** | **yes** (below) |
 | Resistant prevalence in development data | not verified (lower if HospitalHygiene is excluded) | 19.0% / 21.8% / 15.7%; without HospitalHygiene 9.9% / 10.5% / 8.9% | via the filter |
 | Label rules | not verified | R=1, S=0, I->1; mixed / missing discarded | no |
 | Features | DRIAMS 6000-bin binned spectra (not verified in the code read) | DRIAMS `binned_6000` files | no |
@@ -27,7 +27,8 @@ PMC): rows marked *not verified* could not be checked.
 
 Mean ± std over the 5 CV folds (1, 2) or the 10 outer splits (3, 4); Weis 2022 as in
 `configs/weis2022_reference.yaml` (Fig. 2 of the preprint, partially verified). Development data only
-(holdout_train, DRIAMS-A 2015-2017); no test set read. Column (2) does not retrain: it scores the
+(holdout_train: DRIAMS-A 2015-2018, patient-level random holdout); holdout_test, temporal_test and B/C/D
+not read. Column (2) does not retrain: it scores the
 out-of-fold predictions of (1) on the clinical (non-HospitalHygiene) spectra only
 (`results/weis_comparison/hygiene_subset_summary.csv`). Columns (3) and (4) are Task 6
 (`results/weis_protocol/`, `results/weis_protocol_no_hygiene/`, branch `exp/task6-weis-protocol`;
@@ -53,15 +54,15 @@ Reading:
 - (2) and (4) drop to the published level: AUROC falls by 0.09-0.18 and AUPRC by 0.31-0.46.
   (2) and (4) agree within 0.05 AUROC / 0.08 AUPRC (different models), so retraining without screening spectra changes
   little; what matters is that the screening spectra are easy positives in the evaluation.
-- Remaining gaps after (4): S. aureus and E. coli within 0.04 AUROC / 0.09 AUPRC of Weis 2022
-  (above and below); K. pneumoniae 0.06-0.07 AUROC and 0.06-0.08 AUPRC below (plausibly fewer training
-  spectra: we use 2015-2017 only, Weis all years; not verified). Our MLP stays below theirs (not
+- Remaining gaps after (4): S. aureus and E. coli within ~0.05 AUROC / 0.09 AUPRC of Weis 2022
+  (above and below); K. pneumoniae 0.06-0.07 AUROC and 0.06-0.08 AUPRC below (not explained: our
+  development set is 80% of DRIAMS-A 2015-2018, label rules may differ; not verified). Our MLP stays below theirs (not
   re-run with their protocol).
 
 ## Conclusion
 
 **Provisional:** our development numbers are higher than Weis 2022 mainly because our DRIAMS-A
-data keep the `HospitalHygiene` screening spectra (10-13% of holdout_train, 97-98% resistant,
+data keep the `HospitalHygiene` screening spectra (8-13% of holdout_train, 97-98% resistant,
 48-58% of all resistant labels), which the authors' code excludes. With their protocol on all
 spectra we reproduce our own numbers; without those spectra we land at the published level for
 S. aureus and E. coli and somewhat below it for K. pneumoniae. It stays provisional because the
