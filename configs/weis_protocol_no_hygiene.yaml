@@ -18,15 +18,16 @@
 #     liblinear (l1) instead of saga: same penalised objective (liblinear also penalises the
 #     intercept), ~20x faster; saga with max_iter 500 did not converge in the benchmark. `solver` below is the l2 / none solver; l1 uses liblinear.
 #   * LightGBM: boosting_type {gbdt, goss} (authors: + dart, rf), learning_rate {0.01, 0.1, 1}
-#     (authors: 10^-3..10^3), n_estimators as the authors {25, 50, 100, 200}: 24 of 112
-#     configurations. `rf` fails without bagging parameters in the authors' grid (it can never
+#     (authors: 10^-3..10^3), n_estimators {50, 200} (authors: 25, 50, 100, 200): 12 of 112
+#     configurations. A first launch with n_estimators {25, 50, 100, 200} (24 configurations)
+#     was measured at ~8-9 min per outer split (> 4 h per variant) and stopped after one split. `rf` fails without bagging parameters in the authors' grid (it can never
 #     be selected); `dart` was the most expensive; learning rates >= 10 are degenerate and
 #     10^-3 with <= 200 trees barely moves from the prior.
 name: weis_protocol_no_hygiene
 exclude_workstations: [HospitalHygiene]
 seed: 42
 site: A
-n_jobs: 14
+n_jobs: 12
 protocol:
   n_splits: 10
   test_size: 0.2
@@ -49,5 +50,5 @@ models:
     fixed: {class_weight: balanced, n_jobs: 1}
     grid:
       boosting_type: [gbdt, goss]
-      n_estimators: [25, 50, 100, 200]
+      n_estimators: [50, 200]
       learning_rate: [0.01, 0.1, 1.0]
