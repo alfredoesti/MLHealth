@@ -16,6 +16,7 @@ dependencies = [
     "pyyaml",
     "matplotlib",
     "shap",
+    "scipy",  # used directly (calibration, interpret_run, models/pike)
     # scipy 1.18.0/1.18.1 macOS arm64 wheels (Accelerate) return a wrong factor from
     # scipy.linalg.cholesky(lower=True) for n >= 33 (upper triangle not cleared), which
     # makes sklearn's GaussianProcessClassifier (PIKE-GP) predict NaN. OpenBLAS builds
