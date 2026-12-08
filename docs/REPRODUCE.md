@@ -58,6 +58,11 @@ Only with the team's go-ahead; the pre-registration is in `docs/BITACORA.md`.
 `site_shortcut.csv` comes from the final run at `e8cc52b` (it writes no run_info; provenance in `logs/final_eval_2026-12-07/`), while the other files in `results/m6_interpret/` come from the development rerun at `8241674`. The hospital adaptation and site-shortcut runs were authorised by the team only inside this single final evaluation
 (logbook Session 23). The exact runner used is `logs/final_eval_2026-12-07/run.ps1`.
 
+Note on `results/m4_adaptation_hospital/`: `n_target_labelled` is the nominal size; the labelled
+set is `pool[:k]`, so in sites whose adaptation pool (about half of the site's spectra) is smaller
+than k, fewer spectra are labelled (at 200: ~106 E. coli@B, ~76 K. pneumoniae@B, ~172 S. aureus@B,
+~184 K. pneumoniae@C; logbook Session 28).
+
 ## Files that are not versioned
 
 Per-spectrum predictions (`*_predictions.csv`), figures (except the M5 calibration and
