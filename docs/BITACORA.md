@@ -679,3 +679,19 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - `results/m4_final/`, `results/m4_adaptation_hospital/`, `results/m4_adaptation_temporal/`, `results/m6_interpret/`, `logs/dev_rerun_2026-12-07/`, `logs/final_eval_2026-12-07/`, `scripts/prevalence_matched_final.py`, `src/amr_maldi/shortcut_check.py`, `tests/test_shortcut_check.py`, `docs/REPRODUCE.md`, `docs/MILESTONES.md`, on `exp/final-results`. `results/m4_*/` is git-ignored; the aggregate CSVs were added with `git add -f` on purpose.
 **Concrete next step:**
 - Poster (M8) from these tables; final README; check the Weis 2022 published values when the article is accessible. No further test-set evaluation is allowed.
+
+### 2026-12-08 · Alfredo · Session 26 · Milestone(s): M5/M8 — M5 figures committed for the poster
+**Session goal:** Make the calibration figures available to the whole team for the poster.
+**What was done:**
+- Committed the 24 figures in `results/m5_trust/figures/` (reliability diagrams and risk-coverage curves; per pair: CV baselines, CV M3, temporal development in-time and out-of-time). They were produced by the M5 run of the development chain (`logs/dev_chain_2026-12-06_1804/00_chain.log`, 2026-12-06 23:54, commit `2271f5c`), the same run as the committed `results/m5_trust/*.csv`. Development data only (no test sets). Each file < 300 KB.
+- `docs/REPRODUCE.md`: figures note updated.
+**Decisions (and why):**
+- Exception to "figures are not committed", requested by Alfredo so both teammates can work on the poster from the repository.
+**Results / numbers (with config and seed):**
+- None new (`configs/m5_trust.yaml`, seed 42).
+**Problems / open questions:**
+- Figures of temporal adaptation and M6 (development) are not in the repo: they can be regenerated with `docs/REPRODUCE.md` (~3 h). Hospital-adaptation figures were lost with the run worktree (Session 25) and must be redrawn from `results/m4_adaptation_hospital/adaptation_summary.csv`.
+**Files, branches and PRs touched:**
+- `results/m5_trust/figures/`, `docs/REPRODUCE.md`, `docs/BITACORA.md` on `exp/m5-calibration-figures`.
+**Concrete next step:**
+- Poster (M8).

@@ -57,6 +57,7 @@ Only with the team's go-ahead; the pre-registration is in `docs/BITACORA.md`.
 
 ## Files that are not versioned
 
-Per-spectrum predictions (`*_predictions.csv`), figures and files larger than 1 MB are not
-committed (spectrum codes with labels are derived data). Re-running the commands above
+Per-spectrum predictions (`*_predictions.csv`), figures (except the M5 calibration and
+risk-coverage figures in `results/m5_trust/figures/`, committed for the poster) and files
+larger than 1 MB are not committed (spectrum codes with labels are derived data). Re-running the commands above
 recreates them.
