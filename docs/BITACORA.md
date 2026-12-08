@@ -695,3 +695,45 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - `results/m5_trust/figures/`, `docs/REPRODUCE.md`, `docs/BITACORA.md` on `exp/m5-calibration-figures`.
 **Concrete next step:**
 - Poster (M8).
+
+### 2026-12-08 · Alfredo · Session 27 · Milestone(s): M0/M3 — Mac migration check and PIKE-GP NaN diagnosis
+**Session goal:** After moving the project from Windows to a Mac (data on `/Volumes/PortableSSD/DRIAMS`), run the session protocol and diagnose why `test_pike_gp_fits_and_separates` fails with NaN on the Mac (it passes on Windows) without changing code or tests to make it pass.
+**What was done:**
+- Protocol: `git pull` (up to date), `make check` on `main` (`ef4fc53`): lint green, pytest 249 passed / 1 failed (`test_pike_gp_fits_and_separates`). `amr_maldi.data.load_partition(..., "holdout_train")` loads 3011 / 3941 / 2320 spectra (S. aureus / E. coli / K. pneumoniae) and all binned spectra are read from the SSD (finite, 6000 bins). `OMP_NUM_THREADS=1` is exported for every process: three different `libomp` copies are loaded in one process (scikit-learn's, Homebrew's used by LightGBM, and torch's; `python -m threadpoolctl`), consistent with the OpenMP hang seen without it.
+- The project dossier and the teammate's to-do document were not found on this Mac (`~/Documents/MLSalud_docs/` does not exist and nothing similar is in the home folder or on the SSD). The tasks of this and the following sessions are taken from Alfredo's instructions in the chat; where they depend on the missing document, the logbook says so.
+- **PIKE-GP NaN diagnosis.** Chain of events, reproduced step by step on the test's synthetic data (80 spectra, 120 bins):
+  1. `GaussianProcessClassifier.predict_proba` returns NaN because the latent variance is negative (`latent_var` -41 to -22 with prior variance 100; `RuntimeWarning: invalid value encountered in sqrt` in `sklearn/gaussian_process/_gpc.py`). It is not round-off: the correct variance, computed from `B = I + W^1/2 K W^1/2` with `np.linalg.solve`, is +3.4 to +8.6, and `B` is well conditioned (eigenvalues 1 to 74).
+  2. sklearn computes `v = scipy.linalg.solve(L_, W^1/2 K*)` with `L_ = scipy.linalg.cholesky(B, lower=True)`. On the Mac `L_` is not lower-triangular and `L_ @ L_.T` differs from `B` by up to 10.
+  3. Isolated: `scipy.linalg.cholesky(A, lower=True)` is wrong for every SPD matrix with n >= 33 (C or Fortran order); `lower=False`, `numpy.linalg.cholesky`, `cho_factor`/`cho_solve`, `solve`, `eigh`, `svd`, `qr`, `lstsq` are correct. The lower triangle is exactly the right factor (identical to numpy's), and the raw LAPACK call `scipy.linalg.lapack.dpotrf(A, lower=1, clean=1)` is correct: the defect is that scipy's new batched Cholesky path does not clear the upper triangle.
+  4. Which build: scipy **1.18.1** linked to **Accelerate** (the macOS 14+ arm64 wheel) fails; scipy 1.18.0 + Accelerate fails; scipy **1.17.1 + Accelerate passes**; scipy **1.18.1 built with OpenBLAS** (the macOS 12 arm64 wheel, installed in a scratch folder) **passes** on this same Mac. `VECLIB_MAXIMUM_THREADS=1` does not help. The full test suite passes (250/250) with either alternative, without touching code or tests.
+- **Cause:** a defect of scipy 1.18.x in its Accelerate builds (lower-triangular Cholesky does not zero the upper triangle), not of PIKE-GP or of our code. The Windows environment uses the OpenBLAS build of scipy. scipy was not in the list of "identical versions" (numpy, scikit-learn, lightgbm, torch): it is the package whose build differs.
+- **Impact on other models:** none found. LR (lbfgs / liblinear), LightGBM, MLP, SHAP and our code never call `scipy.linalg.cholesky` (checked with grep over `src/`, `scripts/` and the sklearn estimators used). PIKE-GP results computed on Windows are not affected. PIKE-GP must not be run on this Mac until the environment is fixed.
+- **Proposed fix (this PR, separate from the experiments):** `pyproject.toml` requires `scipy<1.18` on macOS only (environment marker; Windows/Linux unchanged), plus the regression test `tests/test_linalg_backend.py`, which reproduces the defect (fails with the installed scipy 1.18.1 + Accelerate, passes with 1.17.1 or with the OpenBLAS build). After merging, Mac users run `pip install -e ".[dev]"` (installs scipy 1.17.1).
+**Decisions (and why):**
+- No code or existing test was changed to make the PIKE test pass (instruction). The project `.venv` on the Mac is **left at scipy 1.18.1** for the rest of this session so that every new experiment runs in one fixed environment; none of them uses PIKE-GP. `make check` therefore stays red on this Mac with exactly this known failure (plus the new regression test) until the fix is merged and the environment reinstalled.
+- macOS-only pin rather than a global one: conservative, it does not change the numerical environment of Windows/Linux runs.
+**Results / numbers (with config and seed):**
+- Diagnosis scripts lived in the session scratchpad (not committed); everything needed to reproduce is the new regression test.
+**Problems / open questions:**
+- A newer scipy release may fix the defect; then the pin can be relaxed (the regression test tells).
+**Files, branches and PRs touched:**
+- `pyproject.toml`, `tests/test_linalg_backend.py`, `docs/BITACORA.md`, `docs/MILESTONES.md` on `fix/scipy-cholesky-macos`.
+**Concrete next step:**
+- Team review of the pin; reinstall the Mac environment after merge and confirm `make check` is green there.
+
+### 2026-12-09 · Alfredo · Session 34 · Milestone(s): M0/M3 — PR #18 fix verified on the Mac
+**Session goal:** verify that the scipy pin of this PR fixes PIKE-GP on the Mac (pending item of Session 27).
+**What was done:**
+- Fresh virtual environment (outside the repo) with the same package versions as the project `.venv` except `scipy<1.18` (resolved to scipy 1.17.1, macOS arm64 wheel), project installed from this branch. The main `.venv` was not touched.
+- Full test suite with `OMP_NUM_THREADS=1`: **258 passed, 0 failed** (log `logs/session27/fix18_verify.log`, not committed).
+- Contrast on the same branch: with scipy 1.18.1 (project `.venv`), `tests/test_linalg_backend.py` fails in 3 cases (n = 33, 80, 200 with `lower=True`; n = 16 and `lower=False` pass) and `test_pike_gp_fits_and_separates` fails (4 failures); with scipy 1.17.1, all 9 pass.
+**Decisions (and why):**
+- Verified in a separate environment so the environment used by the session's experiments stays as it was.
+**Results / numbers:**
+- scipy 1.17.1: 258/258 tests pass on Apple Silicon (Accelerate); the pin is sufficient.
+**Problems / open questions:**
+- None. After merging, each Mac user runs `pip install -e ".[dev]"` to downgrade scipy.
+**Files, branches and PRs touched:**
+- `docs/BITACORA.md` on `fix/scipy-cholesky-macos` (PR #18).
+**Concrete next step:**
+- Merge #18 first (other PRs' tests then pass on Macs).
