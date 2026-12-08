@@ -720,3 +720,20 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - `pyproject.toml`, `tests/test_linalg_backend.py`, `docs/BITACORA.md`, `docs/MILESTONES.md` on `fix/scipy-cholesky-macos`.
 **Concrete next step:**
 - Team review of the pin; reinstall the Mac environment after merge and confirm `make check` is green there.
+
+### 2026-12-09 · Alfredo · Session 34 · Milestone(s): M0/M3 — PR #18 fix verified on the Mac
+**Session goal:** verify that the scipy pin of this PR fixes PIKE-GP on the Mac (pending item of Session 27).
+**What was done:**
+- Fresh virtual environment (outside the repo) with the same package versions as the project `.venv` except `scipy<1.18` (resolved to scipy 1.17.1, macOS arm64 wheel), project installed from this branch. The main `.venv` was not touched.
+- Full test suite with `OMP_NUM_THREADS=1`: **258 passed, 0 failed** (log `logs/session27/fix18_verify.log`, not committed).
+- Contrast on the same branch: with scipy 1.18.1 (project `.venv`), `tests/test_linalg_backend.py` fails in 3 cases (n = 33, 80, 200 with `lower=True`; n = 16 and `lower=False` pass) and `test_pike_gp_fits_and_separates` fails (4 failures); with scipy 1.17.1, all 9 pass.
+**Decisions (and why):**
+- Verified in a separate environment so the environment used by the session's experiments stays as it was.
+**Results / numbers:**
+- scipy 1.17.1: 258/258 tests pass on Apple Silicon (Accelerate); the pin is sufficient.
+**Problems / open questions:**
+- None. After merging, each Mac user runs `pip install -e ".[dev]"` to downgrade scipy.
+**Files, branches and PRs touched:**
+- `docs/BITACORA.md` on `fix/scipy-cholesky-macos` (PR #18).
+**Concrete next step:**
+- Merge #18 first (other PRs' tests then pass on Macs).
