@@ -31,8 +31,10 @@ Mean ± std over the 5 CV folds (1, 2) or the 10 outer splits (3, 4); Weis 2022 
 not read. Column (2) does not retrain: it scores the
 out-of-fold predictions of (1) on the clinical (non-HospitalHygiene) spectra only
 (`results/weis_comparison/hygiene_subset_summary.csv`). Columns (3) and (4) are Task 6
-(`results/weis_protocol/`, `results/weis_protocol_no_hygiene/`, branch `exp/task6-weis-protocol`;
-LR and LightGBM only, reduced LightGBM grid). Resistant prevalence: (1) 19.0 / 21.8 / 15.7 %,
+(`results/weis_protocol/`, `results/weis_protocol_no_hygiene/`, PR #22, pending merge;
+LR and LightGBM only, reduced LightGBM grid). Columns (1)-(2) come from the Task 1 runs (PR #20,
+pending merge; one CV seed); (3)-(4) from 10 outer splits. ECE and Brier are in the source CSVs
+(not tabulated): balanced class weights in (3)-(4) give poor calibration (Session 31). Resistant prevalence: (1) 19.0 / 21.8 / 15.7 %,
 (2) 9.9 / 10.5 / 8.9 %, (3) 19.1 / 20.8 / 15.7 %, (4) 9.2 / 10.1 / 9.6 % (S. aureus / E. coli /
 K. pneumoniae).
 
@@ -67,7 +69,8 @@ data keep the `HospitalHygiene` screening spectra (8-13% of holdout_train, 97-98
 spectra we reproduce our own numbers; without those spectra we land at the published level for
 S. aureus and E. coli and somewhat below it for K. pneumoniae. It stays provisional because the
 article's full text could not be read (Fig. 2 values come from the preprint), the label rules
-and years differ, and the LightGBM grid was reduced. **Consequence:** every earlier headline
+may differ, our development set is an 80% patient holdout of DRIAMS-A 2015-2018 (theirs: the whole
+filtered DRIAMS-A), and the LightGBM grid was reduced. **Consequence:** every earlier headline
 number of the project (M2-M5 and the final 2018 / B/C/D evaluation) includes screening spectra
 and is likely optimistic for clinical isolates; this is stated as a limitation, and no test set
 is re-evaluated.

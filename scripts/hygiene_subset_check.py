@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from amr_maldi.evaluation import summarize
@@ -35,7 +36,8 @@ def main(argv: list[str] | None = None) -> None:
         preds["workstation"] = workstations(preds["code"], preds["year"]).to_numpy()
         run = Path(path).parent.name
         clinical = (preds["workstation"] != EXCLUDED).to_numpy()
-        for label, keep in (("all", clinical | True), (f"without_{EXCLUDED}", clinical)):
+        everything = np.ones(len(preds), dtype=bool)
+        for label, keep in (("all", everything), (f"without_{EXCLUDED}", clinical)):
             per_fold.append(subset_fold_metrics(preds, keep, label).assign(run=run))
     per_fold = pd.concat(per_fold, ignore_index=True)
     summary = summarize(
