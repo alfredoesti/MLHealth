@@ -705,7 +705,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Decisions (and why):**
 - **Grid reduced** (instruction: reduce if > 3 h). A parallel benchmark estimated the authors' full grid at > 10 h per variant. LR keeps the authors' full grid (30 configurations) but uses lbfgs (l2 / none) and liblinear (l1) instead of saga (same penalised objective up to liblinear's penalised intercept; saga with max_iter 500 did not converge in the benchmark). LightGBM: boosting_type {gbdt, goss}, n_estimators {50, 200}, learning_rate {0.01, 0.1, 1} = 12 of the authors' 112 configurations (`rf` always fails without bagging parameters in the authors' grid; `dart` was the most expensive; learning rates >= 10 are degenerate). A first launch with n_estimators {25, 50, 100, 200} measured ~8-9 min per outer split and was stopped (`logs/session27/task6_weis_protocol_ABORTED_grid24.log`). Selected LightGBM settings were almost always n_estimators 200 (the authors' maximum too) and learning_rate 0.1 (interior).
 - Inner CV folds grouped by patient (project rule; the authors pass `cv=5`, not grouped). Conservative: can only lower our numbers.
-- Development data only: holdout_train; no test, 2018 or B/C/D data read.
+- Development data only: holdout_train (2015-2018 spectra, the patient-level random holdout used by every M2 CV run); `holdout_test`, `temporal_test` and B/C/D partitions not read. The 2018 strat CSV is read only for the `workstation` of holdout_train codes.
 **Results / numbers (AUROC / AUPRC, mean +- std over 10 splits; seed 42):**
 
 | Pair | Model | (a) all spectra | (b) without HospitalHygiene | Weis 2022 |
@@ -719,11 +719,13 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 
 - Test-split prevalence: (a) 19.1 / 20.8 / 15.7 %; (b) 9.2 / 10.1 / 9.6 % (S. aureus / E. coli / K. pneumoniae). Weis 2022 values are those in `configs/weis2022_reference.yaml` (partially verified, Session 28).
 - **(a) ~ our M2 CV** (tuned CV: 0.885 / 0.796, 0.869 / 0.753, 0.772 / 0.598 for LightGBM): the protocol itself (splits, AUROC grid search, balanced class weights) does **not** explain the gap with Weis 2022.
-- **(b) lands at the published level** for S. aureus and E. coli (within 0.04 AUROC and 0.09 AUPRC, above and below), and below it for K. pneumoniae (-0.06 to -0.07 AUROC, -0.06 to -0.08 AUPRC). Removing the screening spectra halves the prevalence and lowers AUROC by 0.09-0.18 and AUPRC by 0.34-0.46. **Provisional conclusion:** the gap with Weis 2022 is explained mainly by the HospitalHygiene (screening) spectra that our data keep and the authors exclude; the remaining K. pneumoniae difference is plausibly the smaller training set (2015-2017 only, vs all years in Weis), not verified.
-- Calibration: balanced class weights hurt calibration (ECE of LR 0.11-0.20 in (a), 0.15-0.36 in (b)); sensitivity at 90% specificity falls from 0.56-0.74 (a) to 0.20-0.53 (b).
+- **(b) lands at the published level** for S. aureus and E. coli (within ~0.05 AUROC and 0.09 AUPRC, above and below), and below it for K. pneumoniae (-0.06 to -0.07 AUROC, -0.06 to -0.08 AUPRC). Removing the screening spectra halves the prevalence and lowers AUROC by 0.09-0.18 and AUPRC by 0.34-0.46. **Provisional conclusion:** the gap with Weis 2022 is explained mainly by the HospitalHygiene (screening) spectra that our data keep and the authors exclude; the remaining K. pneumoniae difference is not explained (the Weis 2022 numbers come from all DRIAMS-A years, label rules may differ; not verified).
+- Calibration is poor with balanced class weights (no unweighted comparison run; ECE of LR 0.11-0.20 in (a), 0.15-0.36 in (b)); sensitivity at 90% specificity falls from 0.56-0.74 (a) to 0.20-0.53 (b).
 **Problems / open questions:**
 - **All earlier headline numbers (M2-M5, including the final 2018 and B/C/D evaluation) include screening spectra and are likely optimistic for clinical isolates.** This is a limitation to state on the poster; no test set is re-evaluated (rule). Consistent with Task 4 (Session 30): top importance regions track the screening samples.
 - Reduced LightGBM grid and solver swap (documented above and in the configs).
+- Logs of this session are in `logs/session27/` (the folder of the whole working session that started with Session 27).
+- HospitalHygiene share of holdout_train: 10.4% / 13.1% / 7.6% (S. aureus / E. coli / K. pneumoniae), 97-98% resistant, 48-58% of resistant labels.
 **Files, branches and PRs touched:**
 - `src/amr_maldi/weis_protocol.py`, `tests/test_weis_protocol.py`, `configs/weis_protocol.yaml`, `configs/weis_protocol_no_hygiene.yaml`, `results/weis_protocol/`, `results/weis_protocol_no_hygiene/`, `logs/session27/task6_*.log`, `docs/REPRODUCE.md`, `docs/BITACORA.md`, `docs/MILESTONES.md` on `exp/task6-weis-protocol`.
 **Concrete next step:**

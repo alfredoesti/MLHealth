@@ -16,8 +16,9 @@ Optional data filter (`exclude_workstations` in the config): drop spectra whose 
 `workstation` (read from `{year}_strat.csv`) is listed, e.g. `HospitalHygiene`, which the
 authors' code excludes (`DRIAMSBooleanExpressionFilter('workstation != HospitalHygiene')`).
 
-The grids, scaler search, `class_weight="balanced"` and the saga solver follow the
-authors' public code (github.com/BorgwardtLab/maldi_amr, `amr_maldi_ml/models.py`).
+The grids, scaler search and `class_weight="balanced"` follow the authors' public code
+(github.com/BorgwardtLab/maldi_amr, `amr_maldi_ml/models.py`); the authors use saga, the
+committed configs use lbfgs (l2 / none) and liblinear (l1) instead (`solver`, `l1_solver`).
 Deviation, required by the project rules: inner folds are grouped by patient.
 The frozen test partitions are never read (`data.load_partition` refuses them).
 
