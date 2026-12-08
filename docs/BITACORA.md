@@ -779,6 +779,41 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Concrete next step:**
 - Poster: use the region figures with the "(HH)" reading; do not present low-mass regions as resistance markers.
 
+### 2026-12-08 · Alfredo · Session 31 · Milestone(s): M2 — Task 6, Weis 2022 evaluation protocol inside holdout_train
+**Session goal:** Task 6: re-run the evaluation protocol of Weis et al. (2022) on our development data (10 patient-level 80/20 splits inside holdout_train, LR and LightGBM) to see whether the protocol explains why our CV numbers are higher than the published ones (Session 20).
+**What was done:**
+- New `amr_maldi.weis_protocol` (tested, 11 tests): `outer_splits` (10 x `splits.stratified_group_holdout`, test_size 0.2, seeds 42..51, grouped by patient), `expand_grid`, `select_params` (grid search scored by AUROC over 5 inner folds from `splits.stratified_group_cv_on_train`; configurations that error get NaN, like `GridSearchCV(error_score=nan)`), `build_weis_model` (`class_weight="balanced"`; LR with scaler none / StandardScaler), optional `filter_workstations` (reads the DRIAMS-A strat CSVs; raises on unknown codes) and `run_weis_protocol`. Outputs: `per_split.csv`, `summary.csv` (mean +- std over the 10 splits), `grid_scores.csv`, `run_info.json`; `predictions.csv` is not committed.
+- Protocol taken from the authors' public code (github.com/BorgwardtLab/maldi_amr, `amr_maldi_ml/models.py`, read 2026-12-08). Two variants, same code and grid: **(a)** `configs/weis_protocol.yaml`, all holdout_train spectra; **(b)** `configs/weis_protocol_no_hygiene.yaml`, spectra of workstation `HospitalHygiene` removed **before** splitting (the authors' code applies `DRIAMSBooleanExpressionFilter('workstation != HospitalHygiene')`): 312 / 516 / 177 spectra removed (S. aureus / E. coli / K. pneumoniae).
+- Runs from a detached worktree at `0bcc3a5`, sequentially, `OMP_NUM_THREADS=1`, 12 jobs: (a) exit 0, 2 h 37 min; (b) exit 0, 1 h 35 min (logs `logs/session27/task6_weis_protocol.log`, `task6_weis_protocol_no_hygiene.log`).
+**Decisions (and why):**
+- **Grid reduced** (instruction: reduce if > 3 h). A parallel benchmark estimated the authors' full grid at > 10 h per variant. LR keeps the authors' full grid (30 configurations) but uses lbfgs (l2 / none) and liblinear (l1) instead of saga (same penalised objective up to liblinear's penalised intercept; saga with max_iter 500 did not converge in the benchmark). LightGBM: boosting_type {gbdt, goss}, n_estimators {50, 200}, learning_rate {0.01, 0.1, 1} = 12 of the authors' 112 configurations (`rf` always fails without bagging parameters in the authors' grid; `dart` was the most expensive; learning rates >= 10 are degenerate). A first launch with n_estimators {25, 50, 100, 200} measured ~8-9 min per outer split and was stopped (`logs/session27/task6_weis_protocol_ABORTED_grid24.log`). Selected LightGBM settings were almost always n_estimators 200 (the authors' maximum too) and learning_rate 0.1 (interior).
+- Inner CV folds grouped by patient (project rule; the authors pass `cv=5`, not grouped). Conservative: can only lower our numbers.
+- Development data only: holdout_train (2015-2018 spectra, the patient-level random holdout used by every M2 CV run); `holdout_test`, `temporal_test` and B/C/D partitions not read. The 2018 strat CSV is read only for the `workstation` of holdout_train codes.
+**Results / numbers (AUROC / AUPRC, mean +- std over 10 splits; seed 42):**
+
+| Pair | Model | (a) all spectra | (b) without HospitalHygiene | Weis 2022 |
+|---|---|---|---|---|
+| S. aureus / oxacillin | LightGBM | 0.881 +- 0.032 / 0.783 +- 0.047 | 0.777 +- 0.036 / 0.400 +- 0.045 | 0.80 / 0.49 |
+| | LR | 0.886 +- 0.032 / 0.753 +- 0.055 | 0.793 +- 0.049 / 0.415 +- 0.089 | 0.75 / 0.37 |
+| E. coli / ceftriaxone | LightGBM | 0.857 +- 0.024 / 0.739 +- 0.045 | 0.723 +- 0.053 / 0.284 +- 0.084 | 0.74 / 0.30 |
+| | LR | 0.828 +- 0.016 / 0.676 +- 0.044 | 0.722 +- 0.066 / 0.270 +- 0.081 | 0.70 / 0.24 |
+| K. pneumoniae / ceftriaxone | LightGBM | 0.777 +- 0.030 / 0.598 +- 0.053 | 0.615 +- 0.058 / 0.180 +- 0.047 | 0.67 / 0.24 |
+| | LR | 0.797 +- 0.052 / 0.610 +- 0.093 | 0.613 +- 0.056 / 0.177 +- 0.055 | 0.68 / 0.26 |
+
+- Test-split prevalence: (a) 19.1 / 20.8 / 15.7 %; (b) 9.2 / 10.1 / 9.6 % (S. aureus / E. coli / K. pneumoniae). Weis 2022 values are those in `configs/weis2022_reference.yaml` (partially verified, Session 28).
+- **(a) ~ our M2 CV** (tuned CV: 0.885 / 0.796, 0.869 / 0.753, 0.772 / 0.598 for LightGBM): the protocol itself (splits, AUROC grid search, balanced class weights) does **not** explain the gap with Weis 2022.
+- **(b) lands at the published level** for S. aureus and E. coli (within ~0.05 AUROC and 0.09 AUPRC, above and below), and below it for K. pneumoniae (-0.06 to -0.07 AUROC, -0.06 to -0.08 AUPRC). Removing the screening spectra halves the prevalence and lowers AUROC by 0.09-0.18 and AUPRC by 0.34-0.46. **Provisional conclusion:** the gap with Weis 2022 is explained mainly by the HospitalHygiene (screening) spectra that our data keep and the authors exclude; the remaining K. pneumoniae difference is not explained (the Weis 2022 numbers come from all DRIAMS-A years, label rules may differ; not verified).
+- Calibration is poor with balanced class weights (no unweighted comparison run; ECE of LR 0.11-0.20 in (a), 0.15-0.36 in (b)); sensitivity at 90% specificity falls from 0.56-0.74 (a) to 0.20-0.53 (b).
+**Problems / open questions:**
+- **All earlier headline numbers (M2-M5, including the final 2018 and B/C/D evaluation) include screening spectra and are likely optimistic for clinical isolates.** This is a limitation to state on the poster; no test set is re-evaluated (rule). Consistent with Task 4 (Session 30): top importance regions track the screening samples.
+- Reduced LightGBM grid and solver swap (documented above and in the configs).
+- Logs of this session are in `logs/session27/` (the folder of the whole working session that started with Session 27).
+- HospitalHygiene share of holdout_train: 10.4% / 13.1% / 7.6% (S. aureus / E. coli / K. pneumoniae), 97-98% resistant, 48-58% of resistant labels.
+**Files, branches and PRs touched:**
+- `src/amr_maldi/weis_protocol.py`, `tests/test_weis_protocol.py`, `configs/weis_protocol.yaml`, `configs/weis_protocol_no_hygiene.yaml`, `results/weis_protocol/`, `results/weis_protocol_no_hygiene/`, `logs/session27/task6_*.log`, `docs/REPRODUCE.md`, `docs/BITACORA.md`, `docs/MILESTONES.md` on `exp/task6-weis-protocol`.
+**Concrete next step:**
+- Task 2: differences table with Weis 2022 using (a), (b) and the subset scoring.
+
 ### 2026-12-09 · Alfredo · Session 34 · Milestone(s): M0/M3 — PR #18 fix verified on the Mac
 **Session goal:** verify that the scipy pin of this PR fixes PIKE-GP on the Mac (pending item of Session 27).
 **What was done:**
