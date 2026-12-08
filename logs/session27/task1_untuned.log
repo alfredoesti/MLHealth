@@ -1,0 +1,24 @@
+[2026-12-08 19:15:51] START task1_untuned @ 9c836fa1da12d5833b5ed698f5bea9301fa73046
+[m2_ablation_untuned] Staphylococcus aureus / Oxacillin / logreg: done
+[m2_ablation_untuned] Staphylococcus aureus / Oxacillin / lightgbm: done
+[m2_ablation_untuned] Staphylococcus aureus / Oxacillin / mlp: done
+[m2_ablation_untuned] Escherichia coli / Ceftriaxone / logreg: done
+[m2_ablation_untuned] Escherichia coli / Ceftriaxone / lightgbm: done
+[m2_ablation_untuned] Escherichia coli / Ceftriaxone / mlp: done
+[m2_ablation_untuned] Klebsiella pneumoniae / Ceftriaxone / logreg: done
+[m2_ablation_untuned] Klebsiella pneumoniae / Ceftriaxone / lightgbm: done
+[m2_ablation_untuned] Klebsiella pneumoniae / Ceftriaxone / mlp: done
+                 species         drug     model  auroc_mean  auroc_std  auprc_mean  auprc_std  sens_at_spec90_mean  sens_at_spec90_std  ece_mean  ece_std  brier_mean  brier_std
+0       Escherichia coli  Ceftriaxone  lightgbm       0.869      0.027       0.753      0.029                0.684               0.055     0.106    0.014       0.114      0.011
+1       Escherichia coli  Ceftriaxone    logreg       0.773      0.022       0.558      0.020                0.484               0.033     0.167    0.004       0.175      0.003
+2       Escherichia coli  Ceftriaxone       mlp       0.803      0.037       0.632      0.032                0.562               0.033     0.111    0.009       0.136      0.006
+3  Klebsiella pneumoniae  Ceftriaxone  lightgbm       0.767      0.033       0.589      0.065                0.526               0.083     0.114    0.008       0.112      0.007
+4  Klebsiella pneumoniae  Ceftriaxone    logreg       0.761      0.045       0.492      0.081                0.479               0.072     0.120    0.011       0.126      0.011
+5  Klebsiella pneumoniae  Ceftriaxone       mlp       0.738      0.034       0.506      0.055                0.474               0.044     0.111    0.005       0.120      0.006
+6  Staphylococcus aureus    Oxacillin  lightgbm       0.889      0.032       0.794      0.062                0.729               0.078     0.091    0.014       0.090      0.015
+7  Staphylococcus aureus    Oxacillin    logreg       0.843      0.033       0.690      0.040                0.649               0.058     0.101    0.011       0.111      0.009
+8  Staphylococcus aureus    Oxacillin       mlp       0.855      0.030       0.724      0.040                0.664               0.072     0.090    0.018       0.102      0.013
+real 260.38
+user 1308.08
+sys 203.99
+[2026-12-08 19:20:11] EXIT task1_untuned code=0
