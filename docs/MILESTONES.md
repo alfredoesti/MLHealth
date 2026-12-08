@@ -5,7 +5,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## Current state (update at the end of every session)
 
 - **Last completed milestone:** M1-M6 complete; single pre-registered final evaluation run once on 2026-12-07/08 from `e8cc52b` (logbook Session 25). M0 open items: branch protection and team names.
-- **In progress:** M8 delivery (poster, final README). The experimental part is closed: **no further test-set evaluation is allowed.**
+- **In progress:** M8 delivery (poster, final README). M5 calibration and risk-coverage figures are in `results/m5_trust/figures/` (Session 26). The experimental part is closed: **no further test-set evaluation is allowed.**
 - **Exact next step:** (1) build the A0 poster from `results/m4_final/` (2018 and B/C/D tables, `prevalence_matched.csv`), `results/m4_adaptation_hospital/`, `results/m5_trust/` + `final_*_abstention.csv`, `results/m6_interpret/` (commands in `docs/REPRODUCE.md`); (2) final README; (3) check the Weis 2022 published values when the article is accessible (Session 23).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
 - **Splits:** grouped by numeric patient base across years (Session 16); every result in `results/` uses these splits.
