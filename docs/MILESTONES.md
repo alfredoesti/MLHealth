@@ -54,6 +54,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## M6 · Interpretability (>=2 analyses)
 - [x] Global importance over m/z regions (SHAP/permutation); agreement across methods and folds — fold-to-fold top-k overlap LightGBM-SHAP 0.57-0.82, L1-LR 0.47-0.65; LR vs LightGBM 0.38-0.48 (`results/m6_interpret/stability.csv`)
+- [x] Main regions marked (Task 4, Session 30, `results/m6_interpret_mac/main_regions.csv`, figures `importance_regions_*.png`): many top regions at m/z ~2020-2240 track HospitalHygiene (screening) spectra, not resistance (no R/S signal among clinical spectra); they hold 30-62% of top-10 importance for E. coli/K. pneumoniae. Regions with R/S signal among clinical spectra: E. coli ~11782, ~8450; K. pneumoniae ~4912, ~5416; S. aureus ~2855, ~5002, ~5526 (hypotheses)
 - [x] m/z ~ 2415 peak in MRSA — weak support only: univariate AUROC 0.53, ranks 63-398/6000 (permuted 517-2935) (`peak.csv`)
 - [x] Stability under mass shifts + shortcut test (hospital/year) — 1-bin (3 Da) shift: mean AUROC about -0.02 to -0.04, explanations change strongly (cosine 0.15-0.36); year AUROC 0.94-0.98 (does not inflate M4, Session 22); hospital AUROC 0.995-1.000
 - [x] Sanity checks (random model / permuted labels) — val AUROC 0.78-0.89 real vs 0.48-0.53 permuted; real vs permuted top-k overlap 0.02-0.08 (`sanity.csv`, `stability.csv`)

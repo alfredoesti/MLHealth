@@ -1,0 +1,7 @@
+species,drug,target,probe,n,n_classes,auroc,prevalence_by_year
+Staphylococcus aureus,Oxacillin,year,lightgbm,1796,3,0.9500311194432313,"{""2015"": 0.342, ""2016"": 0.241, ""2017"": 0.178}"
+Staphylococcus aureus,Oxacillin,year,logreg,1796,3,0.9749258327417136,"{""2015"": 0.342, ""2016"": 0.241, ""2017"": 0.178}"
+Escherichia coli,Ceftriaxone,year,lightgbm,2670,3,0.9431606566748741,"{""2015"": 0.282, ""2016"": 0.228, ""2017"": 0.2}"
+Escherichia coli,Ceftriaxone,year,logreg,2670,3,0.9754144841009386,"{""2015"": 0.282, ""2016"": 0.228, ""2017"": 0.2}"
+Klebsiella pneumoniae,Ceftriaxone,year,lightgbm,1577,3,0.9370809721159222,"{""2015"": 0.2, ""2016"": 0.184, ""2017"": 0.149}"
+Klebsiella pneumoniae,Ceftriaxone,year,logreg,1577,3,0.9652781624479171,"{""2015"": 0.2, ""2016"": 0.184, ""2017"": 0.149}"

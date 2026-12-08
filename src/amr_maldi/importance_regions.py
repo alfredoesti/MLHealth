@@ -62,9 +62,12 @@ def top_regions(imp: pd.DataFrame, method: str, k: int = 20, tolerance: int = 2)
             }
         )
     out = pd.DataFrame(rows).sort_values("importance_real", ascending=False, ignore_index=True)
-    out["ratio_real_vs_permuted"] = out["importance_real"] / out["importance_permuted"].replace(
-        0, np.nan
-    )
+    perm_sum = out["importance_permuted"].to_numpy()
+    with np.errstate(divide="ignore", invalid="ignore"):
+        # inf: the region has importance only under real labels (e.g. L1 zeroes it when permuted)
+        out["ratio_real_vs_permuted"] = np.where(
+            perm_sum > 0, out["importance_real"].to_numpy() / perm_sum, np.inf
+        )
     out.insert(3, "region_rank", np.arange(1, len(out) + 1))
     return out
 
@@ -96,3 +99,17 @@ def main_regions(imp: pd.DataFrame, k: int = 20, tolerance: int = 2) -> pd.DataF
             others = np.concatenate([tops[o] for o in methods if o != m] or [np.array([], int)])
             out.append(add_consensus(top_regions(d, m, k, tolerance), others, tolerance))
     return pd.concat(out, ignore_index=True)
+
+
+def region_auroc(X: np.ndarray, target: np.ndarray, bin_start: int, bin_end: int) -> float:
+    """Univariate AUROC of the summed intensity of bins [bin_start, bin_end] for `target`.
+
+    0.5 = no signal; values below 0.5 mean lower intensity in the positive class.
+    Returns NaN if `target` has a single class.
+    """
+    from sklearn.metrics import roc_auc_score
+
+    target = np.asarray(target).astype(int)
+    if np.unique(target).size < 2:
+        return float("nan")
+    return float(roc_auc_score(target, np.asarray(X)[:, bin_start : bin_end + 1].sum(axis=1)))

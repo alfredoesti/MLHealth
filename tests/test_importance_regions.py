@@ -52,6 +52,24 @@ def test_top_regions_ranks_and_describes():
     assert r.iloc[1]["peak_bin"] == 60
 
 
+def test_ratio_is_inf_when_permuted_importance_is_zero():
+    imp = _imp()
+    perm = (imp["method"] == "lr_l1") & imp["permuted_labels"] & (imp["bin"] == 60)
+    imp.loc[perm, "importance_mean"] = 0.0
+    r = top_regions(imp, "lr_l1", k=4).set_index("peak_bin")
+    assert np.isinf(r.loc[60, "ratio_real_vs_permuted"])
+
+
+def test_region_auroc():
+    from amr_maldi.importance_regions import region_auroc
+
+    X = np.zeros((4, 10))
+    X[2:, 3] = 1.0
+    assert region_auroc(X, [0, 0, 1, 1], 2, 4) == 1.0
+    assert region_auroc(X, [1, 1, 0, 0], 3, 3) == 0.0
+    assert np.isnan(region_auroc(X, [1, 1, 1, 1], 3, 3))
+
+
 def test_main_regions_consensus_flags():
     out = main_regions(_imp(), k=4, tolerance=2)
     lr = out[out["method"] == "lr_l1"].set_index("peak_bin")
