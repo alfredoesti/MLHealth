@@ -113,3 +113,22 @@ def region_auroc(X: np.ndarray, target: np.ndarray, bin_start: int, bin_end: int
     if np.unique(target).size < 2:
         return float("nan")
     return float(roc_auc_score(target, np.asarray(X)[:, bin_start : bin_end + 1].sum(axis=1)))
+
+
+def region_reading(auroc_hospital_hygiene: float, auroc_resistance_clinical: float) -> str:
+    """Hand-set descriptive reading of a region (thresholds not tuned; in-sample AUROCs).
+
+    hh = |AUROC_HH - 0.5| (screening vs other spectra), clin = |AUROC_R/S clinical - 0.5|:
+    "tracks screening (HospitalHygiene)" if hh >= 0.2 and clin < 0.05; "mixed (screening and
+    clinical R/S)" if hh >= 0.2 and clin >= 0.05; "R/S signal in clinical spectra" if
+    hh < 0.2 and clin >= 0.05; otherwise "unclear".
+    """
+    hh = abs(auroc_hospital_hygiene - 0.5)
+    clin = abs(auroc_resistance_clinical - 0.5)
+    if hh >= 0.2:
+        return (
+            "mixed (screening and clinical R/S)"
+            if clin >= 0.05
+            else "tracks screening (HospitalHygiene)"
+        )
+    return "R/S signal in clinical spectra" if clin >= 0.05 else "unclear"

@@ -83,3 +83,20 @@ def test_top_regions_rejects_several_pairs():
     imp = pd.concat([_imp(), _imp().assign(species="T")])
     with pytest.raises(ValueError):
         top_regions(imp, "lr_l1")
+
+
+@pytest.mark.parametrize(
+    "hh, clin, expected",
+    [
+        (0.79, 0.49, "tracks screening (HospitalHygiene)"),
+        (0.12, 0.52, "tracks screening (HospitalHygiene)"),
+        (0.74, 0.65, "mixed (screening and clinical R/S)"),
+        (0.63, 0.62, "R/S signal in clinical spectra"),
+        (0.60, 0.38, "R/S signal in clinical spectra"),
+        (0.62, 0.52, "unclear"),
+    ],
+)
+def test_region_reading_thresholds(hh, clin, expected):
+    from amr_maldi.importance_regions import region_reading
+
+    assert region_reading(hh, clin) == expected

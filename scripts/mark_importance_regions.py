@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from amr_maldi.data import SPLITS_DIR, load_binned_spectra, load_partition, pair_dirname  # noqa: E402
-from amr_maldi.importance_regions import main_regions, region_auroc  # noqa: E402
+from amr_maldi.importance_regions import main_regions, region_auroc, region_reading  # noqa: E402
 from amr_maldi.paths import strat_csv  # noqa: E402
 
 BLUE, ORANGE, GREY, INK = "#257de0", "#f47230", "#9c9c9c", "#333333"
@@ -146,24 +146,13 @@ def workstation_check(regions: pd.DataFrame) -> pd.DataFrame:
         r["auroc_resistance_all"] = [region_auroc(X, y, s, e) for s, e in spans]
         r["auroc_resistance_clinical"] = [region_auroc(X[~hh], y[~hh], s, e) for s, e in spans]
         r["auroc_hospital_hygiene"] = [region_auroc(X, hh, s, e) for s, e in spans]
-        # Descriptive heuristic (thresholds chosen by hand, not tuned). In-sample: the AUROCs
+        # Hand-set reading (see importance_regions.region_reading); AUROCs are in-sample: they
         # use the same holdout_train spectra that selected the regions (optimistic).
-        # With hh = |AUROC_HH - 0.5| and clin = |AUROC_R/S among clinical spectra - 0.5|:
-        #   "tracks screening (HospitalHygiene)": hh >= 0.2 and clin < 0.05
-        #   "mixed (screening and clinical R/S)": hh >= 0.2 and clin >= 0.05
-        #   "R/S signal in clinical spectra":     hh < 0.2 and clin >= 0.05
-        #   "unclear": otherwise
-        hh_sep = (r["auroc_hospital_hygiene"] - 0.5).abs()
-        clin = (r["auroc_resistance_clinical"] - 0.5).abs()
         r["region_reading"] = [
-            (
-                "mixed (screening and clinical R/S)"
-                if b >= 0.05
-                else "tracks screening (HospitalHygiene)"
+            region_reading(a, b)
+            for a, b in zip(
+                r["auroc_hospital_hygiene"], r["auroc_resistance_clinical"], strict=True
             )
-            if a >= 0.2
-            else ("R/S signal in clinical spectra" if b >= 0.05 else "unclear")
-            for a, b in zip(hh_sep, clin, strict=True)
         ]
         out.append(r)
     return pd.concat(out).sort_index()
