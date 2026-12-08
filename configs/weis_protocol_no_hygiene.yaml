@@ -1,0 +1,53 @@
+# Task 6, variant (b): identical to configs/weis_protocol.yaml plus the authors' data filter
+# (their code excludes workstation == HospitalHygiene, i.e. screening samples). In our
+# holdout_train these spectra are 97-98% resistant and hold about half of all resistant
+# labels (logbook Session 31), so this variant tests that data-selection difference.
+#   python -m amr_maldi.weis_protocol --config configs/weis_protocol_no_hygiene.yaml
+#
+# Task 6: Weis et al. (2022) evaluation protocol, re-run inside DRIAMS-A holdout_train only
+# (development data; the frozen test sets are never read).
+#   python -m amr_maldi.weis_protocol --config configs/weis_protocol.yaml
+# Protocol (authors' public code, github.com/BorgwardtLab/maldi_amr, amr_maldi_ml/models.py):
+# 10 random 80/20 train/test splits stratified by label and grouped by patient; grid search
+# with 5-fold CV on the training part scored by AUROC; class_weight "balanced"; for LR the
+# scaler (none / StandardScaler), C in 10^-3..10^3 and penalty l1 / l2 / none are searched.
+# Deviations (logbook Session 31):
+# - inner CV folds are grouped by patient (project rule); the authors pass cv=5 (not grouped);
+# - REDUCED GRID (the full grid was estimated at > 10 h on this machine, limit 3 h):
+#   * LR keeps the authors' full grid (30 configurations) but uses lbfgs (l2 / none) and
+#     liblinear (l1) instead of saga: same penalised objective (liblinear also penalises the
+#     intercept), ~20x faster; saga with max_iter 500 did not converge in the benchmark. `solver` below is the l2 / none solver; l1 uses liblinear.
+#   * LightGBM: boosting_type {gbdt, goss} (authors: + dart, rf), learning_rate {0.01, 0.1, 1}
+#     (authors: 10^-3..10^3), n_estimators as the authors {25, 50, 100, 200}: 24 of 112
+#     configurations. `rf` fails without bagging parameters in the authors' grid (it can never
+#     be selected); `dart` was the most expensive; learning rates >= 10 are degenerate and
+#     10^-3 with <= 200 trees barely moves from the prior.
+name: weis_protocol_no_hygiene
+exclude_workstations: [HospitalHygiene]
+seed: 42
+site: A
+n_jobs: 14
+protocol:
+  n_splits: 10
+  test_size: 0.2
+  inner_splits: 5
+  metric: auroc
+pairs:
+  - {species: Staphylococcus aureus, drug: Oxacillin}
+  - {species: Escherichia coli, drug: Ceftriaxone}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+models:
+  logreg:
+    fixed: {solver: lbfgs, l1_solver: liblinear, max_iter: 500, class_weight: balanced}
+    grid:
+      - scaler: [none, standard]
+        C: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+        penalty: [l1, l2]
+      - scaler: [none, standard]
+        penalty: [none]
+  lightgbm:
+    fixed: {class_weight: balanced, n_jobs: 1}
+    grid:
+      boosting_type: [gbdt, goss]
+      n_estimators: [25, 50, 100, 200]
+      learning_rate: [0.01, 0.1, 1.0]

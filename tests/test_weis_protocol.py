@@ -168,6 +168,28 @@ def test_run_weis_protocol_end_to_end(tmp_path, monkeypatch):
         assert (out / f).exists()
 
 
+def test_filter_workstations_drops_listed_and_rejects_unknown(tmp_path, monkeypatch):
+    from amr_maldi.weis_protocol import filter_workstations
+
+    monkeypatch.setenv("MLSALUD_DATA_DIR", str(tmp_path))
+    for year, rows in {
+        2016: [("a", "Blood"), ("b", "HospitalHygiene")],
+        2017: [("c", "Urine")],
+    }.items():
+        d = tmp_path / "DRIAMS-A" / "id" / str(year)
+        d.mkdir(parents=True)
+        pd.DataFrame(rows, columns=["code", "workstation"]).to_csv(
+            d / f"{year}_strat.csv", index=False
+        )
+    frame = pd.DataFrame({"code": ["a", "b", "c"], "year": [2016, 2016, 2017], "label": [0, 1, 0]})
+    kept, dropped = filter_workstations(frame, ["HospitalHygiene"])
+    assert kept["code"].tolist() == ["a", "c"] and dropped == {"HospitalHygiene": 1}
+    same, none = filter_workstations(frame, None)
+    assert len(same) == 3 and none == {}
+    with pytest.raises(ValueError, match="no workstation"):
+        filter_workstations(frame.assign(code=["a", "b", "zz"]), ["HospitalHygiene"])
+
+
 def test_repo_weis_protocol_config_matches_authors_grid():
     """The committed config keeps the authors' LightGBM/LR search dimensions."""
     from amr_maldi.run import load_config

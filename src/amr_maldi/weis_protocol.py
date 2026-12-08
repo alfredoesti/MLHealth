@@ -12,6 +12,10 @@ module re-evaluates LR and LightGBM with *their* scheme, but only on development
 - refit of the best configuration on the whole outer training part, evaluation on the
   outer test part with the shared metrics (`metrics.evaluate`); mean +- std over splits.
 
+Optional data filter (`exclude_workstations` in the config): drop spectra whose DRIAMS-A
+`workstation` (read from `{year}_strat.csv`) is listed, e.g. `HospitalHygiene`, which the
+authors' code excludes (`DRIAMSBooleanExpressionFilter('workstation != HospitalHygiene')`).
+
 The grids, scaler search, `class_weight="balanced"` and the saga solver follow the
 authors' public code (github.com/BorgwardtLab/maldi_amr, `amr_maldi_ml/models.py`).
 Deviation, required by the project rules: inner folds are grouped by patient.
@@ -49,6 +53,7 @@ from amr_maldi.data import (
 )
 from amr_maldi.evaluation import fold_predictions, summarize
 from amr_maldi.metrics import evaluate
+from amr_maldi.paths import strat_csv
 from amr_maldi.run import _git_commit, load_config, package_versions, split_hashes
 from amr_maldi.splits import (
     assert_no_group_overlap,
@@ -85,6 +90,30 @@ def expand_grid(grid: dict | list[dict]) -> list[dict]:
         for values in itertools.product(*(g[k] for k in keys)):
             configs.append(dict(zip(keys, values, strict=True)))
     return configs
+
+
+def filter_workstations(
+    frame: pd.DataFrame, exclude: list[str] | None, site: str = "A"
+) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Drop rows whose workstation (from the site's `{year}_strat.csv`) is in `exclude`.
+
+    Returns (filtered frame with a fresh index, {workstation: number of rows dropped}).
+    Raises if a spectrum code is not found in the strat tables (no silent keep).
+    """
+    if not exclude:
+        return frame.reset_index(drop=True), {}
+    ws = pd.concat(
+        [
+            pd.read_csv(strat_csv(int(y), site), usecols=["code", "workstation"], low_memory=False)
+            for y in sorted(frame["year"].unique())
+        ]
+    ).drop_duplicates("code")
+    m = frame.merge(ws, on="code", how="left", validate="many_to_one")
+    if m["workstation"].isna().any():
+        raise ValueError(f"{int(m['workstation'].isna().sum())} codes have no workstation")
+    drop = m["workstation"].isin(list(exclude)).to_numpy()
+    counts = m.loc[drop, "workstation"].value_counts().to_dict()
+    return frame.loc[~drop].reset_index(drop=True), {k: int(v) for k, v in counts.items()}
 
 
 def build_weis_model(name: str, params: dict, fixed: dict | None = None, seed: int = 0):
@@ -192,9 +221,15 @@ def run_weis_protocol(
     out_dir.mkdir(parents=True, exist_ok=True)
     git_commit = _git_commit()
     rows, preds, grids = [], [], []
+    excluded: dict[str, dict[str, int]] = {}
     for pair in cfg["pairs"]:
         pair_dir = Path(splits_dir) / pair_dirname(pair["species"], pair["drug"])
-        train = load_partition(pair_dir, "holdout_train")
+        train, dropped = filter_workstations(
+            load_partition(pair_dir, "holdout_train"),
+            cfg.get("exclude_workstations"),
+            cfg.get("site", "A"),
+        )
+        excluded[pair_dirname(pair["species"], pair["drug"])] = dropped
         X = load_binned_spectra(train["code"], train["year"], cfg.get("site", "A"), cache_dir)
         y = train["label"].astype(int).to_numpy()
         groups = train["group"].astype(str).to_numpy()
@@ -259,6 +294,7 @@ def run_weis_protocol(
         "git_commit": git_commit,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "partitions_used": "holdout_train only (outer 80/20 splits inside it; no test data)",
+        "excluded_by_workstation": excluded,
         "package_versions": package_versions(),
         "split_hashes": {
             pair_dirname(p["species"], p["drug"]): split_hashes(
