@@ -34,7 +34,8 @@ out-of-fold predictions of (1) on the clinical (non-HospitalHygiene) spectra onl
 (`results/weis_protocol/`, `results/weis_protocol_no_hygiene/`, PR #22, pending merge;
 LR and LightGBM only, reduced LightGBM grid). Columns (1)-(2) come from the Task 1 runs (PR #20,
 pending merge; one CV seed); (3)-(4) from 10 outer splits. ECE and Brier are in the source CSVs
-(not tabulated): balanced class weights in (3)-(4) give poor calibration (Session 31). Resistant prevalence: (1) 19.0 / 21.8 / 15.7 %,
+(not tabulated): for LR, balanced class weights in (3)-(4) give poor calibration (ECE 0.11-0.36 vs 0.05-0.08 in
+(1)); LightGBM ECE is similar (0.08-0.10) (Session 31). Resistant prevalence: (1) 19.0 / 21.8 / 15.7 %,
 (2) 9.9 / 10.5 / 8.9 %, (3) 19.1 / 20.8 / 15.7 %, (4) 9.2 / 10.1 / 9.6 % (S. aureus / E. coli /
 K. pneumoniae).
 
