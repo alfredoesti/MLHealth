@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from amr_maldi.shortcut_check import (
+    dev_vs_final_table,
     prevalence_matched_auprc,
     temporal_prevalence_table,
     within_year_auroc,
@@ -66,3 +67,22 @@ def test_temporal_table_has_raw_and_matched_drops():
     t = temporal_prevalence_table(df, n_rep=20).iloc[0]
     assert t["prevalence_in_time"] > t["prevalence_out_of_time"]
     assert t["auprc_drop_matched"] < t["auprc_drop_raw"]
+
+
+def test_dev_vs_final_table_matches_prevalence_and_skips_one_class_sets():
+    rng = np.random.default_rng(2)
+
+    def preds(n, prev, eval_set=None):
+        y = (rng.random(n) < prev).astype(int)
+        df = pd.DataFrame({"y_true": y, "y_prob": y + rng.normal(0, 1.0, n)})
+        df = df.assign(species="S", drug="D", model="m")
+        return df if eval_set is None else df.assign(eval_set=eval_set)
+
+    dev = preds(1500, 0.4)
+    one_class = preds(50, 0.0, "external_X")
+    final = pd.concat([preds(600, 0.1, "external_B"), one_class], ignore_index=True)
+    t = dev_vs_final_table(dev, final, n_rep=20)
+    assert list(t["eval_set"]) == ["external_B"]
+    row = t.iloc[0]
+    assert row["auprc_dev_matched"] < row["auprc_dev"]
+    assert abs(row["auprc_drop_matched"]) < abs(row["auprc_drop_raw"])

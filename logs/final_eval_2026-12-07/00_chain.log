@@ -1,0 +1,11 @@
+﻿[2026-12-07 16:43:56] final evaluation queued; worktree C:\dev\MLSalud_final at e8cc52bfb19963109ce8e4589f916fe7a66da46b
+[2026-12-07 18:55:57] development rerun finished; starting
+[2026-12-07 18:55:57] START 01_final_temporal: python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_temporal.csv
+[2026-12-07 20:00:51] END 01_final_temporal: OK (exit 0, 01:04:53)
+[2026-12-07 20:00:51] START 02_final_external: python scripts/final_evaluation.py --config configs/m4_final.yaml --mode external --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_external.csv
+[2026-12-07 21:19:21] END 02_final_external: OK (exit 0, 01:18:30)
+[2026-12-07 21:19:21] START 03_adaptation_hospital: python -m amr_maldi.adaptation --config configs/m4_adaptation_hospital.yaml --mode hospital --confirm-final-evaluation
+[2026-12-08 13:12:49] END 03_adaptation_hospital: OK (exit 0, 15:53:28)
+[2026-12-08 13:12:49] START 04_site_shortcut: python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation
+[2026-12-08 13:26:20] END 04_site_shortcut: OK (exit 0, 00:13:30)
+[2026-12-08 13:26:20] DONE

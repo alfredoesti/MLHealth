@@ -134,3 +134,47 @@ def temporal_prevalence_table(
             }
         )
     return pd.DataFrame(rows)
+
+
+def dev_vs_final_table(
+    dev: pd.DataFrame,
+    final: pd.DataFrame,
+    n_rep: int = 200,
+    seed: int = 42,
+    keys=KEYS,
+) -> pd.DataFrame:
+    """Development vs final AUROC/AUPRC, with the development AUPRC at the final prevalence.
+
+    `dev` holds development predictions (one development set per key); `final` holds the
+    final predictions with an `eval_set` column (one row group per final set). Final sets
+    with a single class are skipped (no AUROC/AUPRC).
+    """
+    rows = []
+    dev_groups = dict(tuple(dev.groupby(keys, sort=True)))
+    for (*key, eval_set), g in final.groupby([*keys, "eval_set"], sort=True):
+        d = dev_groups.get(tuple(key))
+        if d is None or not _both(g["y_true"]) or not _both(d["y_true"]):
+            continue
+        prev_final = g["y_true"].mean()
+        m, s = prevalence_matched_auprc(d["y_true"], d["y_prob"], prev_final, n_rep, seed)
+        auprc_dev = average_precision_score(d["y_true"], d["y_prob"])
+        auprc_final = average_precision_score(g["y_true"], g["y_prob"])
+        rows.append(
+            {
+                **dict(zip(keys, key, strict=True)),
+                "eval_set": eval_set,
+                "n_dev": len(d),
+                "n_final": len(g),
+                "prevalence_dev": d["y_true"].mean(),
+                "prevalence_final": prev_final,
+                "auroc_dev": roc_auc_score(d["y_true"], d["y_prob"]),
+                "auroc_final": roc_auc_score(g["y_true"], g["y_prob"]),
+                "auprc_dev": auprc_dev,
+                "auprc_dev_matched": m,
+                "auprc_dev_matched_std": s,
+                "auprc_final": auprc_final,
+                "auprc_drop_raw": auprc_dev - auprc_final,
+                "auprc_drop_matched": m - auprc_final,
+            }
+        )
+    return pd.DataFrame(rows)

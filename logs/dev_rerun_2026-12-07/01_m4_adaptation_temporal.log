@@ -1,0 +1,286 @@
+[m4_adaptation_temporal] Staphylococcus aureus / Oxacillin -> 2017 / logreg
+[m4_adaptation_temporal] Staphylococcus aureus / Oxacillin -> 2017 / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_temporal] Staphylococcus aureus / Oxacillin -> 2017 / mlp
+[m4_adaptation_temporal] Staphylococcus aureus / Oxacillin -> 2017 / pike_gp
+[m4_adaptation_temporal] Staphylococcus aureus / Oxacillin -> 2017 / cnn1d
+[m4_adaptation_temporal] Escherichia coli / Ceftriaxone -> 2017 / logreg
+[m4_adaptation_temporal] Escherichia coli / Ceftriaxone -> 2017 / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_temporal] Escherichia coli / Ceftriaxone -> 2017 / mlp
+[m4_adaptation_temporal] Escherichia coli / Ceftriaxone -> 2017 / pike_gp
+[m4_adaptation_temporal] Escherichia coli / Ceftriaxone -> 2017 / cnn1d
+[m4_adaptation_temporal] Klebsiella pneumoniae / Ceftriaxone -> 2017 / logreg
+[m4_adaptation_temporal] Klebsiella pneumoniae / Ceftriaxone -> 2017 / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_temporal] Klebsiella pneumoniae / Ceftriaxone -> 2017 / mlp
+[m4_adaptation_temporal] Klebsiella pneumoniae / Ceftriaxone -> 2017 / pike_gp
+[m4_adaptation_temporal] Klebsiella pneumoniae / Ceftriaxone -> 2017 / cnn1d
+              species target    model    strategy  n_target_labelled  auroc_mean
+     Escherichia coli   2017    cnn1d align_means                  0       0.643
+     Escherichia coli   2017    cnn1d      pooled                 10       0.637
+     Escherichia coli   2017    cnn1d      pooled                 25       0.623
+     Escherichia coli   2017    cnn1d      pooled                 50       0.649
+     Escherichia coli   2017    cnn1d      pooled                100       0.636
+     Escherichia coli   2017    cnn1d      pooled                200       0.649
+     Escherichia coli   2017    cnn1d recalibrate                 10       0.471
+     Escherichia coli   2017    cnn1d recalibrate                 25       0.524
+     Escherichia coli   2017    cnn1d recalibrate                 50       0.659
+     Escherichia coli   2017    cnn1d recalibrate                100       0.659
+     Escherichia coli   2017    cnn1d recalibrate                200       0.659
+     Escherichia coli   2017    cnn1d source_only                  0       0.659
+     Escherichia coli   2017    cnn1d target_only                 10       0.436
+     Escherichia coli   2017    cnn1d target_only                 25       0.430
+     Escherichia coli   2017    cnn1d target_only                 50       0.477
+     Escherichia coli   2017    cnn1d target_only                100       0.460
+     Escherichia coli   2017    cnn1d target_only                200       0.515
+     Escherichia coli   2017 lightgbm align_means                  0       0.823
+     Escherichia coli   2017 lightgbm      pooled                 10       0.842
+     Escherichia coli   2017 lightgbm      pooled                 25       0.836
+     Escherichia coli   2017 lightgbm      pooled                 50       0.830
+     Escherichia coli   2017 lightgbm      pooled                100       0.828
+     Escherichia coli   2017 lightgbm      pooled                200       0.828
+     Escherichia coli   2017 lightgbm recalibrate                 10       0.836
+     Escherichia coli   2017 lightgbm recalibrate                 25       0.836
+     Escherichia coli   2017 lightgbm recalibrate                 50       0.836
+     Escherichia coli   2017 lightgbm recalibrate                100       0.836
+     Escherichia coli   2017 lightgbm recalibrate                200       0.836
+     Escherichia coli   2017 lightgbm source_only                  0       0.836
+     Escherichia coli   2017 lightgbm target_only                 10       0.500
+     Escherichia coli   2017 lightgbm target_only                 25       0.500
+     Escherichia coli   2017 lightgbm target_only                 50       0.500
+     Escherichia coli   2017 lightgbm target_only                100       0.600
+     Escherichia coli   2017 lightgbm target_only                200       0.717
+     Escherichia coli   2017   logreg align_means                  0       0.782
+     Escherichia coli   2017   logreg      pooled                 10       0.787
+     Escherichia coli   2017   logreg      pooled                 25       0.789
+     Escherichia coli   2017   logreg      pooled                 50       0.779
+     Escherichia coli   2017   logreg      pooled                100       0.776
+     Escherichia coli   2017   logreg      pooled                200       0.784
+     Escherichia coli   2017   logreg recalibrate                 10       0.781
+     Escherichia coli   2017   logreg recalibrate                 25       0.782
+     Escherichia coli   2017   logreg recalibrate                 50       0.782
+     Escherichia coli   2017   logreg recalibrate                100       0.782
+     Escherichia coli   2017   logreg recalibrate                200       0.782
+     Escherichia coli   2017   logreg source_only                  0       0.782
+     Escherichia coli   2017   logreg target_only                 10       0.486
+     Escherichia coli   2017   logreg target_only                 25       0.539
+     Escherichia coli   2017   logreg target_only                 50       0.568
+     Escherichia coli   2017   logreg target_only                100       0.617
+     Escherichia coli   2017   logreg target_only                200       0.711
+     Escherichia coli   2017      mlp align_means                  0       0.754
+     Escherichia coli   2017      mlp      pooled                 10       0.751
+     Escherichia coli   2017      mlp      pooled                 25       0.757
+     Escherichia coli   2017      mlp      pooled                 50       0.742
+     Escherichia coli   2017      mlp      pooled                100       0.743
+     Escherichia coli   2017      mlp      pooled                200       0.762
+     Escherichia coli   2017      mlp recalibrate                 10       0.757
+     Escherichia coli   2017      mlp recalibrate                 25       0.757
+     Escherichia coli   2017      mlp recalibrate                 50       0.757
+     Escherichia coli   2017      mlp recalibrate                100       0.757
+     Escherichia coli   2017      mlp recalibrate                200       0.757
+     Escherichia coli   2017      mlp source_only                  0       0.754
+     Escherichia coli   2017      mlp target_only                 10       0.492
+     Escherichia coli   2017      mlp target_only                 25       0.511
+     Escherichia coli   2017      mlp target_only                 50       0.522
+     Escherichia coli   2017      mlp target_only                100       0.532
+     Escherichia coli   2017      mlp target_only                200       0.687
+     Escherichia coli   2017  pike_gp align_means                  0       0.797
+     Escherichia coli   2017  pike_gp      pooled                 10       0.796
+     Escherichia coli   2017  pike_gp      pooled                 25       0.805
+     Escherichia coli   2017  pike_gp      pooled                 50       0.799
+     Escherichia coli   2017  pike_gp      pooled                100       0.802
+     Escherichia coli   2017  pike_gp      pooled                200       0.808
+     Escherichia coli   2017  pike_gp recalibrate                 10       0.782
+     Escherichia coli   2017  pike_gp recalibrate                 25       0.791
+     Escherichia coli   2017  pike_gp recalibrate                 50       0.791
+     Escherichia coli   2017  pike_gp recalibrate                100       0.791
+     Escherichia coli   2017  pike_gp recalibrate                200       0.791
+     Escherichia coli   2017  pike_gp source_only                  0       0.791
+     Escherichia coli   2017  pike_gp target_only                 10       0.496
+     Escherichia coli   2017  pike_gp target_only                 25       0.579
+     Escherichia coli   2017  pike_gp target_only                 50       0.612
+     Escherichia coli   2017  pike_gp target_only                100       0.673
+     Escherichia coli   2017  pike_gp target_only                200       0.745
+Klebsiella pneumoniae   2017    cnn1d align_means                  0       0.650
+Klebsiella pneumoniae   2017    cnn1d      pooled                 10       0.695
+Klebsiella pneumoniae   2017    cnn1d      pooled                 25       0.695
+Klebsiella pneumoniae   2017    cnn1d      pooled                 50       0.703
+Klebsiella pneumoniae   2017    cnn1d      pooled                100       0.685
+Klebsiella pneumoniae   2017    cnn1d      pooled                200       0.702
+Klebsiella pneumoniae   2017    cnn1d recalibrate                 10       0.573
+Klebsiella pneumoniae   2017    cnn1d recalibrate                 25       0.584
+Klebsiella pneumoniae   2017    cnn1d recalibrate                 50       0.637
+Klebsiella pneumoniae   2017    cnn1d recalibrate                100       0.637
+Klebsiella pneumoniae   2017    cnn1d recalibrate                200       0.637
+Klebsiella pneumoniae   2017    cnn1d source_only                  0       0.637
+Klebsiella pneumoniae   2017    cnn1d target_only                 10       0.442
+Klebsiella pneumoniae   2017    cnn1d target_only                 25       0.504
+Klebsiella pneumoniae   2017    cnn1d target_only                 50       0.535
+Klebsiella pneumoniae   2017    cnn1d target_only                100       0.603
+Klebsiella pneumoniae   2017    cnn1d target_only                200       0.607
+Klebsiella pneumoniae   2017 lightgbm align_means                  0       0.684
+Klebsiella pneumoniae   2017 lightgbm      pooled                 10       0.690
+Klebsiella pneumoniae   2017 lightgbm      pooled                 25       0.685
+Klebsiella pneumoniae   2017 lightgbm      pooled                 50       0.730
+Klebsiella pneumoniae   2017 lightgbm      pooled                100       0.701
+Klebsiella pneumoniae   2017 lightgbm      pooled                200       0.761
+Klebsiella pneumoniae   2017 lightgbm recalibrate                 10       0.681
+Klebsiella pneumoniae   2017 lightgbm recalibrate                 25       0.681
+Klebsiella pneumoniae   2017 lightgbm recalibrate                 50       0.681
+Klebsiella pneumoniae   2017 lightgbm recalibrate                100       0.681
+Klebsiella pneumoniae   2017 lightgbm recalibrate                200       0.681
+Klebsiella pneumoniae   2017 lightgbm source_only                  0       0.681
+Klebsiella pneumoniae   2017 lightgbm target_only                 10       0.500
+Klebsiella pneumoniae   2017 lightgbm target_only                 25       0.500
+Klebsiella pneumoniae   2017 lightgbm target_only                 50       0.566
+Klebsiella pneumoniae   2017 lightgbm target_only                100       0.614
+Klebsiella pneumoniae   2017 lightgbm target_only                200       0.717
+Klebsiella pneumoniae   2017   logreg align_means                  0       0.723
+Klebsiella pneumoniae   2017   logreg      pooled                 10       0.724
+Klebsiella pneumoniae   2017   logreg      pooled                 25       0.727
+Klebsiella pneumoniae   2017   logreg      pooled                 50       0.739
+Klebsiella pneumoniae   2017   logreg      pooled                100       0.730
+Klebsiella pneumoniae   2017   logreg      pooled                200       0.757
+Klebsiella pneumoniae   2017   logreg recalibrate                 10       0.724
+Klebsiella pneumoniae   2017   logreg recalibrate                 25       0.724
+Klebsiella pneumoniae   2017   logreg recalibrate                 50       0.724
+Klebsiella pneumoniae   2017   logreg recalibrate                100       0.724
+Klebsiella pneumoniae   2017   logreg recalibrate                200       0.724
+Klebsiella pneumoniae   2017   logreg source_only                  0       0.724
+Klebsiella pneumoniae   2017   logreg target_only                 10       0.543
+Klebsiella pneumoniae   2017   logreg target_only                 25       0.594
+Klebsiella pneumoniae   2017   logreg target_only                 50       0.628
+Klebsiella pneumoniae   2017   logreg target_only                100       0.632
+Klebsiella pneumoniae   2017   logreg target_only                200       0.709
+Klebsiella pneumoniae   2017      mlp align_means                  0       0.700
+Klebsiella pneumoniae   2017      mlp      pooled                 10       0.674
+Klebsiella pneumoniae   2017      mlp      pooled                 25       0.721
+Klebsiella pneumoniae   2017      mlp      pooled                 50       0.731
+Klebsiella pneumoniae   2017      mlp      pooled                100       0.686
+Klebsiella pneumoniae   2017      mlp      pooled                200       0.728
+Klebsiella pneumoniae   2017      mlp recalibrate                 10       0.518
+Klebsiella pneumoniae   2017      mlp recalibrate                 25       0.512
+Klebsiella pneumoniae   2017      mlp recalibrate                 50       0.525
+Klebsiella pneumoniae   2017      mlp recalibrate                100       0.540
+Klebsiella pneumoniae   2017      mlp recalibrate                200       0.540
+Klebsiella pneumoniae   2017      mlp source_only                  0       0.678
+Klebsiella pneumoniae   2017      mlp target_only                 10       0.525
+Klebsiella pneumoniae   2017      mlp target_only                 25       0.546
+Klebsiella pneumoniae   2017      mlp target_only                 50       0.576
+Klebsiella pneumoniae   2017      mlp target_only                100       0.597
+Klebsiella pneumoniae   2017      mlp target_only                200       0.707
+Klebsiella pneumoniae   2017  pike_gp align_means                  0       0.758
+Klebsiella pneumoniae   2017  pike_gp      pooled                 10       0.764
+Klebsiella pneumoniae   2017  pike_gp      pooled                 25       0.781
+Klebsiella pneumoniae   2017  pike_gp      pooled                 50       0.780
+Klebsiella pneumoniae   2017  pike_gp      pooled                100       0.785
+Klebsiella pneumoniae   2017  pike_gp      pooled                200       0.802
+Klebsiella pneumoniae   2017  pike_gp recalibrate                 10       0.756
+Klebsiella pneumoniae   2017  pike_gp recalibrate                 25       0.756
+Klebsiella pneumoniae   2017  pike_gp recalibrate                 50       0.756
+Klebsiella pneumoniae   2017  pike_gp recalibrate                100       0.756
+Klebsiella pneumoniae   2017  pike_gp recalibrate                200       0.756
+Klebsiella pneumoniae   2017  pike_gp source_only                  0       0.756
+Klebsiella pneumoniae   2017  pike_gp target_only                 10       0.562
+Klebsiella pneumoniae   2017  pike_gp target_only                 25       0.590
+Klebsiella pneumoniae   2017  pike_gp target_only                 50       0.677
+Klebsiella pneumoniae   2017  pike_gp target_only                100       0.701
+Klebsiella pneumoniae   2017  pike_gp target_only                200       0.756
+Staphylococcus aureus   2017    cnn1d align_means                  0       0.655
+Staphylococcus aureus   2017    cnn1d      pooled                 10       0.667
+Staphylococcus aureus   2017    cnn1d      pooled                 25       0.698
+Staphylococcus aureus   2017    cnn1d      pooled                 50       0.714
+Staphylococcus aureus   2017    cnn1d      pooled                100       0.678
+Staphylococcus aureus   2017    cnn1d      pooled                200       0.688
+Staphylococcus aureus   2017    cnn1d recalibrate                 10       0.538
+Staphylococcus aureus   2017    cnn1d recalibrate                 25       0.662
+Staphylococcus aureus   2017    cnn1d recalibrate                 50       0.662
+Staphylococcus aureus   2017    cnn1d recalibrate                100       0.662
+Staphylococcus aureus   2017    cnn1d recalibrate                200       0.662
+Staphylococcus aureus   2017    cnn1d source_only                  0       0.662
+Staphylococcus aureus   2017    cnn1d target_only                 10       0.521
+Staphylococcus aureus   2017    cnn1d target_only                 25       0.486
+Staphylococcus aureus   2017    cnn1d target_only                 50       0.512
+Staphylococcus aureus   2017    cnn1d target_only                100       0.544
+Staphylococcus aureus   2017    cnn1d target_only                200       0.612
+Staphylococcus aureus   2017 lightgbm align_means                  0       0.849
+Staphylococcus aureus   2017 lightgbm      pooled                 10       0.859
+Staphylococcus aureus   2017 lightgbm      pooled                 25       0.864
+Staphylococcus aureus   2017 lightgbm      pooled                 50       0.870
+Staphylococcus aureus   2017 lightgbm      pooled                100       0.872
+Staphylococcus aureus   2017 lightgbm      pooled                200       0.879
+Staphylococcus aureus   2017 lightgbm recalibrate                 10       0.852
+Staphylococcus aureus   2017 lightgbm recalibrate                 25       0.853
+Staphylococcus aureus   2017 lightgbm recalibrate                 50       0.855
+Staphylococcus aureus   2017 lightgbm recalibrate                100       0.855
+Staphylococcus aureus   2017 lightgbm recalibrate                200       0.855
+Staphylococcus aureus   2017 lightgbm source_only                  0       0.855
+Staphylococcus aureus   2017 lightgbm target_only                 10       0.500
+Staphylococcus aureus   2017 lightgbm target_only                 25       0.500
+Staphylococcus aureus   2017 lightgbm target_only                 50       0.500
+Staphylococcus aureus   2017 lightgbm target_only                100       0.766
+Staphylococcus aureus   2017 lightgbm target_only                200       0.827
+Staphylococcus aureus   2017   logreg align_means                  0       0.864
+Staphylococcus aureus   2017   logreg      pooled                 10       0.867
+Staphylococcus aureus   2017   logreg      pooled                 25       0.871
+Staphylococcus aureus   2017   logreg      pooled                 50       0.877
+Staphylococcus aureus   2017   logreg      pooled                100       0.880
+Staphylococcus aureus   2017   logreg      pooled                200       0.886
+Staphylococcus aureus   2017   logreg recalibrate                 10       0.863
+Staphylococcus aureus   2017   logreg recalibrate                 25       0.865
+Staphylococcus aureus   2017   logreg recalibrate                 50       0.865
+Staphylococcus aureus   2017   logreg recalibrate                100       0.865
+Staphylococcus aureus   2017   logreg recalibrate                200       0.865
+Staphylococcus aureus   2017   logreg source_only                  0       0.865
+Staphylococcus aureus   2017   logreg target_only                 10       0.623
+Staphylococcus aureus   2017   logreg target_only                 25       0.661
+Staphylococcus aureus   2017   logreg target_only                 50       0.730
+Staphylococcus aureus   2017   logreg target_only                100       0.786
+Staphylococcus aureus   2017   logreg target_only                200       0.837
+Staphylococcus aureus   2017      mlp align_means                  0       0.831
+Staphylococcus aureus   2017      mlp      pooled                 10       0.852
+Staphylococcus aureus   2017      mlp      pooled                 25       0.856
+Staphylococcus aureus   2017      mlp      pooled                 50       0.855
+Staphylococcus aureus   2017      mlp      pooled                100       0.854
+Staphylococcus aureus   2017      mlp      pooled                200       0.872
+Staphylococcus aureus   2017      mlp recalibrate                 10       0.702
+Staphylococcus aureus   2017      mlp recalibrate                 25       0.815
+Staphylococcus aureus   2017      mlp recalibrate                 50       0.815
+Staphylococcus aureus   2017      mlp recalibrate                100       0.815
+Staphylococcus aureus   2017      mlp recalibrate                200       0.815
+Staphylococcus aureus   2017      mlp source_only                  0       0.815
+Staphylococcus aureus   2017      mlp target_only                 10       0.603
+Staphylococcus aureus   2017      mlp target_only                 25       0.614
+Staphylococcus aureus   2017      mlp target_only                 50       0.654
+Staphylococcus aureus   2017      mlp target_only                100       0.702
+Staphylococcus aureus   2017      mlp target_only                200       0.751
+Staphylococcus aureus   2017  pike_gp align_means                  0       0.875
+Staphylococcus aureus   2017  pike_gp      pooled                 10       0.876
+Staphylococcus aureus   2017  pike_gp      pooled                 25       0.874
+Staphylococcus aureus   2017  pike_gp      pooled                 50       0.871
+Staphylococcus aureus   2017  pike_gp      pooled                100       0.875
+Staphylococcus aureus   2017  pike_gp      pooled                200       0.882
+Staphylococcus aureus   2017  pike_gp recalibrate                 10       0.870
+Staphylococcus aureus   2017  pike_gp recalibrate                 25       0.876
+Staphylococcus aureus   2017  pike_gp recalibrate                 50       0.876
+Staphylococcus aureus   2017  pike_gp recalibrate                100       0.876
+Staphylococcus aureus   2017  pike_gp recalibrate                200       0.876
+Staphylococcus aureus   2017  pike_gp source_only                  0       0.876
+Staphylococcus aureus   2017  pike_gp target_only                 10       0.701
+Staphylococcus aureus   2017  pike_gp target_only                 25       0.745
+Staphylococcus aureus   2017  pike_gp target_only                 50       0.743
+Staphylococcus aureus   2017  pike_gp target_only                100       0.818
+Staphylococcus aureus   2017  pike_gp target_only                200       0.853

@@ -1,0 +1,6 @@
+﻿[2026-12-07 15:44:22] rerun started; worktree C:\dev\MLSalud_run at 8241674; MLSALUD_DATA_DIR=D:\DRIAMS OMP_NUM_THREADS=1
+[2026-12-07 15:44:22] START 01_m4_adaptation_temporal: python -m amr_maldi.adaptation --config configs/m4_adaptation_temporal.yaml --mode temporal
+[2026-12-07 17:23:16] END 01_m4_adaptation_temporal: OK (exit 0, 01:38:54)
+[2026-12-07 17:23:16] START 02_m6_interpret: python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml
+[2026-12-07 18:55:39] END 02_m6_interpret: OK (exit 0, 01:32:23)
+[2026-12-07 18:55:39] DONE

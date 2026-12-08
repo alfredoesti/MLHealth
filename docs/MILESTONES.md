@@ -4,14 +4,13 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## Current state (update at the end of every session)
 
-- **Last completed milestone:** M0 (except branch protection and team names); M1 complete and merged (PRs #1-#7 merged into `main` on 2026-12-06); splits regenerated with numeric-patient-base grouping on branch `fix/regenerate-splits-patient-base` (logbook Session 16)
-- **In progress:** final evaluation pre-registered (logbook Session 24) and about to run once (2018, B/C/D, hospital adaptation, site shortcut); rerun of temporal adaptation and M6 with fixed per-pair parameters running (results to be added).
-- **Exact next step:** (1) pre-registration done (Session 24); (2) run once, in this order: `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode temporal --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_temporal.csv`; `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode external --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_external.csv`; `python -m amr_maldi.adaptation --config configs/m4_adaptation_hospital.yaml --mode hospital --confirm-final-evaluation`; `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation` (the last two authorised only inside this single final evaluation, Session 23); (3) `docs/REPRODUCE.md`; (4) check the Weis 2022 reference values against the published article.
-- **New code (2026-12-06, branches `feat/compute-budget` -> `feat/m5-calibration-abstention` -> `feat/m4-adaptation` -> `feat/m6-interpretability`, stacked on `fix/patient-grouping-and-predictions`, not yet run on data):** reduced-compute option and synthetic smoke data; M5 calibration/abstention; M4 adaptation curves; M6 interpretability (SHAP, L1-LR, m/z 2415, shifts, permuted labels, shortcuts). Fixed hyper-parameters per pair in `m4_adaptation_{temporal,hospital}.yaml` / `m6_interpret.yaml` (Session 20).
+- **Last completed milestone:** M1-M6 complete; single pre-registered final evaluation run once on 2026-12-07/08 from `e8cc52b` (logbook Session 25). M0 open items: branch protection and team names.
+- **In progress:** M8 delivery (poster, final README). The experimental part is closed: **no further test-set evaluation is allowed.**
+- **Exact next step:** (1) build the A0 poster from `results/m4_final/` (2018 and B/C/D tables, `prevalence_matched.csv`), `results/m4_adaptation_hospital/`, `results/m5_trust/` + `final_*_abstention.csv`, `results/m6_interpret/` (commands in `docs/REPRODUCE.md`); (2) final README; (3) check the Weis 2022 published values when the article is accessible (Session 23).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
-- **Fixes on branch `fix/patient-grouping-and-predictions` (2026-12-06):** splits group by numeric patient base across years + seeded StratifiedGroupKFold; INTRINSIC_RESISTANCE corrected; per-sample predictions saved by every runner; Weis 2022 comparison script. Splits regenerated (Session 16); **all results before 2026-12-06 used the old splits and must be rerun.**
+- **Splits:** grouped by numeric patient base across years (Session 16); every result in `results/` uses these splits.
 - **Blockers / pending decisions:** `patient_base` turns `nan_{year}_{species}` patient numbers into one group per species-year (no effect on the 3 pairs; fix before adding pairs or multi-task); S. aureus/Oxacillin at DRIAMS-D: not available (no oxacillin or cefoxitin results at D; Session 21).
-- **Last updated:** 2026-12-07 · Alfredo
+- **Last updated:** 2026-12-08 · Alfredo
 
 ---
 
@@ -43,21 +42,21 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 **Done when:** both methods run from YAML on the shared pipeline (`python -m amr_maldi.run --config configs/m3_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M4 · RQ-c · Temporal and cross-hospital generalisation
-- [ ] Train on early years -> test on the final year (all methods) — development version done on the regenerated splits (2015-2016 -> 2017, `configs/m4_temporal_dev.yaml`, all 5 methods, bootstrap CIs; all CIs of the in-time vs out-of-time difference include 0; prevalence-matched AUPRC in `results/temporal_shortcut/`, Session 22). Final 2018 evaluation prepared (`scripts/final_evaluation.py`, gated) but **not run** (needs Alfredo's go-ahead)
-- [ ] Train on DRIAMS-A -> test on B/C/D — external test sets frozen in `data/splits/*/external/` (B/C/D, 2018, no patient_no -> spectrum bootstrap; low power: S. aureus@B, K. pneumoniae@B; S. aureus@D not available). Evaluation code ready (`--mode external`), not run (needs Alfredo's go-ahead).
-- [ ] What is lost and why; simple adaptation or fine-tuning
+- [x] Train on early years -> test on the final year (all methods) — development 2015-2016 -> 2017 (Session 22); **final 2018** (train 2015-2017, `results/m4_final/final_temporal.csv`): AUROC S. aureus 0.81-0.87, E. coli 0.83-0.86, K. pneumoniae 0.74-0.79 (LR/LightGBM/MLP/PIKE-GP; 1D-CNN 0.59-0.73): kept in time for E. coli and K. pneumoniae, small AUROC drop for S. aureus vs 2017 (Session 25)
+- [x] Train on DRIAMS-A -> test on B/C/D — `results/m4_final/final_external.csv`: clear loss (e.g. E. coli@C 0.61-0.64, S. aureus@C 0.62-0.64, K. pneumoniae 0.34-0.65 vs CV 0.74-0.90); loss persists after prevalence matching (`prevalence_matched.csv`); low power S. aureus@B, K. pneumoniae@B; S. aureus@D not available
+- [x] What is lost and why; simple adaptation — spectra identify the hospital with AUROC 0.995-1.000 (`results/m6_interpret/site_shortcut.csv`); `pooled` adaptation with 200 site spectra recovers part of the loss where transfer is poor (K. pneumoniae@C 0.50 -> 0.71, E. coli@C 0.62 -> 0.71), little or no gain at D (`results/m4_adaptation_hospital/`)
 **Done when:** a degradation figure/table per method with uncertainty exists.
 
 ## M5 · RQ-d · Calibration and abstention
 - [x] Reliability diagrams, ECE, Brier; recalibration (temperature scaling / isotonic / Platt) — development (`results/m5_trust/`): ECE 0.07 -> ~0.04 in CV and 0.11 -> 0.04-0.05 on 2017; temperature keeps AUPRC and slope ~1
-- [ ] Coverage-risk curve: patients treatable earlier at a fixed error rate — development done (thresholds fitted on one half miss the target on the other: 4.5-7.6% false-susceptible for a 2% target); final thresholds frozen (Session 22), final run pending
+- [x] Coverage-risk curve — development (Session 22) and final (`results/m4_final/final_*_abstention.csv`): low coverage at strict targets (median 4-16%); among rows with calls, false-resistant target met in 11/18 rows in 2018 but 3/95 at the external sites: not safe across sites without local recalibration
 **Done when:** a coverage-error figure per method and pair exists.
 
 ## M6 · Interpretability (>=2 analyses)
-- [ ] Global importance over m/z regions (SHAP/permutation); agreement across methods and folds
-- [ ] m/z ~ 2415 peak in MRSA
-- [ ] Stability under mass shifts + shortcut test (hospital/year)
-- [ ] Sanity checks (random model / permuted labels)
+- [x] Global importance over m/z regions (SHAP/permutation); agreement across methods and folds — fold-to-fold top-k overlap LightGBM-SHAP 0.57-0.82, L1-LR 0.47-0.65; LR vs LightGBM 0.38-0.48 (`results/m6_interpret/stability.csv`)
+- [x] m/z ~ 2415 peak in MRSA — weak support only: univariate AUROC 0.53, ranks 63-398/6000 (permuted 517-2935) (`peak.csv`)
+- [x] Stability under mass shifts + shortcut test (hospital/year) — 1-bin (3 Da) shift: mean AUROC about -0.02 to -0.04, explanations change strongly (cosine 0.15-0.36); year AUROC 0.94-0.98 (does not inflate M4, Session 22); hospital AUROC 0.995-1.000
+- [x] Sanity checks (random model / permuted labels) — val AUROC 0.78-0.89 real vs 0.48-0.53 permuted; real vs permuted top-k overlap 0.02-0.08 (`sanity.csv`, `stability.csv`)
 **Done when:** every explanation is either validated or discarded with evidence.
 
 ## M7 · Optional
@@ -65,6 +64,6 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 
 ## M8 · Delivery
 - [ ] A0 poster (clinical question, data, methods, results, interpretability, limitations)
-- [ ] `docs/REPRODUCE.md`: every figure/table -> config -> command
+- [x] `docs/REPRODUCE.md`: every figure/table -> config -> command
 - [ ] Final README, clean repo, everyone can explain any part
 **Done when:** a clean clone reproduces the poster figures.
