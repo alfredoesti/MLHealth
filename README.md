@@ -78,7 +78,7 @@ Every poster figure/table is generated from a config:
 python -m amr_maldi.run --config configs/<experiment>.yaml
 ```
 
-`docs/REPRODUCE.md` maps every table and figure -> config -> command.
+`docs/REPRODUCE.md` maps the results tables and figures -> config -> command.
 
 ## 9. How we work
 
