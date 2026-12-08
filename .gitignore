@@ -23,4 +23,6 @@ results/baseline_cv/
 results/baseline_tuned/
 results/m3_*/
 results/m4_*/
-results/**/predictions.csv
+
+# Per-spectrum predictions (codes with labels; often > 1 MB): never committed
+results/**/*predictions.csv

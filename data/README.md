@@ -11,12 +11,14 @@ export MLSALUD_DATA_DIR=/data/DRIAMS   # bash (Linux/Mac)
 Respect the DRIAMS licence and cite Weis et al. 2022. Never attempt to re-identify anyone.
 Never copy data into the repository directory.
 
-- `data/raw/`, `data/processed/`: ignored by git; not used (data lives at MLSALUD_DATA_DIR).
+- `data/raw/`, `data/processed/`: ignored by git. `data/raw/` is not used (data lives at MLSALUD_DATA_DIR);
+  `data/processed/spectra_cache/` holds the `.npy` cache of binned spectra written on first use.
 - `data/splits/`: patient-level split indices. **These are versioned and frozen.**
 
 ## data/splits/ — frozen splits
 
-Generated on 2026-11-28 by `scripts/generate_splits.py` with seed 42.
+First generated on 2026-11-28 and regenerated on 2026-12-06 (numeric patient base, Session 16)
+by `scripts/generate_splits.py` with seed 42.
 
 ### Directory layout
 
@@ -84,14 +86,16 @@ label agrees across consecutive years in 95% / 89% / 95% of cases (shuffled null
 
 ### Hospital split
 
-`hospital_split()` is implemented in `splits.py` but no files are generated
-for other sites because DRIAMS-B/C/D are not yet downloaded.
+`hospital_split()` is implemented in `splits.py`. The cross-hospital study does not use it:
+the external test sets are built by `scripts/generate_external_splits.py` (see the
+`external/` section below; Sessions 7 and 21).
 
 ### ⚠️ The test set is frozen
 
-Do **not** evaluate any model on `holdout_test.csv` or `temporal_test.csv`
-until the final evaluation run. These files exist in the repo for reproducibility
-but must remain untouched during development.
+The single pre-registered final evaluation was run once on 2026-12-07/08 (logbook
+Sessions 24-25): **no further evaluation** on `holdout_test.csv`, `temporal_test.csv` or the
+external sets is allowed. These files exist in the repo for reproducibility and may only
+be read by structural integrity tests (`code`, `group`, `year`, `site` columns).
 Anti-leakage tests in `tests/test_splits_real.py` verify zero patient overlap
 between train and test.
 
