@@ -10,9 +10,32 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
 - **Splits:** grouped by numeric patient base across years (Session 16); every result in `results/` uses these splits.
 - **Blockers / pending decisions:** per-spectrum final predictions were deleted after PR #15 (logbook Session 25): `prevalence_matched.csv` and any new analysis of final predictions cannot be recomputed without a forbidden rerun; `patient_base` turns `nan_{year}_{species}` patient numbers into one group per species-year (no effect on the 3 pairs; fix before adding pairs or multi-task); S. aureus/Oxacillin at DRIAMS-D: not available (no oxacillin or cefoxitin results at D; Session 21).
-- **Last updated:** 2026-12-08 · Alfredo
+- **Working session 2026-12-08/09:** see the summary section below (open PRs #18-#23, poster numbers, HospitalHygiene limitation, pending items).
+- **Last updated:** 2026-12-09 · Alfredo
 
 ---
+
+## Summary of the working session of 2026-12-08/09 (Sessions 27-33, Mac)
+
+Development data only (holdout_train and the temporal development frame); no test, 2018 test or B/C/D partition read; splits not regenerated; `results/m4_final/` untouched; PIKE-GP not used in new runs. One branch and PR per task, review before each PR, **nothing merged**.
+
+**Open PRs (suggested merge order):** #18 (scipy pin) -> #19 (Task 7 docs) -> #20 (Task 1) -> #21 (Task 4) -> #22 (Task 6) -> #23 (Task 2) -> this PR. All append to `docs/BITACORA.md`: expect append-only conflicts (keep both sides, in session order).
+
+**Poster numbers per task (mean over folds/splits; AUROC / AUPRC):**
+- **PIKE-GP NaN on the Mac (PR #18, Session 27):** cause = scipy 1.18.1 + Accelerate `cholesky(lower=True)` leaves the upper triangle uncleared for n >= 33, so the GP latent variance goes negative. Fix proposed: `scipy<1.18` on macOS + a backend test. Not a code bug in `models/pike.py`.
+- **Task 7, doc fixes (PR #19, Session 28):** "up to 200 spectra", Weis explanation, `data/README.md`; `configs/weis2022_reference.yaml` marked **partially** verified (full text not accessible).
+- **Task 1, tuning ablation (PR #20, Session 29):** tuning matters for LR: AUROC +0.022 / +0.043 / +0.025, AUPRC +0.049 / +0.087 / +0.075, ECE 0.10-0.17 -> 0.05-0.08 (S. aureus / E. coli / K. pneumoniae); LightGBM and MLP: 5-fold mean differences within +-0.01. Mac vs Windows `baseline_tuned`: AUROC/AUPRC means within 0.005, LightGBM identical, 41/45 selections identical.
+- **Task 4, interpretability (PR #21, Session 30):** M6 rerun on the Mac without PIKE-GP reproduces the Windows sanity/stability/peak results exactly. Many top importance regions (m/z ~2020-2240) **track HospitalHygiene screening spectra, not resistance** (30-62% of top-10 importance for E. coli / K. pneumoniae). Candidate regions with R/S signal among clinical spectra (in-sample, hypotheses): E. coli ~11782, ~8450; K. pneumoniae ~4912, ~5416, ~4344; S. aureus ~5002, ~5526. Figures: `results/m6_interpret_mac/figures/importance_regions_*.png`.
+- **Task 6, Weis protocol (PR #22, Session 31; reduced LightGBM grid):** (a) all spectra: LightGBM 0.881 / 0.783, 0.857 / 0.739, 0.777 / 0.598 (= our CV level); (b) without HospitalHygiene: LightGBM 0.777 / 0.400, 0.723 / 0.284, 0.615 / 0.180; LR 0.793 / 0.415, 0.722 / 0.270, 0.613 / 0.177. Weis 2022: LightGBM 0.80 / 0.49, 0.74 / 0.30, 0.67 / 0.24.
+- **Task 2, differences with Weis 2022 (PR #23, Session 32):** table in `results/weis_comparison/differences.md`. **Provisional conclusion:** our development numbers are higher than Weis 2022 mainly because our splits keep the DRIAMS-A `HospitalHygiene` screening spectra (8-13% of holdout_train, 97-98% resistant, 48-58% of resistant labels), which the authors exclude.
+
+**Pending or provisional:**
+- **Provisional:** the HospitalHygiene explanation (Weis full text not read; K. pneumoniae still 0.06-0.07 AUROC below Weis after removing them, not explained). **Limitation for the poster:** every headline number (M2-M5, final 2018 and B/C/D evaluation) includes screening spectra and is likely optimistic for clinical isolates. **Team decision needed:** rebuild splits without HospitalHygiene for future work? (No test set may be re-evaluated.)
+- **Provisional:** the importance-region reading (hand-set thresholds, in-sample AUROCs; needs a microbiologist).
+- **Tasks 3 and 5 not done:** the teammate's to-do document (`~/Documents/MLSalud_docs/`) was not on the Mac, so their content is unknown.
+- After merging #18 on a Mac: `pip install -e ".[dev]"` to downgrade scipy, then `test_pike_gp_fits_and_separates` should pass (not verified here, to keep the running experiments' environment stable).
+- 1D-CNN results are not reproducible across platforms (up to 0.11 AUROC in the mass-shift analysis); all other models are.
+- Task 6 LightGBM grid is 12 of the authors' 112 configurations (3 h limit), LR solver swapped (lbfgs/liblinear for saga).
 
 ## M0 · Scaffolding
 - [x] Repo with README, rules, CI, logbook, milestones
