@@ -1,0 +1,25 @@
+# Task 1 ablation, UNTUNED arm: LR, LightGBM and MLP with fixed default hyper-parameters
+# (the M2 defaults of configs/baseline_cv.yaml, logbook Session 8), no tuning.
+# Same pipeline, data, outer folds and seed as the tuned arm (configs/m2_ablation_tuned.yaml):
+# the 5 frozen patient-level CV folds inside holdout_train. The test set is never read.
+# Only change vs baseline_cv.yaml: LR max_iter 2000 (as in the tuned arm), a convergence
+# setting, not a tuned hyper-parameter.
+#   python -m amr_maldi.run --config configs/m2_ablation_untuned.yaml
+name: m2_ablation_untuned
+seed: 42
+site: A
+pairs:
+  - {species: Staphylococcus aureus, drug: Oxacillin}
+  - {species: Escherichia coli, drug: Ceftriaxone}
+  - {species: Klebsiella pneumoniae, drug: Ceftriaxone}
+models:
+  logreg:
+    C: 1.0
+    max_iter: 2000
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+  mlp:
+    hidden_layer_sizes: [256]
+    max_iter: 200
+    early_stopping: true
