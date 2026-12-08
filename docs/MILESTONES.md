@@ -44,7 +44,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 ## M4 · RQ-c · Temporal and cross-hospital generalisation
 - [x] Train on early years -> test on the final year (all methods) — development 2015-2016 -> 2017 (Session 22); **final 2018** (train 2015-2017, `results/m4_final/final_temporal.csv`): AUROC S. aureus 0.81-0.87, E. coli 0.83-0.86, K. pneumoniae 0.74-0.79 (LR/LightGBM/MLP/PIKE-GP; 1D-CNN 0.59-0.73): kept in time for E. coli and K. pneumoniae, small AUROC drop for S. aureus vs 2017 (Session 25)
 - [x] Train on DRIAMS-A -> test on B/C/D — `results/m4_final/final_external.csv`: clear loss (e.g. E. coli@C 0.61-0.64, S. aureus@C 0.62-0.64, K. pneumoniae 0.34-0.65 vs CV 0.74-0.90); loss persists after prevalence matching (`prevalence_matched.csv`); low power S. aureus@B, K. pneumoniae@B; S. aureus@D not available
-- [x] What is lost and why; simple adaptation — spectra identify the hospital with AUROC 0.995-1.000 (`results/m6_interpret/site_shortcut.csv`); `pooled` adaptation with 200 site spectra recovers part of the loss where transfer is poor (K. pneumoniae@C 0.50 -> 0.71, E. coli@C 0.62 -> 0.71), little or no gain at D, no gain where it is fair (`results/m4_adaptation_hospital/`)
+- [x] What is lost and why; simple adaptation — spectra identify the hospital with AUROC 0.995-1.000 (`results/m6_interpret/site_shortcut.csv`); `pooled` adaptation with 200 site spectra recovers part of the loss where transfer is poor (K. pneumoniae@C 0.50 -> 0.71, E. coli@C 0.62 -> 0.71), little or no gain at D (`results/m4_adaptation_hospital/`)
 **Done when:** a degradation figure/table per method with uncertainty exists.
 
 ## M5 · RQ-d · Calibration and abstention
