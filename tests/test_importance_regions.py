@@ -1,0 +1,67 @@
+"""Tests for the main-region marking of importance maps (Task 4)."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from amr_maldi.importance_regions import main_regions, merge_bins, top_regions
+
+
+def _imp(n=100):
+    rows = []
+    for method in ("lr_l1", "lightgbm_shap"):
+        for permuted in (False, True):
+            v = np.full(n, 0.001)
+            if not permuted:
+                v[[10, 11, 13]] = [0.10, 0.08, 0.05]  # one region of 3 top bins (gap 2)
+                v[60] = 0.20 if method == "lr_l1" else 0.002  # method-specific peak
+                if method == "lightgbm_shap":
+                    v[80] = 0.15
+            rows.append(
+                pd.DataFrame(
+                    {
+                        "species": "S",
+                        "drug": "D",
+                        "method": method,
+                        "permuted_labels": permuted,
+                        "bin": np.arange(n),
+                        "mz": 2000 + 3.0 * np.arange(n),
+                        "importance_mean": v,
+                        "importance_std": 0.01,
+                    }
+                )
+            )
+    return pd.concat(rows, ignore_index=True)
+
+
+def test_merge_bins_tolerance():
+    assert [r.tolist() for r in merge_bins([13, 10, 11, 40], 2)] == [[10, 11, 13], [40]]
+    assert [r.tolist() for r in merge_bins([10, 14], 2)] == [[10], [14]]
+    assert merge_bins([], 2) == []
+
+
+def test_top_regions_ranks_and_describes():
+    r = top_regions(_imp(), "lr_l1", k=4, tolerance=2)
+    assert r["region_rank"].tolist() == [1, 2]  # top-4 bins 60, 10, 11, 13 -> 2 regions
+    first = r.iloc[0]  # 0.10 + 0.08 + 0.05 (+ 0.001 at bin 12) = 0.231 > 0.20
+    assert (first["bin_start"], first["bin_end"], first["peak_bin"]) == (10, 13, 10)
+    assert first["mz_start"] == 2030.0 and first["mz_end"] == 2042.0
+    assert first["ratio_real_vs_permuted"] == pytest.approx(0.231 / 0.004)
+    assert r.iloc[1]["peak_bin"] == 60
+
+
+def test_main_regions_consensus_flags():
+    out = main_regions(_imp(), k=4, tolerance=2)
+    lr = out[out["method"] == "lr_l1"].set_index("peak_bin")
+    gb = out[out["method"] == "lightgbm_shap"].set_index("peak_bin")
+    assert lr.loc[10, "consensus_other_method"] and gb.loc[10, "consensus_other_method"]
+    assert not lr.loc[60, "consensus_other_method"]
+    assert not gb.loc[80, "consensus_other_method"]
+
+
+def test_top_regions_rejects_several_pairs():
+    imp = pd.concat([_imp(), _imp().assign(species="T")])
+    with pytest.raises(ValueError):
+        top_regions(imp, "lr_l1")
