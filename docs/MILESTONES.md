@@ -42,21 +42,21 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 **Done when:** both methods run from YAML on the shared pipeline (`python -m amr_maldi.run --config configs/m3_tuned.yaml`, ~3 h on 16 CPUs).
 
 ## M4 · RQ-c · Temporal and cross-hospital generalisation
-- [x] Train on early years -> test on the final year (all methods) — development 2015-2016 -> 2017 (Session 22); **final 2018** (train 2015-2017, `results/m4_final/final_temporal.csv`): AUROC S. aureus 0.81-0.87, E. coli 0.83-0.86, K. pneumoniae 0.74-0.79 (LR/LightGBM/MLP/PIKE-GP; 1D-CNN 0.59-0.73): performance kept in time (Session 25)
+- [x] Train on early years -> test on the final year (all methods) — development 2015-2016 -> 2017 (Session 22); **final 2018** (train 2015-2017, `results/m4_final/final_temporal.csv`): AUROC S. aureus 0.81-0.87, E. coli 0.83-0.86, K. pneumoniae 0.74-0.79 (LR/LightGBM/MLP/PIKE-GP; 1D-CNN 0.59-0.73): kept in time for E. coli and K. pneumoniae, small AUROC drop for S. aureus vs 2017 (Session 25)
 - [x] Train on DRIAMS-A -> test on B/C/D — `results/m4_final/final_external.csv`: clear loss (e.g. E. coli@C 0.61-0.64, S. aureus@C 0.62-0.64, K. pneumoniae 0.34-0.65 vs CV 0.74-0.90); loss persists after prevalence matching (`prevalence_matched.csv`); low power S. aureus@B, K. pneumoniae@B; S. aureus@D not available
-- [x] What is lost and why; simple adaptation — spectra identify the hospital with AUROC 0.995-1.000 (`results/m6_interpret/site_shortcut.csv`); `pooled` adaptation with 200 site spectra recovers part of the loss where transfer is poor (K. pneumoniae@C 0.50 -> 0.71, E. coli@C 0.62 -> 0.71), no gain where it is fair (`results/m4_adaptation_hospital/`)
+- [x] What is lost and why; simple adaptation — spectra identify the hospital with AUROC 0.995-1.000 (`results/m6_interpret/site_shortcut.csv`); `pooled` adaptation with 200 site spectra recovers part of the loss where transfer is poor (K. pneumoniae@C 0.50 -> 0.71, E. coli@C 0.62 -> 0.71), little or no gain at D, no gain where it is fair (`results/m4_adaptation_hospital/`)
 **Done when:** a degradation figure/table per method with uncertainty exists.
 
 ## M5 · RQ-d · Calibration and abstention
 - [x] Reliability diagrams, ECE, Brier; recalibration (temperature scaling / isotonic / Platt) — development (`results/m5_trust/`): ECE 0.07 -> ~0.04 in CV and 0.11 -> 0.04-0.05 on 2017; temperature keeps AUPRC and slope ~1
-- [x] Coverage-risk curve — development (Session 22) and final (`results/m4_final/final_*_abstention.csv`): low coverage at strict targets (median 4-16%), targets often missed on new populations (false-resistant target met in 2.5% of external rows): not safe across sites without local recalibration
+- [x] Coverage-risk curve — development (Session 22) and final (`results/m4_final/final_*_abstention.csv`): low coverage at strict targets (median 4-16%); among rows with calls, false-resistant target met in 11/18 rows in 2018 but 3/95 at the external sites: not safe across sites without local recalibration
 **Done when:** a coverage-error figure per method and pair exists.
 
 ## M6 · Interpretability (>=2 analyses)
 - [x] Global importance over m/z regions (SHAP/permutation); agreement across methods and folds — fold-to-fold top-k overlap LightGBM-SHAP 0.57-0.82, L1-LR 0.47-0.65; LR vs LightGBM 0.38-0.48 (`results/m6_interpret/stability.csv`)
 - [x] m/z ~ 2415 peak in MRSA — weak support only: univariate AUROC 0.53, ranks 63-398/6000 (permuted 517-2935) (`peak.csv`)
-- [x] Stability under mass shifts + shortcut test (hospital/year) — 1-bin (3 Da) shift: AUROC -0.02 to -0.04, explanations change strongly (cosine 0.15-0.36); year AUROC 0.94-0.98 (does not inflate M4, Session 22); hospital AUROC 0.995-1.000
-- [x] Sanity checks (random model / permuted labels) — val AUROC 0.78-0.89 real vs 0.46-0.53 permuted; real vs permuted top-k overlap 0.02-0.08 (`sanity.csv`, `stability.csv`)
+- [x] Stability under mass shifts + shortcut test (hospital/year) — 1-bin (3 Da) shift: mean AUROC about -0.02 to -0.04, explanations change strongly (cosine 0.15-0.36); year AUROC 0.94-0.98 (does not inflate M4, Session 22); hospital AUROC 0.995-1.000
+- [x] Sanity checks (random model / permuted labels) — val AUROC 0.78-0.89 real vs 0.48-0.53 permuted; real vs permuted top-k overlap 0.02-0.08 (`sanity.csv`, `stability.csv`)
 **Done when:** every explanation is either validated or discarded with evidence.
 
 ## M7 · Optional
