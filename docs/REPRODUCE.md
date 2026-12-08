@@ -40,6 +40,8 @@ Approximate times are for one 16-thread laptop.
 | fixed per-pair hyper-parameters in `configs/m4_adaptation_hospital.yaml`, `configs/m6_interpret.yaml` | `python scripts/select_fixed_params.py --cv results/baseline_tuned/cv_per_fold.csv results/m3_tuned/cv_per_fold.csv --tuning-config configs/baseline_tuned.yaml configs/m3_tuned.yaml --config configs/m4_adaptation_hospital.yaml configs/m6_interpret.yaml` | seconds |
 | `results/m4_adaptation_temporal/adaptation_summary.csv` and `figures/` (M4 adaptation in time) | `python -m amr_maldi.adaptation --config configs/m4_adaptation_temporal.yaml --mode temporal` | ~1 h 40 |
 | `results/m6_interpret/*.csv` and `figures/` (M6) | `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml` | ~1 h 30 |
+| `results/m6_interpret_mac/*.csv`, `importance.csv` (not committed, 6.8 MB) and `figures/importance_*.png` (Task 4: M6 rerun on the Mac without PIKE-GP) | `python -m amr_maldi.interpret_run --config configs/m6_interpret_mac.yaml` | ~2 h 35 (Mac, in parallel with other runs) |
+| `results/m6_interpret_mac/main_regions.csv` and `figures/importance_regions_*.png` (Task 4: main m/z regions, HospitalHygiene check) | `python scripts/mark_importance_regions.py --importance results/m6_interpret_mac/importance.csv --out results/m6_interpret_mac --workstation-check` | ~1 min |
 | `results/temporal_shortcut/*.csv` (year shortcut and prevalence-matched AUPRC) | `python scripts/temporal_shortcut_check.py --out results/temporal_shortcut` | seconds |
 | `results/m5_trust/final_thresholds_{external,temporal}.csv` (abstention thresholds for the final run) | `python scripts/abstention_thresholds.py --config configs/m5_trust.yaml` | seconds |
 
