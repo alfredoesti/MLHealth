@@ -29,6 +29,9 @@ Approximate times are for one 16-thread laptop.
 | Output | Command | Time |
 |---|---|---|
 | `results/baseline_tuned/cv_summary.csv`, `cv_per_fold.csv` (M2: LR, LightGBM, MLP) | `python -m amr_maldi.run --config configs/baseline_tuned.yaml` | ~2 h 10 |
+| `results/m2_ablation_untuned/`, `results/m2_ablation_tuned/` (Task 1: untuned vs tuned LR/LightGBM/MLP, same folds, same machine) | `python -m amr_maldi.run --config configs/m2_ablation_untuned.yaml` and `python -m amr_maldi.run --config configs/m2_ablation_tuned.yaml` | ~5 min and ~1 h 15 (Mac M5 Pro, in parallel with other runs) |
+| `results/m2_ablation/untuned_vs_tuned_{per_fold,summary}.csv` (paired fold-by-fold differences) | `python scripts/ablation_compare.py --a results/m2_ablation_untuned/cv_per_fold.csv --b results/m2_ablation_tuned/cv_per_fold.csv --label untuned_vs_tuned --out results/m2_ablation` | seconds |
+| `results/m2_ablation/windows_vs_mac_tuned_{per_fold,summary}.csv` (same config, Windows vs Mac) | `python scripts/ablation_compare.py --a results/baseline_tuned/cv_per_fold.csv --b results/m2_ablation_tuned/cv_per_fold.csv --label windows_vs_mac_tuned --out results/m2_ablation` | seconds |
 | `results/m3_tuned/cv_summary.csv`, `cv_per_fold.csv` (M3: PIKE-GP, 1D-CNN) | `python -m amr_maldi.run --config configs/m3_tuned.yaml` | ~3 h 15 |
 | `results/weis_comparison/weis_comparison.{csv,md}` (M2 vs Weis 2022) | `python scripts/weis_comparison.py --summary results/baseline_tuned/cv_summary.csv results/m3_tuned/cv_summary.csv --out results/weis_comparison` | seconds |
 | `results/m4_temporal_dev/temporal_dev.csv` (M4: 2015-2016 -> 2017) | `python -m amr_maldi.generalisation --config configs/m4_temporal_dev.yaml` | ~15 min |
