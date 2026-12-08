@@ -9,7 +9,7 @@ They replace the weekly calendar. Progress in order; M3-M6 may overlap between p
 - **Exact next step:** (1) build the A0 poster from `results/m4_final/` (2018 and B/C/D tables, `prevalence_matched.csv`), `results/m4_adaptation_hospital/`, `results/m5_trust/` + `final_*_abstention.csv`, `results/m6_interpret/` (commands in `docs/REPRODUCE.md`); (2) final README; (3) check the Weis 2022 published values when the article is accessible (Session 23).
 - **Data location:** DRIAMS-A is at `MLSALUD_DATA_DIR` (set to `D:\DRIAMS`). **Not in `data/raw/`.** Download from Dryad doi:10.5061/dryad.bzkh1899q and set the env var. Binned spectra are one file per spectrum: `binned_6000/{year}/{code}.txt`.
 - **Splits:** grouped by numeric patient base across years (Session 16); every result in `results/` uses these splits.
-- **Blockers / pending decisions:** `patient_base` turns `nan_{year}_{species}` patient numbers into one group per species-year (no effect on the 3 pairs; fix before adding pairs or multi-task); S. aureus/Oxacillin at DRIAMS-D: not available (no oxacillin or cefoxitin results at D; Session 21).
+- **Blockers / pending decisions:** per-spectrum final predictions were deleted after PR #15 (logbook Session 25): `prevalence_matched.csv` and any new analysis of final predictions cannot be recomputed without a forbidden rerun; `patient_base` turns `nan_{year}_{species}` patient numbers into one group per species-year (no effect on the 3 pairs; fix before adding pairs or multi-task); S. aureus/Oxacillin at DRIAMS-D: not available (no oxacillin or cefoxitin results at D; Session 21).
 - **Last updated:** 2026-12-08 · Alfredo
 
 ---
