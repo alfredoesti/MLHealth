@@ -739,6 +739,25 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Concrete next step:**
 - Someone with journal access checks Fig. 2 of the published article (per-model AUROC/AUPRC).
 
+### 2026-12-08 · Alfredo · Session 29 · Milestone(s): M2 — Task 1, tuning ablation (untuned vs tuned) on one machine
+**Session goal:** Task 1 of the to-do list: how much does equal-effort tuning add over fixed defaults for LR, LightGBM and MLP? Rerun `baseline_tuned` on the Mac and compare fold by fold two runs made on the same machine.
+**What was done:**
+- Two configs, launched in parallel on the Mac (Apple M5 Pro, 6 performance + 12 efficiency cores; `OMP_NUM_THREADS=1`; scipy 1.18.1, numpy 2.5.5, scikit-learn 1.9.1, lightgbm 4.7.0) from a detached worktree at `9c836fa`: `configs/m2_ablation_untuned.yaml` (the M2 defaults of `baseline_cv.yaml`: LR C=1, LightGBM 300 trees / lr 0.05, MLP 1x256 with early stopping; only change: LR `max_iter` 2000 as in the tuned arm) and `configs/m2_ablation_tuned.yaml` (identical to `baseline_tuned.yaml` except `name`, so `results/baseline_tuned/` from Windows is not overwritten; a test enforces the identity). Same 5 frozen patient-level CV folds inside holdout_train, seed 42. Runtimes: 4 min 20 s and 1 h 15 min. Logs: `logs/session27/task1_*.log` (all runs of this working day were launched from Session 27 and share its log folder).
+- New `amr_maldi.ablation` (`paired_fold_differences`, `summarize_differences`; tested) and `scripts/ablation_compare.py`: per-fold differences matched on species/drug/model/fold, refusing runs whose folds differ.
+**Decisions (and why):**
+- Untuned arm = the project's documented defaults (Session 8), not library defaults: they are what "untuned" meant so far.
+- `.gitignore`: `results/**/*predictions.csv` (per-spectrum predictions are never committed; they were not ignored for new result folders).
+**Results / numbers (seed 42; tuned minus untuned, mean +- std over 5 paired folds; `results/m2_ablation/untuned_vs_tuned_summary.csv`):**
+- **LR gains from tuning:** AUROC +0.022 +- 0.014 (S. aureus), +0.043 +- 0.026 (E. coli), +0.025 +- 0.019 (K. pneumoniae), better in 5/4/5 of 5 folds; AUPRC +0.049 / +0.087 / +0.075 (5/4/5 folds); ECE 0.10-0.17 -> 0.05-0.08 (better in 5/5 folds for every pair).
+- **LightGBM and MLP: no meaningful gain in discrimination.** Differences of the 5-fold means: AUROC -0.004 to +0.010, AUPRC -0.006 to +0.008, with the sign changing between folds (AUROC: 2-3 of 5 folds favour tuning; AUPRC: 1-3 of 5). Single folds range from -0.026 to +0.066 AUROC (max: MLP K. pneumoniae, std 0.035) and from -0.055 to +0.060 AUPRC (MLP S. aureus), so the means hide fold-level noise. Calibration: tuned MLP has lower ECE for K. pneumoniae (0.111 -> 0.080, 5/5 folds) and E. coli (0.111 -> 0.105, 4/5 folds). Untuned LightGBM is already the best model (AUROC 0.889 / 0.869 / 0.767). One seed (42); uncertainty is over the 5 paired folds.
+- **Mac vs Windows, same `baseline_tuned` config** (`windows_vs_mac_tuned_summary.csv`): LightGBM identical in every fold; 41 of 45 fold x model selections pick the same hyper-parameters (to 6 decimals). In 4 (LR S. aureus/E. coli/K. pneumoniae fold 3, MLP K. pneumoniae fold 3) the inner scores are nearly tied and the two BLAS builds (Accelerate vs OpenBLAS) break the tie differently; the largest AUROC change, 0.013, is one of them (MLP K. pneumoniae fold 3). The MLP refit itself is also not bit-reproducible across BLAS builds: MLP E. coli fold 4 picks the same hyper-parameters on both machines and still differs by 0.009 AUROC / 0.024 AUPRC (the largest AUPRC change; fold 0 by 0.001 AUPRC). AUROC/AUPRC means change by <= 0.005; calibration means move more (ECE -0.017 for MLP K. pneumoniae, +0.009 for LR E. coli; Brier -0.007 for MLP K. pneumoniae). This is the same size as the LightGBM/MLP tuning effect, which is why the ablation compares two runs made on the same machine.
+**Problems / open questions:**
+- The tuning conclusion applies to these search spaces and budget (8 random configurations, one inner split). All numbers here include the HospitalHygiene (screening) spectra; see the Task 2/6 entries for why that matters.
+**Files, branches and PRs touched:**
+- `configs/m2_ablation_{untuned,tuned}.yaml`, `src/amr_maldi/ablation.py`, `tests/test_ablation.py`, `scripts/ablation_compare.py`, `results/m2_ablation*/` (CSVs and run_info, no predictions), `logs/session27/task1_*.log`, `.gitignore`, `docs/REPRODUCE.md`, `docs/BITACORA.md`, `docs/MILESTONES.md` on `exp/task1-tuning-ablation`.
+**Concrete next step:**
+- Poster: report the ablation as "tuning matters for LR (+0.02-0.04 AUROC), not for LightGBM/MLP".
+
 ### 2026-12-09 · Alfredo · Session 34 · Milestone(s): M0/M3 — PR #18 fix verified on the Mac
 **Session goal:** verify that the scipy pin of this PR fixes PIKE-GP on the Mac (pending item of Session 27).
 **What was done:**
