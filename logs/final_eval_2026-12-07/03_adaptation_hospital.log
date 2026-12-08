@@ -1,0 +1,791 @@
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> B / logreg
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> B / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> B / mlp
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> B / pike_gp
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> B / cnn1d
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> C / logreg
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> C / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> C / mlp
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> C / pike_gp
+[m4_adaptation_hospital] Staphylococcus aureus / Oxacillin -> C / cnn1d
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> B / logreg
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> B / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> B / mlp
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> B / pike_gp
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> B / cnn1d
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> C / logreg
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> C / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> C / mlp
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> C / pike_gp
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> C / cnn1d
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> D / logreg
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> D / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> D / mlp
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> D / pike_gp
+[m4_adaptation_hospital] Escherichia coli / Ceftriaxone -> D / cnn1d
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> B / logreg
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> B / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> B / mlp
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> B / pike_gp
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> B / cnn1d
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> C / logreg
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> C / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> C / mlp
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> C / pike_gp
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> C / cnn1d
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> D / logreg
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> D / lightgbm
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation] mlp: early_stopping off for n=10 (split impossible)
+C:\dev\MLSalud\.venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> D / mlp
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> D / pike_gp
+[m4_adaptation_hospital] Klebsiella pneumoniae / Ceftriaxone -> D / cnn1d
+              species target    model    strategy  n_target_labelled  auroc_mean
+     Escherichia coli      B    cnn1d align_means                  0       0.606
+     Escherichia coli      B    cnn1d      pooled                 10       0.544
+     Escherichia coli      B    cnn1d      pooled                 25       0.628
+     Escherichia coli      B    cnn1d      pooled                 50       0.632
+     Escherichia coli      B    cnn1d      pooled                100       0.675
+     Escherichia coli      B    cnn1d      pooled                200       0.726
+     Escherichia coli      B    cnn1d recalibrate                 10       0.503
+     Escherichia coli      B    cnn1d recalibrate                 25       0.538
+     Escherichia coli      B    cnn1d recalibrate                 50       0.538
+     Escherichia coli      B    cnn1d recalibrate                100       0.490
+     Escherichia coli      B    cnn1d recalibrate                200       0.490
+     Escherichia coli      B    cnn1d source_only                  0       0.538
+     Escherichia coli      B    cnn1d target_only                 10       0.480
+     Escherichia coli      B    cnn1d target_only                 25       0.524
+     Escherichia coli      B    cnn1d target_only                 50       0.573
+     Escherichia coli      B    cnn1d target_only                100       0.605
+     Escherichia coli      B    cnn1d target_only                200       0.594
+     Escherichia coli      B lightgbm align_means                  0       0.795
+     Escherichia coli      B lightgbm      pooled                 10       0.825
+     Escherichia coli      B lightgbm      pooled                 25       0.840
+     Escherichia coli      B lightgbm      pooled                 50       0.836
+     Escherichia coli      B lightgbm      pooled                100       0.854
+     Escherichia coli      B lightgbm      pooled                200       0.840
+     Escherichia coli      B lightgbm recalibrate                 10       0.822
+     Escherichia coli      B lightgbm recalibrate                 25       0.822
+     Escherichia coli      B lightgbm recalibrate                 50       0.822
+     Escherichia coli      B lightgbm recalibrate                100       0.822
+     Escherichia coli      B lightgbm recalibrate                200       0.822
+     Escherichia coli      B lightgbm source_only                  0       0.822
+     Escherichia coli      B lightgbm target_only                 10       0.500
+     Escherichia coli      B lightgbm target_only                 25       0.500
+     Escherichia coli      B lightgbm target_only                 50       0.500
+     Escherichia coli      B lightgbm target_only                100       0.637
+     Escherichia coli      B lightgbm target_only                200       0.639
+     Escherichia coli      B   logreg align_means                  0       0.791
+     Escherichia coli      B   logreg      pooled                 10       0.807
+     Escherichia coli      B   logreg      pooled                 25       0.815
+     Escherichia coli      B   logreg      pooled                 50       0.828
+     Escherichia coli      B   logreg      pooled                100       0.840
+     Escherichia coli      B   logreg      pooled                200       0.837
+     Escherichia coli      B   logreg recalibrate                 10       0.792
+     Escherichia coli      B   logreg recalibrate                 25       0.792
+     Escherichia coli      B   logreg recalibrate                 50       0.792
+     Escherichia coli      B   logreg recalibrate                100       0.792
+     Escherichia coli      B   logreg recalibrate                200       0.792
+     Escherichia coli      B   logreg source_only                  0       0.792
+     Escherichia coli      B   logreg target_only                 10       0.566
+     Escherichia coli      B   logreg target_only                 25       0.651
+     Escherichia coli      B   logreg target_only                 50       0.679
+     Escherichia coli      B   logreg target_only                100       0.735
+     Escherichia coli      B   logreg target_only                200       0.731
+     Escherichia coli      B      mlp align_means                  0       0.769
+     Escherichia coli      B      mlp      pooled                 10       0.771
+     Escherichia coli      B      mlp      pooled                 25       0.795
+     Escherichia coli      B      mlp      pooled                 50       0.769
+     Escherichia coli      B      mlp      pooled                100       0.790
+     Escherichia coli      B      mlp      pooled                200       0.785
+     Escherichia coli      B      mlp recalibrate                 10       0.765
+     Escherichia coli      B      mlp recalibrate                 25       0.765
+     Escherichia coli      B      mlp recalibrate                 50       0.765
+     Escherichia coli      B      mlp recalibrate                100       0.765
+     Escherichia coli      B      mlp recalibrate                200       0.765
+     Escherichia coli      B      mlp source_only                  0       0.765
+     Escherichia coli      B      mlp target_only                 10       0.578
+     Escherichia coli      B      mlp target_only                 25       0.613
+     Escherichia coli      B      mlp target_only                 50       0.590
+     Escherichia coli      B      mlp target_only                100       0.665
+     Escherichia coli      B      mlp target_only                200       0.659
+     Escherichia coli      B  pike_gp align_means                  0       0.743
+     Escherichia coli      B  pike_gp      pooled                 10       0.765
+     Escherichia coli      B  pike_gp      pooled                 25       0.799
+     Escherichia coli      B  pike_gp      pooled                 50       0.818
+     Escherichia coli      B  pike_gp      pooled                100       0.845
+     Escherichia coli      B  pike_gp      pooled                200       0.843
+     Escherichia coli      B  pike_gp recalibrate                 10       0.750
+     Escherichia coli      B  pike_gp recalibrate                 25       0.750
+     Escherichia coli      B  pike_gp recalibrate                 50       0.750
+     Escherichia coli      B  pike_gp recalibrate                100       0.750
+     Escherichia coli      B  pike_gp recalibrate                200       0.750
+     Escherichia coli      B  pike_gp source_only                  0       0.750
+     Escherichia coli      B  pike_gp target_only                 10       0.588
+     Escherichia coli      B  pike_gp target_only                 25       0.646
+     Escherichia coli      B  pike_gp target_only                 50       0.690
+     Escherichia coli      B  pike_gp target_only                100       0.752
+     Escherichia coli      B  pike_gp target_only                200       0.745
+     Escherichia coli      C    cnn1d align_means                  0       0.572
+     Escherichia coli      C    cnn1d      pooled                 10       0.547
+     Escherichia coli      C    cnn1d      pooled                 25       0.565
+     Escherichia coli      C    cnn1d      pooled                 50       0.607
+     Escherichia coli      C    cnn1d      pooled                100       0.652
+     Escherichia coli      C    cnn1d      pooled                200       0.651
+     Escherichia coli      C    cnn1d recalibrate                 10       0.534
+     Escherichia coli      C    cnn1d recalibrate                 25       0.509
+     Escherichia coli      C    cnn1d recalibrate                 50       0.519
+     Escherichia coli      C    cnn1d recalibrate                100       0.489
+     Escherichia coli      C    cnn1d recalibrate                200       0.489
+     Escherichia coli      C    cnn1d source_only                  0       0.545
+     Escherichia coli      C    cnn1d target_only                 10       0.451
+     Escherichia coli      C    cnn1d target_only                 25       0.497
+     Escherichia coli      C    cnn1d target_only                 50       0.485
+     Escherichia coli      C    cnn1d target_only                100       0.583
+     Escherichia coli      C    cnn1d target_only                200       0.496
+     Escherichia coli      C lightgbm align_means                  0       0.676
+     Escherichia coli      C lightgbm      pooled                 10       0.673
+     Escherichia coli      C lightgbm      pooled                 25       0.679
+     Escherichia coli      C lightgbm      pooled                 50       0.688
+     Escherichia coli      C lightgbm      pooled                100       0.714
+     Escherichia coli      C lightgbm      pooled                200       0.717
+     Escherichia coli      C lightgbm recalibrate                 10       0.673
+     Escherichia coli      C lightgbm recalibrate                 25       0.673
+     Escherichia coli      C lightgbm recalibrate                 50       0.673
+     Escherichia coli      C lightgbm recalibrate                100       0.673
+     Escherichia coli      C lightgbm recalibrate                200       0.673
+     Escherichia coli      C lightgbm source_only                  0       0.673
+     Escherichia coli      C lightgbm target_only                 10       0.500
+     Escherichia coli      C lightgbm target_only                 25       0.500
+     Escherichia coli      C lightgbm target_only                 50       0.500
+     Escherichia coli      C lightgbm target_only                100       0.618
+     Escherichia coli      C lightgbm target_only                200       0.680
+     Escherichia coli      C   logreg align_means                  0       0.639
+     Escherichia coli      C   logreg      pooled                 10       0.654
+     Escherichia coli      C   logreg      pooled                 25       0.675
+     Escherichia coli      C   logreg      pooled                 50       0.694
+     Escherichia coli      C   logreg      pooled                100       0.725
+     Escherichia coli      C   logreg      pooled                200       0.739
+     Escherichia coli      C   logreg recalibrate                 10       0.588
+     Escherichia coli      C   logreg recalibrate                 25       0.588
+     Escherichia coli      C   logreg recalibrate                 50       0.637
+     Escherichia coli      C   logreg recalibrate                100       0.637
+     Escherichia coli      C   logreg recalibrate                200       0.637
+     Escherichia coli      C   logreg source_only                  0       0.637
+     Escherichia coli      C   logreg target_only                 10       0.638
+     Escherichia coli      C   logreg target_only                 25       0.667
+     Escherichia coli      C   logreg target_only                 50       0.670
+     Escherichia coli      C   logreg target_only                100       0.715
+     Escherichia coli      C   logreg target_only                200       0.729
+     Escherichia coli      C      mlp align_means                  0       0.601
+     Escherichia coli      C      mlp      pooled                 10       0.616
+     Escherichia coli      C      mlp      pooled                 25       0.638
+     Escherichia coli      C      mlp      pooled                 50       0.669
+     Escherichia coli      C      mlp      pooled                100       0.703
+     Escherichia coli      C      mlp      pooled                200       0.703
+     Escherichia coli      C      mlp recalibrate                 10       0.520
+     Escherichia coli      C      mlp recalibrate                 25       0.584
+     Escherichia coli      C      mlp recalibrate                 50       0.584
+     Escherichia coli      C      mlp recalibrate                100       0.584
+     Escherichia coli      C      mlp recalibrate                200       0.584
+     Escherichia coli      C      mlp source_only                  0       0.584
+     Escherichia coli      C      mlp target_only                 10       0.645
+     Escherichia coli      C      mlp target_only                 25       0.656
+     Escherichia coli      C      mlp target_only                 50       0.646
+     Escherichia coli      C      mlp target_only                100       0.667
+     Escherichia coli      C      mlp target_only                200       0.692
+     Escherichia coli      C  pike_gp align_means                  0       0.655
+     Escherichia coli      C  pike_gp      pooled                 10       0.670
+     Escherichia coli      C  pike_gp      pooled                 25       0.685
+     Escherichia coli      C  pike_gp      pooled                 50       0.702
+     Escherichia coli      C  pike_gp      pooled                100       0.720
+     Escherichia coli      C  pike_gp      pooled                200       0.743
+     Escherichia coli      C  pike_gp recalibrate                 10       0.655
+     Escherichia coli      C  pike_gp recalibrate                 25       0.655
+     Escherichia coli      C  pike_gp recalibrate                 50       0.655
+     Escherichia coli      C  pike_gp recalibrate                100       0.655
+     Escherichia coli      C  pike_gp recalibrate                200       0.655
+     Escherichia coli      C  pike_gp source_only                  0       0.655
+     Escherichia coli      C  pike_gp target_only                 10       0.618
+     Escherichia coli      C  pike_gp target_only                 25       0.623
+     Escherichia coli      C  pike_gp target_only                 50       0.667
+     Escherichia coli      C  pike_gp target_only                100       0.700
+     Escherichia coli      C  pike_gp target_only                200       0.728
+     Escherichia coli      D    cnn1d align_means                  0       0.671
+     Escherichia coli      D    cnn1d      pooled                 10       0.652
+     Escherichia coli      D    cnn1d      pooled                 25       0.654
+     Escherichia coli      D    cnn1d      pooled                 50       0.632
+     Escherichia coli      D    cnn1d      pooled                100       0.639
+     Escherichia coli      D    cnn1d      pooled                200       0.633
+     Escherichia coli      D    cnn1d recalibrate                 10       0.605
+     Escherichia coli      D    cnn1d recalibrate                 25       0.660
+     Escherichia coli      D    cnn1d recalibrate                 50       0.660
+     Escherichia coli      D    cnn1d recalibrate                100       0.660
+     Escherichia coli      D    cnn1d recalibrate                200       0.660
+     Escherichia coli      D    cnn1d source_only                  0       0.661
+     Escherichia coli      D    cnn1d target_only                 10       0.477
+     Escherichia coli      D    cnn1d target_only                 25       0.556
+     Escherichia coli      D    cnn1d target_only                 50       0.531
+     Escherichia coli      D    cnn1d target_only                100       0.568
+     Escherichia coli      D    cnn1d target_only                200       0.608
+     Escherichia coli      D lightgbm align_means                  0       0.768
+     Escherichia coli      D lightgbm      pooled                 10       0.780
+     Escherichia coli      D lightgbm      pooled                 25       0.784
+     Escherichia coli      D lightgbm      pooled                 50       0.780
+     Escherichia coli      D lightgbm      pooled                100       0.762
+     Escherichia coli      D lightgbm      pooled                200       0.768
+     Escherichia coli      D lightgbm recalibrate                 10       0.779
+     Escherichia coli      D lightgbm recalibrate                 25       0.779
+     Escherichia coli      D lightgbm recalibrate                 50       0.779
+     Escherichia coli      D lightgbm recalibrate                100       0.779
+     Escherichia coli      D lightgbm recalibrate                200       0.779
+     Escherichia coli      D lightgbm source_only                  0       0.780
+     Escherichia coli      D lightgbm target_only                 10       0.500
+     Escherichia coli      D lightgbm target_only                 25       0.500
+     Escherichia coli      D lightgbm target_only                 50       0.500
+     Escherichia coli      D lightgbm target_only                100       0.587
+     Escherichia coli      D lightgbm target_only                200       0.668
+     Escherichia coli      D   logreg align_means                  0       0.740
+     Escherichia coli      D   logreg      pooled                 10       0.731
+     Escherichia coli      D   logreg      pooled                 25       0.726
+     Escherichia coli      D   logreg      pooled                 50       0.716
+     Escherichia coli      D   logreg      pooled                100       0.716
+     Escherichia coli      D   logreg      pooled                200       0.717
+     Escherichia coli      D   logreg recalibrate                 10       0.546
+     Escherichia coli      D   logreg recalibrate                 25       0.741
+     Escherichia coli      D   logreg recalibrate                 50       0.741
+     Escherichia coli      D   logreg recalibrate                100       0.741
+     Escherichia coli      D   logreg recalibrate                200       0.741
+     Escherichia coli      D   logreg source_only                  0       0.741
+     Escherichia coli      D   logreg target_only                 10       0.568
+     Escherichia coli      D   logreg target_only                 25       0.617
+     Escherichia coli      D   logreg target_only                 50       0.617
+     Escherichia coli      D   logreg target_only                100       0.621
+     Escherichia coli      D   logreg target_only                200       0.645
+     Escherichia coli      D      mlp align_means                  0       0.736
+     Escherichia coli      D      mlp      pooled                 10       0.732
+     Escherichia coli      D      mlp      pooled                 25       0.729
+     Escherichia coli      D      mlp      pooled                 50       0.706
+     Escherichia coli      D      mlp      pooled                100       0.718
+     Escherichia coli      D      mlp      pooled                200       0.712
+     Escherichia coli      D      mlp recalibrate                 10       0.548
+     Escherichia coli      D      mlp recalibrate                 25       0.734
+     Escherichia coli      D      mlp recalibrate                 50       0.734
+     Escherichia coli      D      mlp recalibrate                100       0.734
+     Escherichia coli      D      mlp recalibrate                200       0.734
+     Escherichia coli      D      mlp source_only                  0       0.734
+     Escherichia coli      D      mlp target_only                 10       0.567
+     Escherichia coli      D      mlp target_only                 25       0.570
+     Escherichia coli      D      mlp target_only                 50       0.589
+     Escherichia coli      D      mlp target_only                100       0.592
+     Escherichia coli      D      mlp target_only                200       0.623
+     Escherichia coli      D  pike_gp align_means                  0       0.762
+     Escherichia coli      D  pike_gp      pooled                 10       0.756
+     Escherichia coli      D  pike_gp      pooled                 25       0.762
+     Escherichia coli      D  pike_gp      pooled                 50       0.752
+     Escherichia coli      D  pike_gp      pooled                100       0.754
+     Escherichia coli      D  pike_gp      pooled                200       0.761
+     Escherichia coli      D  pike_gp recalibrate                 10       0.643
+     Escherichia coli      D  pike_gp recalibrate                 25       0.752
+     Escherichia coli      D  pike_gp recalibrate                 50       0.752
+     Escherichia coli      D  pike_gp recalibrate                100       0.752
+     Escherichia coli      D  pike_gp recalibrate                200       0.752
+     Escherichia coli      D  pike_gp source_only                  0       0.752
+     Escherichia coli      D  pike_gp target_only                 10       0.564
+     Escherichia coli      D  pike_gp target_only                 25       0.616
+     Escherichia coli      D  pike_gp target_only                 50       0.612
+     Escherichia coli      D  pike_gp target_only                100       0.626
+     Escherichia coli      D  pike_gp target_only                200       0.689
+Klebsiella pneumoniae      B    cnn1d align_means                  0       0.501
+Klebsiella pneumoniae      B    cnn1d      pooled                 10       0.450
+Klebsiella pneumoniae      B    cnn1d      pooled                 25       0.492
+Klebsiella pneumoniae      B    cnn1d      pooled                 50       0.599
+Klebsiella pneumoniae      B    cnn1d      pooled                100       0.606
+Klebsiella pneumoniae      B    cnn1d      pooled                200       0.606
+Klebsiella pneumoniae      B    cnn1d recalibrate                 10       0.539
+Klebsiella pneumoniae      B    cnn1d recalibrate                 25       0.557
+Klebsiella pneumoniae      B    cnn1d recalibrate                 50       0.557
+Klebsiella pneumoniae      B    cnn1d recalibrate                100       0.485
+Klebsiella pneumoniae      B    cnn1d recalibrate                200       0.485
+Klebsiella pneumoniae      B    cnn1d source_only                  0       0.557
+Klebsiella pneumoniae      B    cnn1d target_only                 10       0.487
+Klebsiella pneumoniae      B    cnn1d target_only                 25       0.439
+Klebsiella pneumoniae      B    cnn1d target_only                 50       0.399
+Klebsiella pneumoniae      B    cnn1d target_only                100       0.420
+Klebsiella pneumoniae      B    cnn1d target_only                200       0.420
+Klebsiella pneumoniae      B lightgbm align_means                  0       0.489
+Klebsiella pneumoniae      B lightgbm      pooled                 10       0.557
+Klebsiella pneumoniae      B lightgbm      pooled                 25       0.631
+Klebsiella pneumoniae      B lightgbm      pooled                 50       0.660
+Klebsiella pneumoniae      B lightgbm      pooled                100       0.689
+Klebsiella pneumoniae      B lightgbm      pooled                200       0.689
+Klebsiella pneumoniae      B lightgbm recalibrate                 10       0.525
+Klebsiella pneumoniae      B lightgbm recalibrate                 25       0.511
+Klebsiella pneumoniae      B lightgbm recalibrate                 50       0.448
+Klebsiella pneumoniae      B lightgbm recalibrate                100       0.448
+Klebsiella pneumoniae      B lightgbm recalibrate                200       0.448
+Klebsiella pneumoniae      B lightgbm source_only                  0       0.489
+Klebsiella pneumoniae      B lightgbm target_only                 10       0.500
+Klebsiella pneumoniae      B lightgbm target_only                 25       0.500
+Klebsiella pneumoniae      B lightgbm target_only                 50       0.500
+Klebsiella pneumoniae      B lightgbm target_only                100       0.500
+Klebsiella pneumoniae      B lightgbm target_only                200       0.500
+Klebsiella pneumoniae      B   logreg align_means                  0       0.328
+Klebsiella pneumoniae      B   logreg      pooled                 10       0.405
+Klebsiella pneumoniae      B   logreg      pooled                 25       0.460
+Klebsiella pneumoniae      B   logreg      pooled                 50       0.506
+Klebsiella pneumoniae      B   logreg      pooled                100       0.502
+Klebsiella pneumoniae      B   logreg      pooled                200       0.502
+Klebsiella pneumoniae      B   logreg recalibrate                 10       0.419
+Klebsiella pneumoniae      B   logreg recalibrate                 25       0.665
+Klebsiella pneumoniae      B   logreg recalibrate                 50       0.665
+Klebsiella pneumoniae      B   logreg recalibrate                100       0.665
+Klebsiella pneumoniae      B   logreg recalibrate                200       0.665
+Klebsiella pneumoniae      B   logreg source_only                  0       0.335
+Klebsiella pneumoniae      B   logreg target_only                 10       0.533
+Klebsiella pneumoniae      B   logreg target_only                 25       0.581
+Klebsiella pneumoniae      B   logreg target_only                 50       0.589
+Klebsiella pneumoniae      B   logreg target_only                100       0.569
+Klebsiella pneumoniae      B   logreg target_only                200       0.569
+Klebsiella pneumoniae      B      mlp align_means                  0       0.414
+Klebsiella pneumoniae      B      mlp      pooled                 10       0.450
+Klebsiella pneumoniae      B      mlp      pooled                 25       0.542
+Klebsiella pneumoniae      B      mlp      pooled                 50       0.572
+Klebsiella pneumoniae      B      mlp      pooled                100       0.547
+Klebsiella pneumoniae      B      mlp      pooled                200       0.547
+Klebsiella pneumoniae      B      mlp recalibrate                 10       0.450
+Klebsiella pneumoniae      B      mlp recalibrate                 25       0.572
+Klebsiella pneumoniae      B      mlp recalibrate                 50       0.621
+Klebsiella pneumoniae      B      mlp recalibrate                100       0.621
+Klebsiella pneumoniae      B      mlp recalibrate                200       0.621
+Klebsiella pneumoniae      B      mlp source_only                  0       0.379
+Klebsiella pneumoniae      B      mlp target_only                 10       0.526
+Klebsiella pneumoniae      B      mlp target_only                 25       0.566
+Klebsiella pneumoniae      B      mlp target_only                 50       0.530
+Klebsiella pneumoniae      B      mlp target_only                100       0.518
+Klebsiella pneumoniae      B      mlp target_only                200       0.518
+Klebsiella pneumoniae      B  pike_gp align_means                  0       0.370
+Klebsiella pneumoniae      B  pike_gp      pooled                 10       0.441
+Klebsiella pneumoniae      B  pike_gp      pooled                 25       0.522
+Klebsiella pneumoniae      B  pike_gp      pooled                 50       0.529
+Klebsiella pneumoniae      B  pike_gp      pooled                100       0.530
+Klebsiella pneumoniae      B  pike_gp      pooled                200       0.530
+Klebsiella pneumoniae      B  pike_gp recalibrate                 10       0.524
+Klebsiella pneumoniae      B  pike_gp recalibrate                 25       0.640
+Klebsiella pneumoniae      B  pike_gp recalibrate                 50       0.640
+Klebsiella pneumoniae      B  pike_gp recalibrate                100       0.640
+Klebsiella pneumoniae      B  pike_gp recalibrate                200       0.640
+Klebsiella pneumoniae      B  pike_gp source_only                  0       0.360
+Klebsiella pneumoniae      B  pike_gp target_only                 10       0.532
+Klebsiella pneumoniae      B  pike_gp target_only                 25       0.587
+Klebsiella pneumoniae      B  pike_gp target_only                 50       0.620
+Klebsiella pneumoniae      B  pike_gp target_only                100       0.627
+Klebsiella pneumoniae      B  pike_gp target_only                200       0.627
+Klebsiella pneumoniae      C    cnn1d align_means                  0       0.504
+Klebsiella pneumoniae      C    cnn1d      pooled                 10       0.535
+Klebsiella pneumoniae      C    cnn1d      pooled                 25       0.528
+Klebsiella pneumoniae      C    cnn1d      pooled                 50       0.621
+Klebsiella pneumoniae      C    cnn1d      pooled                100       0.638
+Klebsiella pneumoniae      C    cnn1d      pooled                200       0.667
+Klebsiella pneumoniae      C    cnn1d recalibrate                 10       0.498
+Klebsiella pneumoniae      C    cnn1d recalibrate                 25       0.498
+Klebsiella pneumoniae      C    cnn1d recalibrate                 50       0.518
+Klebsiella pneumoniae      C    cnn1d recalibrate                100       0.487
+Klebsiella pneumoniae      C    cnn1d recalibrate                200       0.487
+Klebsiella pneumoniae      C    cnn1d source_only                  0       0.453
+Klebsiella pneumoniae      C    cnn1d target_only                 10       0.552
+Klebsiella pneumoniae      C    cnn1d target_only                 25       0.583
+Klebsiella pneumoniae      C    cnn1d target_only                 50       0.479
+Klebsiella pneumoniae      C    cnn1d target_only                100       0.632
+Klebsiella pneumoniae      C    cnn1d target_only                200       0.590
+Klebsiella pneumoniae      C lightgbm align_means                  0       0.524
+Klebsiella pneumoniae      C lightgbm      pooled                 10       0.577
+Klebsiella pneumoniae      C lightgbm      pooled                 25       0.622
+Klebsiella pneumoniae      C lightgbm      pooled                 50       0.673
+Klebsiella pneumoniae      C lightgbm      pooled                100       0.692
+Klebsiella pneumoniae      C lightgbm      pooled                200       0.725
+Klebsiella pneumoniae      C lightgbm recalibrate                 10       0.480
+Klebsiella pneumoniae      C lightgbm recalibrate                 25       0.480
+Klebsiella pneumoniae      C lightgbm recalibrate                 50       0.476
+Klebsiella pneumoniae      C lightgbm recalibrate                100       0.476
+Klebsiella pneumoniae      C lightgbm recalibrate                200       0.480
+Klebsiella pneumoniae      C lightgbm source_only                  0       0.531
+Klebsiella pneumoniae      C lightgbm target_only                 10       0.500
+Klebsiella pneumoniae      C lightgbm target_only                 25       0.500
+Klebsiella pneumoniae      C lightgbm target_only                 50       0.500
+Klebsiella pneumoniae      C lightgbm target_only                100       0.612
+Klebsiella pneumoniae      C lightgbm target_only                200       0.628
+Klebsiella pneumoniae      C   logreg align_means                  0       0.507
+Klebsiella pneumoniae      C   logreg      pooled                 10       0.562
+Klebsiella pneumoniae      C   logreg      pooled                 25       0.629
+Klebsiella pneumoniae      C   logreg      pooled                 50       0.671
+Klebsiella pneumoniae      C   logreg      pooled                100       0.719
+Klebsiella pneumoniae      C   logreg      pooled                200       0.736
+Klebsiella pneumoniae      C   logreg recalibrate                 10       0.477
+Klebsiella pneumoniae      C   logreg recalibrate                 25       0.469
+Klebsiella pneumoniae      C   logreg recalibrate                 50       0.469
+Klebsiella pneumoniae      C   logreg recalibrate                100       0.477
+Klebsiella pneumoniae      C   logreg recalibrate                200       0.469
+Klebsiella pneumoniae      C   logreg source_only                  0       0.505
+Klebsiella pneumoniae      C   logreg target_only                 10       0.614
+Klebsiella pneumoniae      C   logreg target_only                 25       0.667
+Klebsiella pneumoniae      C   logreg target_only                 50       0.676
+Klebsiella pneumoniae      C   logreg target_only                100       0.744
+Klebsiella pneumoniae      C   logreg target_only                200       0.755
+Klebsiella pneumoniae      C      mlp align_means                  0       0.499
+Klebsiella pneumoniae      C      mlp      pooled                 10       0.561
+Klebsiella pneumoniae      C      mlp      pooled                 25       0.621
+Klebsiella pneumoniae      C      mlp      pooled                 50       0.655
+Klebsiella pneumoniae      C      mlp      pooled                100       0.704
+Klebsiella pneumoniae      C      mlp      pooled                200       0.699
+Klebsiella pneumoniae      C      mlp recalibrate                 10       0.483
+Klebsiella pneumoniae      C      mlp recalibrate                 25       0.471
+Klebsiella pneumoniae      C      mlp recalibrate                 50       0.479
+Klebsiella pneumoniae      C      mlp recalibrate                100       0.482
+Klebsiella pneumoniae      C      mlp recalibrate                200       0.472
+Klebsiella pneumoniae      C      mlp source_only                  0       0.509
+Klebsiella pneumoniae      C      mlp target_only                 10       0.580
+Klebsiella pneumoniae      C      mlp target_only                 25       0.508
+Klebsiella pneumoniae      C      mlp target_only                 50       0.533
+Klebsiella pneumoniae      C      mlp target_only                100       0.599
+Klebsiella pneumoniae      C      mlp target_only                200       0.587
+Klebsiella pneumoniae      C  pike_gp align_means                  0       0.522
+Klebsiella pneumoniae      C  pike_gp      pooled                 10       0.599
+Klebsiella pneumoniae      C  pike_gp      pooled                 25       0.654
+Klebsiella pneumoniae      C  pike_gp      pooled                 50       0.670
+Klebsiella pneumoniae      C  pike_gp      pooled                100       0.718
+Klebsiella pneumoniae      C  pike_gp      pooled                200       0.728
+Klebsiella pneumoniae      C  pike_gp recalibrate                 10       0.479
+Klebsiella pneumoniae      C  pike_gp recalibrate                 25       0.479
+Klebsiella pneumoniae      C  pike_gp recalibrate                 50       0.479
+Klebsiella pneumoniae      C  pike_gp recalibrate                100       0.479
+Klebsiella pneumoniae      C  pike_gp recalibrate                200       0.479
+Klebsiella pneumoniae      C  pike_gp source_only                  0       0.514
+Klebsiella pneumoniae      C  pike_gp target_only                 10       0.651
+Klebsiella pneumoniae      C  pike_gp target_only                 25       0.690
+Klebsiella pneumoniae      C  pike_gp target_only                 50       0.680
+Klebsiella pneumoniae      C  pike_gp target_only                100       0.702
+Klebsiella pneumoniae      C  pike_gp target_only                200       0.689
+Klebsiella pneumoniae      D    cnn1d align_means                  0       0.627
+Klebsiella pneumoniae      D    cnn1d      pooled                 10       0.617
+Klebsiella pneumoniae      D    cnn1d      pooled                 25       0.602
+Klebsiella pneumoniae      D    cnn1d      pooled                 50       0.563
+Klebsiella pneumoniae      D    cnn1d      pooled                100       0.613
+Klebsiella pneumoniae      D    cnn1d      pooled                200       0.630
+Klebsiella pneumoniae      D    cnn1d recalibrate                 10       0.583
+Klebsiella pneumoniae      D    cnn1d recalibrate                 25       0.640
+Klebsiella pneumoniae      D    cnn1d recalibrate                 50       0.640
+Klebsiella pneumoniae      D    cnn1d recalibrate                100       0.640
+Klebsiella pneumoniae      D    cnn1d recalibrate                200       0.640
+Klebsiella pneumoniae      D    cnn1d source_only                  0       0.640
+Klebsiella pneumoniae      D    cnn1d target_only                 10       0.557
+Klebsiella pneumoniae      D    cnn1d target_only                 25       0.557
+Klebsiella pneumoniae      D    cnn1d target_only                 50       0.557
+Klebsiella pneumoniae      D    cnn1d target_only                100       0.563
+Klebsiella pneumoniae      D    cnn1d target_only                200       0.598
+Klebsiella pneumoniae      D lightgbm align_means                  0       0.628
+Klebsiella pneumoniae      D lightgbm      pooled                 10       0.603
+Klebsiella pneumoniae      D lightgbm      pooled                 25       0.604
+Klebsiella pneumoniae      D lightgbm      pooled                 50       0.602
+Klebsiella pneumoniae      D lightgbm      pooled                100       0.608
+Klebsiella pneumoniae      D lightgbm      pooled                200       0.641
+Klebsiella pneumoniae      D lightgbm recalibrate                 10       0.613
+Klebsiella pneumoniae      D lightgbm recalibrate                 25       0.613
+Klebsiella pneumoniae      D lightgbm recalibrate                 50       0.613
+Klebsiella pneumoniae      D lightgbm recalibrate                100       0.613
+Klebsiella pneumoniae      D lightgbm recalibrate                200       0.613
+Klebsiella pneumoniae      D lightgbm source_only                  0       0.613
+Klebsiella pneumoniae      D lightgbm target_only                 10       0.500
+Klebsiella pneumoniae      D lightgbm target_only                 25       0.500
+Klebsiella pneumoniae      D lightgbm target_only                 50       0.500
+Klebsiella pneumoniae      D lightgbm target_only                100       0.556
+Klebsiella pneumoniae      D lightgbm target_only                200       0.577
+Klebsiella pneumoniae      D   logreg align_means                  0       0.605
+Klebsiella pneumoniae      D   logreg      pooled                 10       0.603
+Klebsiella pneumoniae      D   logreg      pooled                 25       0.605
+Klebsiella pneumoniae      D   logreg      pooled                 50       0.604
+Klebsiella pneumoniae      D   logreg      pooled                100       0.609
+Klebsiella pneumoniae      D   logreg      pooled                200       0.632
+Klebsiella pneumoniae      D   logreg recalibrate                 10       0.609
+Klebsiella pneumoniae      D   logreg recalibrate                 25       0.609
+Klebsiella pneumoniae      D   logreg recalibrate                 50       0.609
+Klebsiella pneumoniae      D   logreg recalibrate                100       0.609
+Klebsiella pneumoniae      D   logreg recalibrate                200       0.609
+Klebsiella pneumoniae      D   logreg source_only                  0       0.609
+Klebsiella pneumoniae      D   logreg target_only                 10       0.577
+Klebsiella pneumoniae      D   logreg target_only                 25       0.590
+Klebsiella pneumoniae      D   logreg target_only                 50       0.590
+Klebsiella pneumoniae      D   logreg target_only                100       0.601
+Klebsiella pneumoniae      D   logreg target_only                200       0.619
+Klebsiella pneumoniae      D      mlp align_means                  0       0.575
+Klebsiella pneumoniae      D      mlp      pooled                 10       0.596
+Klebsiella pneumoniae      D      mlp      pooled                 25       0.581
+Klebsiella pneumoniae      D      mlp      pooled                 50       0.576
+Klebsiella pneumoniae      D      mlp      pooled                100       0.592
+Klebsiella pneumoniae      D      mlp      pooled                200       0.614
+Klebsiella pneumoniae      D      mlp recalibrate                 10       0.513
+Klebsiella pneumoniae      D      mlp recalibrate                 25       0.589
+Klebsiella pneumoniae      D      mlp recalibrate                 50       0.554
+Klebsiella pneumoniae      D      mlp recalibrate                100       0.589
+Klebsiella pneumoniae      D      mlp recalibrate                200       0.589
+Klebsiella pneumoniae      D      mlp source_only                  0       0.589
+Klebsiella pneumoniae      D      mlp target_only                 10       0.560
+Klebsiella pneumoniae      D      mlp target_only                 25       0.520
+Klebsiella pneumoniae      D      mlp target_only                 50       0.541
+Klebsiella pneumoniae      D      mlp target_only                100       0.538
+Klebsiella pneumoniae      D      mlp target_only                200       0.568
+Klebsiella pneumoniae      D  pike_gp align_means                  0       0.638
+Klebsiella pneumoniae      D  pike_gp      pooled                 10       0.638
+Klebsiella pneumoniae      D  pike_gp      pooled                 25       0.643
+Klebsiella pneumoniae      D  pike_gp      pooled                 50       0.649
+Klebsiella pneumoniae      D  pike_gp      pooled                100       0.665
+Klebsiella pneumoniae      D  pike_gp      pooled                200       0.688
+Klebsiella pneumoniae      D  pike_gp recalibrate                 10       0.587
+Klebsiella pneumoniae      D  pike_gp recalibrate                 25       0.641
+Klebsiella pneumoniae      D  pike_gp recalibrate                 50       0.641
+Klebsiella pneumoniae      D  pike_gp recalibrate                100       0.641
+Klebsiella pneumoniae      D  pike_gp recalibrate                200       0.641
+Klebsiella pneumoniae      D  pike_gp source_only                  0       0.641
+Klebsiella pneumoniae      D  pike_gp target_only                 10       0.603
+Klebsiella pneumoniae      D  pike_gp target_only                 25       0.605
+Klebsiella pneumoniae      D  pike_gp target_only                 50       0.613
+Klebsiella pneumoniae      D  pike_gp target_only                100       0.621
+Klebsiella pneumoniae      D  pike_gp target_only                200       0.642
+Staphylococcus aureus      B    cnn1d align_means                  0       0.690
+Staphylococcus aureus      B    cnn1d      pooled                 10       0.747
+Staphylococcus aureus      B    cnn1d      pooled                 25       0.729
+Staphylococcus aureus      B    cnn1d      pooled                 50       0.776
+Staphylococcus aureus      B    cnn1d      pooled                100       0.739
+Staphylococcus aureus      B    cnn1d      pooled                200       0.741
+Staphylococcus aureus      B    cnn1d recalibrate                 10       0.532
+Staphylococcus aureus      B    cnn1d recalibrate                 25       0.392
+Staphylococcus aureus      B    cnn1d recalibrate                 50       0.459
+Staphylococcus aureus      B    cnn1d recalibrate                100       0.459
+Staphylococcus aureus      B    cnn1d recalibrate                200       0.459
+Staphylococcus aureus      B    cnn1d source_only                  0       0.608
+Staphylococcus aureus      B    cnn1d target_only                 10       0.606
+Staphylococcus aureus      B    cnn1d target_only                 25       0.535
+Staphylococcus aureus      B    cnn1d target_only                 50       0.522
+Staphylococcus aureus      B    cnn1d target_only                100       0.505
+Staphylococcus aureus      B    cnn1d target_only                200       0.539
+Staphylococcus aureus      B lightgbm align_means                  0       0.810
+Staphylococcus aureus      B lightgbm      pooled                 10       0.780
+Staphylococcus aureus      B lightgbm      pooled                 25       0.765
+Staphylococcus aureus      B lightgbm      pooled                 50       0.805
+Staphylococcus aureus      B lightgbm      pooled                100       0.805
+Staphylococcus aureus      B lightgbm      pooled                200       0.818
+Staphylococcus aureus      B lightgbm recalibrate                 10       0.777
+Staphylococcus aureus      B lightgbm recalibrate                 25       0.777
+Staphylococcus aureus      B lightgbm recalibrate                 50       0.777
+Staphylococcus aureus      B lightgbm recalibrate                100       0.777
+Staphylococcus aureus      B lightgbm recalibrate                200       0.777
+Staphylococcus aureus      B lightgbm source_only                  0       0.777
+Staphylococcus aureus      B lightgbm target_only                 10       0.500
+Staphylococcus aureus      B lightgbm target_only                 25       0.618
+Staphylococcus aureus      B lightgbm target_only                 50       0.661
+Staphylococcus aureus      B lightgbm target_only                100       0.669
+Staphylococcus aureus      B lightgbm target_only                200       0.668
+Staphylococcus aureus      B   logreg align_means                  0       0.755
+Staphylococcus aureus      B   logreg      pooled                 10       0.766
+Staphylococcus aureus      B   logreg      pooled                 25       0.760
+Staphylococcus aureus      B   logreg      pooled                 50       0.766
+Staphylococcus aureus      B   logreg      pooled                100       0.773
+Staphylococcus aureus      B   logreg      pooled                200       0.778
+Staphylococcus aureus      B   logreg recalibrate                 10       0.750
+Staphylococcus aureus      B   logreg recalibrate                 25       0.750
+Staphylococcus aureus      B   logreg recalibrate                 50       0.750
+Staphylococcus aureus      B   logreg recalibrate                100       0.750
+Staphylococcus aureus      B   logreg recalibrate                200       0.750
+Staphylococcus aureus      B   logreg source_only                  0       0.750
+Staphylococcus aureus      B   logreg target_only                 10       0.637
+Staphylococcus aureus      B   logreg target_only                 25       0.610
+Staphylococcus aureus      B   logreg target_only                 50       0.619
+Staphylococcus aureus      B   logreg target_only                100       0.643
+Staphylococcus aureus      B   logreg target_only                200       0.642
+Staphylococcus aureus      B      mlp align_means                  0       0.765
+Staphylococcus aureus      B      mlp      pooled                 10       0.764
+Staphylococcus aureus      B      mlp      pooled                 25       0.755
+Staphylococcus aureus      B      mlp      pooled                 50       0.738
+Staphylococcus aureus      B      mlp      pooled                100       0.738
+Staphylococcus aureus      B      mlp      pooled                200       0.763
+Staphylococcus aureus      B      mlp recalibrate                 10       0.787
+Staphylococcus aureus      B      mlp recalibrate                 25       0.793
+Staphylococcus aureus      B      mlp recalibrate                 50       0.793
+Staphylococcus aureus      B      mlp recalibrate                100       0.793
+Staphylococcus aureus      B      mlp recalibrate                200       0.793
+Staphylococcus aureus      B      mlp source_only                  0       0.793
+Staphylococcus aureus      B      mlp target_only                 10       0.624
+Staphylococcus aureus      B      mlp target_only                 25       0.657
+Staphylococcus aureus      B      mlp target_only                 50       0.647
+Staphylococcus aureus      B      mlp target_only                100       0.737
+Staphylococcus aureus      B      mlp target_only                200       0.756
+Staphylococcus aureus      B  pike_gp align_means                  0       0.664
+Staphylococcus aureus      B  pike_gp      pooled                 10       0.741
+Staphylococcus aureus      B  pike_gp      pooled                 25       0.738
+Staphylococcus aureus      B  pike_gp      pooled                 50       0.727
+Staphylococcus aureus      B  pike_gp      pooled                100       0.733
+Staphylococcus aureus      B  pike_gp      pooled                200       0.746
+Staphylococcus aureus      B  pike_gp recalibrate                 10       0.682
+Staphylococcus aureus      B  pike_gp recalibrate                 25       0.603
+Staphylococcus aureus      B  pike_gp recalibrate                 50       0.686
+Staphylococcus aureus      B  pike_gp recalibrate                100       0.686
+Staphylococcus aureus      B  pike_gp recalibrate                200       0.686
+Staphylococcus aureus      B  pike_gp source_only                  0       0.686
+Staphylococcus aureus      B  pike_gp target_only                 10       0.640
+Staphylococcus aureus      B  pike_gp target_only                 25       0.612
+Staphylococcus aureus      B  pike_gp target_only                 50       0.637
+Staphylococcus aureus      B  pike_gp target_only                100       0.672
+Staphylococcus aureus      B  pike_gp target_only                200       0.678
+Staphylococcus aureus      C    cnn1d align_means                  0       0.552
+Staphylococcus aureus      C    cnn1d      pooled                 10       0.589
+Staphylococcus aureus      C    cnn1d      pooled                 25       0.587
+Staphylococcus aureus      C    cnn1d      pooled                 50       0.600
+Staphylococcus aureus      C    cnn1d      pooled                100       0.633
+Staphylococcus aureus      C    cnn1d      pooled                200       0.614
+Staphylococcus aureus      C    cnn1d recalibrate                 10       0.564
+Staphylococcus aureus      C    cnn1d recalibrate                 25       0.550
+Staphylococcus aureus      C    cnn1d recalibrate                 50       0.490
+Staphylococcus aureus      C    cnn1d recalibrate                100       0.505
+Staphylococcus aureus      C    cnn1d recalibrate                200       0.505
+Staphylococcus aureus      C    cnn1d source_only                  0       0.565
+Staphylococcus aureus      C    cnn1d target_only                 10       0.446
+Staphylococcus aureus      C    cnn1d target_only                 25       0.449
+Staphylococcus aureus      C    cnn1d target_only                 50       0.457
+Staphylococcus aureus      C    cnn1d target_only                100       0.510
+Staphylococcus aureus      C    cnn1d target_only                200       0.513
+Staphylococcus aureus      C lightgbm align_means                  0       0.643
+Staphylococcus aureus      C lightgbm      pooled                 10       0.646
+Staphylococcus aureus      C lightgbm      pooled                 25       0.669
+Staphylococcus aureus      C lightgbm      pooled                 50       0.687
+Staphylococcus aureus      C lightgbm      pooled                100       0.697
+Staphylococcus aureus      C lightgbm      pooled                200       0.694
+Staphylococcus aureus      C lightgbm recalibrate                 10       0.641
+Staphylococcus aureus      C lightgbm recalibrate                 25       0.641
+Staphylococcus aureus      C lightgbm recalibrate                 50       0.641
+Staphylococcus aureus      C lightgbm recalibrate                100       0.641
+Staphylococcus aureus      C lightgbm recalibrate                200       0.641
+Staphylococcus aureus      C lightgbm source_only                  0       0.641
+Staphylococcus aureus      C lightgbm target_only                 10       0.500
+Staphylococcus aureus      C lightgbm target_only                 25       0.568
+Staphylococcus aureus      C lightgbm target_only                 50       0.559
+Staphylococcus aureus      C lightgbm target_only                100       0.596
+Staphylococcus aureus      C lightgbm target_only                200       0.619
+Staphylococcus aureus      C   logreg align_means                  0       0.617
+Staphylococcus aureus      C   logreg      pooled                 10       0.623
+Staphylococcus aureus      C   logreg      pooled                 25       0.647
+Staphylococcus aureus      C   logreg      pooled                 50       0.671
+Staphylococcus aureus      C   logreg      pooled                100       0.677
+Staphylococcus aureus      C   logreg      pooled                200       0.691
+Staphylococcus aureus      C   logreg recalibrate                 10       0.615
+Staphylococcus aureus      C   logreg recalibrate                 25       0.553
+Staphylococcus aureus      C   logreg recalibrate                 50       0.615
+Staphylococcus aureus      C   logreg recalibrate                100       0.615
+Staphylococcus aureus      C   logreg recalibrate                200       0.615
+Staphylococcus aureus      C   logreg source_only                  0       0.615
+Staphylococcus aureus      C   logreg target_only                 10       0.534
+Staphylococcus aureus      C   logreg target_only                 25       0.564
+Staphylococcus aureus      C   logreg target_only                 50       0.603
+Staphylococcus aureus      C   logreg target_only                100       0.634
+Staphylococcus aureus      C   logreg target_only                200       0.660
+Staphylococcus aureus      C      mlp align_means                  0       0.612
+Staphylococcus aureus      C      mlp      pooled                 10       0.602
+Staphylococcus aureus      C      mlp      pooled                 25       0.623
+Staphylococcus aureus      C      mlp      pooled                 50       0.642
+Staphylococcus aureus      C      mlp      pooled                100       0.641
+Staphylococcus aureus      C      mlp      pooled                200       0.661
+Staphylococcus aureus      C      mlp recalibrate                 10       0.480
+Staphylococcus aureus      C      mlp recalibrate                 25       0.541
+Staphylococcus aureus      C      mlp recalibrate                 50       0.521
+Staphylococcus aureus      C      mlp recalibrate                100       0.521
+Staphylococcus aureus      C      mlp recalibrate                200       0.581
+Staphylococcus aureus      C      mlp source_only                  0       0.581
+Staphylococcus aureus      C      mlp target_only                 10       0.487
+Staphylococcus aureus      C      mlp target_only                 25       0.518
+Staphylococcus aureus      C      mlp target_only                 50       0.527
+Staphylococcus aureus      C      mlp target_only                100       0.555
+Staphylococcus aureus      C      mlp target_only                200       0.604
+Staphylococcus aureus      C  pike_gp align_means                  0       0.607
+Staphylococcus aureus      C  pike_gp      pooled                 10       0.627
+Staphylococcus aureus      C  pike_gp      pooled                 25       0.657
+Staphylococcus aureus      C  pike_gp      pooled                 50       0.706
+Staphylococcus aureus      C  pike_gp      pooled                100       0.713
+Staphylococcus aureus      C  pike_gp      pooled                200       0.720
+Staphylococcus aureus      C  pike_gp recalibrate                 10       0.579
+Staphylococcus aureus      C  pike_gp recalibrate                 25       0.579
+Staphylococcus aureus      C  pike_gp recalibrate                 50       0.610
+Staphylococcus aureus      C  pike_gp recalibrate                100       0.531
+Staphylococcus aureus      C  pike_gp recalibrate                200       0.610
+Staphylococcus aureus      C  pike_gp source_only                  0       0.610
+Staphylococcus aureus      C  pike_gp target_only                 10       0.534
+Staphylococcus aureus      C  pike_gp target_only                 25       0.585
+Staphylococcus aureus      C  pike_gp target_only                 50       0.628
+Staphylococcus aureus      C  pike_gp target_only                100       0.653
+Staphylococcus aureus      C  pike_gp target_only                200       0.672

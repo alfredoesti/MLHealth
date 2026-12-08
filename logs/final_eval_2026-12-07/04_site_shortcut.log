@@ -1,0 +1,17 @@
+              species        drug      target    probe    n  n_classes    auroc
+Staphylococcus aureus   Oxacillin site_A_vs_B lightgbm  846          2 0.999289
+Staphylococcus aureus   Oxacillin site_A_vs_B   logreg  846          2 0.998884
+Staphylococcus aureus   Oxacillin site_A_vs_C lightgbm 1000          2 0.997672
+Staphylococcus aureus   Oxacillin site_A_vs_C   logreg 1000          2 0.997768
+     Escherichia coli Ceftriaxone site_A_vs_B lightgbm  713          2 0.998836
+     Escherichia coli Ceftriaxone site_A_vs_B   logreg  713          2 0.995897
+     Escherichia coli Ceftriaxone site_A_vs_C lightgbm 1000          2 0.997312
+     Escherichia coli Ceftriaxone site_A_vs_C   logreg 1000          2 0.999764
+     Escherichia coli Ceftriaxone site_A_vs_D lightgbm 1000          2 0.998352
+     Escherichia coli Ceftriaxone site_A_vs_D   logreg 1000          2 0.994772
+Klebsiella pneumoniae Ceftriaxone site_A_vs_B lightgbm  652          2 0.999618
+Klebsiella pneumoniae Ceftriaxone site_A_vs_B   logreg  652          2 0.998895
+Klebsiella pneumoniae Ceftriaxone site_A_vs_C lightgbm  866          2 0.997180
+Klebsiella pneumoniae Ceftriaxone site_A_vs_C   logreg  866          2 0.999459
+Klebsiella pneumoniae Ceftriaxone site_A_vs_D lightgbm 1000          2 0.996588
+Klebsiella pneumoniae Ceftriaxone site_A_vs_D   logreg 1000          2 0.997440

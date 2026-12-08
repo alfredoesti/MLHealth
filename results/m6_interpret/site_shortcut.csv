@@ -1,0 +1,17 @@
+species,drug,target,probe,n,n_classes,auroc
+Staphylococcus aureus,Oxacillin,site_A_vs_B,lightgbm,846,2,0.9992890173410404
+Staphylococcus aureus,Oxacillin,site_A_vs_B,logreg,846,2,0.9988843930635838
+Staphylococcus aureus,Oxacillin,site_A_vs_C,lightgbm,1000,2,0.997672
+Staphylococcus aureus,Oxacillin,site_A_vs_C,logreg,1000,2,0.997768
+Escherichia coli,Ceftriaxone,site_A_vs_B,lightgbm,713,2,0.9988356807511737
+Escherichia coli,Ceftriaxone,site_A_vs_B,logreg,713,2,0.9958967136150235
+Escherichia coli,Ceftriaxone,site_A_vs_C,lightgbm,1000,2,0.9973120000000001
+Escherichia coli,Ceftriaxone,site_A_vs_C,logreg,1000,2,0.999764
+Escherichia coli,Ceftriaxone,site_A_vs_D,lightgbm,1000,2,0.9983519999999999
+Escherichia coli,Ceftriaxone,site_A_vs_D,logreg,1000,2,0.994772
+Klebsiella pneumoniae,Ceftriaxone,site_A_vs_B,lightgbm,652,2,0.9996184210526315
+Klebsiella pneumoniae,Ceftriaxone,site_A_vs_B,logreg,652,2,0.9988947368421053
+Klebsiella pneumoniae,Ceftriaxone,site_A_vs_C,lightgbm,866,2,0.9971803278688525
+Klebsiella pneumoniae,Ceftriaxone,site_A_vs_C,logreg,866,2,0.9994590163934426
+Klebsiella pneumoniae,Ceftriaxone,site_A_vs_D,lightgbm,1000,2,0.996588
+Klebsiella pneumoniae,Ceftriaxone,site_A_vs_D,logreg,1000,2,0.99744
