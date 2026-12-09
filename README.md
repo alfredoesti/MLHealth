@@ -1,8 +1,7 @@
-# MLSalud: AMR prediction from MALDI-TOF mass spectra (DRIAMS)
+# MLHealth: AMR prediction from MALDI-TOF mass spectra (DRIAMS)
 
 Project 1 of *Machine Learning for Healthcare* (UC3M, 2026/27, Prof. Pablo M. Olmos).
-Team of 4. Deliverables: an A0 poster and this repository (it must reproduce every figure and table).
-
+Team of 3. Deliverables: an A0 poster and this repository (it must reproduce every figure and table).
 
 ## 1. Clinical question
 
@@ -43,42 +42,49 @@ Optional (if time allows): **RQ-a** representation (binned vs. peaks vs. learned
 ## 6. Repository layout
 
 ```
-├── CONTRIBUTING.md          # team workflow
+├── CONTRIBUTING.md          # team workflow and project rules
 ├── configs/                 # experiment YAMLs (every experiment = one config)
 ├── data/                    # NOT versioned (only README and splits)
 │   └── splits/              # versioned splits (patient ids per fold)
 ├── docs/
 │   ├── GUIDE.md             # full repo guide and working rules
 │   ├── BITACORA.md          # per-session logbook
-│   └── MILESTONES.md        # milestones and next step
+│   ├── MILESTONES.md        # milestones and next step
+│   └── REPRODUCE.md         # every table/figure -> config -> command
 ├── notebooks/               # exploration (never the source of truth)
 ├── src/amr_maldi/           # reusable code
 │   ├── splits.py            # patient / time / hospital splits
 │   └── metrics.py           # AUROC, AUPRC, sens@spec, ECE, Brier
 ├── tests/                   # pytest (includes anti-leakage tests)
+├── scripts/                 # one-off and final-evaluation scripts
 ├── results/                 # generated figures and tables (per config)
-├── .github/                 # CI and PR template
+├── logs/                    # logs of the final and development runs (provenance)
+└── .github/                 # CI and PR template
 ```
 
 ## 7. Setup
 
+Python >= 3.10. DRIAMS must be downloaded separately (see Section 2 and `data/README.md`).
+
 ```bash
-git clone git@github.com:alfredoesti/MLSalud.git && cd MLSalud
-python -m venv .venv && source .venv/bin/activate
+git clone https://github.com/alfredoesti/MLHealth.git && cd MLHealth
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pre-commit install
-make check        # lint + tests; must pass before every commit/PR
+export MLSALUD_DATA_DIR=/path/to/DRIAMS   # folder that contains DRIAMS-A ... DRIAMS-D
+export OMP_NUM_THREADS=1                  # Windows PowerShell: $env:MLSALUD_DATA_DIR = "D:\DRIAMS"; $env:OMP_NUM_THREADS = "1"
+make check                                # lint + tests (equivalent: ruff check . && ruff format --check . && pytest -q)
 ```
 
-## 8. Reproducing results
+## 8. Reproducing every figure and table
 
-Every poster figure/table is generated from a config:
+Every result in `results/` is produced by one command from a YAML in `configs/` (seed 42), run from the repository root. The complete mapping (output file -> command -> approximate run time) is in [`docs/REPRODUCE.md`](docs/REPRODUCE.md). In order:
 
-```bash
-python -m amr_maldi.run --config configs/<experiment>.yaml
-```
+1. **Frozen splits** (already committed in `data/splits/`; only needed to check them): `python scripts/generate_splits.py` and `python scripts/generate_external_splits.py`.
+2. **Development experiments** (no test data): baselines `python -m amr_maldi.run --config configs/baseline_tuned.yaml`, additional methods `configs/m3_tuned.yaml`, temporal generalisation `python -m amr_maldi.generalisation --config configs/m4_temporal_dev.yaml`, calibration and abstention `python -m amr_maldi.trust --config configs/m5_trust.yaml`, adaptation `python -m amr_maldi.adaptation --config configs/m4_adaptation_temporal.yaml --mode temporal`, interpretability `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml`, plus the comparison with Weis 2022 and the ablations listed in `docs/REPRODUCE.md`.
+3. **Final evaluation** on the frozen test sets (2018 and DRIAMS-B/C/D), run once: `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode {temporal,external} --confirm-final-evaluation ...` (full commands in `docs/REPRODUCE.md`, Section 3).
 
-`docs/REPRODUCE.md` maps the results tables and figures -> config -> command.
+Per-spectrum predictions and files larger than 1 MB are not committed; the commands above recreate them.
 
 ## 9. How we work
 
@@ -86,12 +92,7 @@ Short version (details in `docs/GUIDE.md` and `CONTRIBUTING.md`): one branch per
 
 ## 10. Team
 
-| Person | Main area |
-|--------|-----------|
-| _Name 1_ | Strong baselines (LR/LightGBM), evaluation pipeline |
-| _Name 2_ | Neural nets (MLP / 1D-CNN) |
-| _Name 3_ | Peaks + kernel / multi-task |
-| _Name 4_ | Calibration, abstention, shortcuts, interpretability |
+Javier, Alfredo and Jacobo.
 
 ## 11. References
 

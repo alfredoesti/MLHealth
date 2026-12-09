@@ -5,13 +5,15 @@ Commands are run from the repository root with the project virtual environment.
 
 ## Setup
 
-```
-python -m venv .venv && .venv\Scripts\activate        # Windows (Linux/Mac: source .venv/bin/activate)
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-$env:MLSALUD_DATA_DIR = "D:\DRIAMS"                    # folder that contains DRIAMS-A ... DRIAMS-D
-$env:OMP_NUM_THREADS = "1"
-ruff check . ; ruff format --check . ; pytest -q       # equivalent of `make check`
+export MLSALUD_DATA_DIR=/path/to/DRIAMS               # folder that contains DRIAMS-A ... DRIAMS-D
+export OMP_NUM_THREADS=1
+make check                                            # ruff check . ; ruff format --check . ; pytest -q
 ```
+
+On Windows PowerShell use `$env:MLSALUD_DATA_DIR = "D:\DRIAMS"` and `$env:OMP_NUM_THREADS = "1"`.
 
 DRIAMS is never in the repository (Dryad doi:10.5061/dryad.bzkh1899q). Spectra are cached in
 `data/processed/spectra_cache` (ignored by git) on first use.
@@ -44,6 +46,9 @@ Approximate times are for one 16-thread laptop.
 | `results/m6_interpret_mac/main_regions.csv` and `figures/importance_regions_*.png` (Task 4: main m/z regions, HospitalHygiene check) | `python scripts/mark_importance_regions.py --importance results/m6_interpret_mac/importance.csv --out results/m6_interpret_mac --workstation-check` | ~1 min |
 | `results/temporal_shortcut/*.csv` (year shortcut and prevalence-matched AUPRC) | `python scripts/temporal_shortcut_check.py --out results/temporal_shortcut` | seconds |
 | `results/m5_trust/final_thresholds_{external,temporal}.csv` (abstention thresholds for the final run) | `python scripts/abstention_thresholds.py --config configs/m5_trust.yaml` | seconds |
+| `results/weis_protocol/*.csv` (Task 6a: Weis 2022 protocol inside holdout_train, all spectra; predictions not committed) | `python -m amr_maldi.weis_protocol --config configs/weis_protocol.yaml` | ~2 h 40 (Mac, 12 jobs) |
+| `results/weis_protocol_no_hygiene/*.csv` (Task 6b: same, HospitalHygiene spectra excluded as in the authors' code) | `python -m amr_maldi.weis_protocol --config configs/weis_protocol_no_hygiene.yaml` | ~1 h 35 (Mac, 12 jobs) |
+| `results/weis_comparison/hygiene_subset_{per_fold,summary}.csv` (Task 2: CV predictions scored with and without HospitalHygiene spectra) | first run `configs/m2_ablation_untuned.yaml` and `configs/m2_ablation_tuned.yaml` (they write the uncommitted `cv_predictions.csv`), then `python scripts/hygiene_subset_check.py --predictions results/m2_ablation_untuned/cv_predictions.csv results/m2_ablation_tuned/cv_predictions.csv --out results/weis_comparison` | ~1 min (after the runs) |
 
 ## 3. Final evaluation (frozen test sets, run once)
 
@@ -55,9 +60,6 @@ Only with the team's go-ahead; the pre-registration is in `docs/BITACORA.md`.
 | `results/m4_final/final_external.csv`, `final_external_abstention.csv` (B, C, D) | `python scripts/final_evaluation.py --config configs/m4_final.yaml --mode external --confirm-final-evaluation --abstention-thresholds results/m5_trust/final_thresholds_external.csv` |
 | `results/m4_adaptation_hospital/adaptation_summary.csv`, `adaptation_metrics.csv` (M4 adaptation A -> B/C/D) | `python -m amr_maldi.adaptation --config configs/m4_adaptation_hospital.yaml --mode hospital --confirm-final-evaluation` |
 | `results/m6_interpret/site_shortcut.csv` (can spectra predict the hospital?) | `python -m amr_maldi.interpret_run --config configs/m6_interpret.yaml --site-shortcut --confirm-final-evaluation` |
-| `results/weis_protocol/*.csv` (Task 6a: Weis 2022 protocol inside holdout_train, all spectra; predictions not committed) | `python -m amr_maldi.weis_protocol --config configs/weis_protocol.yaml` | ~2 h 40 (Mac, 12 jobs) |
-| `results/weis_protocol_no_hygiene/*.csv` (Task 6b: same, HospitalHygiene spectra excluded as in the authors' code) | `python -m amr_maldi.weis_protocol --config configs/weis_protocol_no_hygiene.yaml` | ~1 h 35 (Mac, 12 jobs) |
-| `results/weis_comparison/hygiene_subset_{per_fold,summary}.csv` (Task 2: CV predictions scored with and without HospitalHygiene spectra) | first run `configs/m2_ablation_untuned.yaml` and `configs/m2_ablation_tuned.yaml` (Task 1, PR #20; they write the uncommitted `cv_predictions.csv`), then `python scripts/hygiene_subset_check.py --predictions results/m2_ablation_untuned/cv_predictions.csv results/m2_ablation_tuned/cv_predictions.csv --out results/weis_comparison` | ~1 min (after the runs) |
 | `results/m4_final/prevalence_matched.csv` (pre-registered dev vs final AUPRC at matched prevalence) | `python scripts/prevalence_matched_final.py --out results/m4_final` (needs the predictions of the four runs above and of the development runs) |
 
 `site_shortcut.csv` comes from the final run at `e8cc52b` (it writes no run_info; provenance in `logs/final_eval_2026-12-07/`), while the other files in `results/m6_interpret/` come from the development rerun at `8241674`. The hospital adaptation and site-shortcut runs were authorised by the team only inside this single final evaluation

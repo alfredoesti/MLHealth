@@ -2,7 +2,6 @@
 
 This is the single document every team member should read before contributing. It explains what is in the repository, how we work, and the rules we enforce. Everything in the repo is written in English.
 
-
 ---
 
 ## 1. What this project is
@@ -19,14 +18,16 @@ Project 1 of *Machine Learning for Healthcare* (UC3M 2026/27): predict antimicro
 | Path | Purpose |
 |------|---------|
 | `README.md` | Project overview, setup, layout, team table |
-| `CONTRIBUTING.md` | Team workflow: branches, PRs, reviews, ownership |
+| `CONTRIBUTING.md` | Team workflow and project rules: branches, PRs, reviews, ownership |
 | `docs/GUIDE.md` | This guide |
 | `docs/BITACORA.md` | Logbook: one entry per work session, newest at the bottom |
 | `docs/MILESTONES.md` | Milestones M0-M8 with "done when" criteria and a **Current state / Next step** block |
-| `docs/REPRODUCE.md` | (created later) figure/table -> config -> command |
+| `docs/REPRODUCE.md` | Figure/table -> config -> command |
 | `src/amr_maldi/splits.py` | Patient-level K-fold, temporal split, leakage assertion. The only sanctioned way to split data |
 | `src/amr_maldi/metrics.py` | AUROC, AUPRC, sensitivity at fixed specificity, ECE, Brier, and an `evaluate` bundle |
-| `src/amr_maldi/models/` | (created later) one module per method, each with one maintainer |
+| `src/amr_maldi/models/` | One module per method, each with one maintainer |
+| `scripts/` | Split generation, final evaluation and analysis scripts |
+| `logs/` | Logs of the development and final runs (provenance) |
 | `tests/` | pytest suite, including anti-leakage tests |
 | `configs/` | One YAML per experiment |
 | `data/` | Not versioned, except `data/README.md` and `data/splits/` |
@@ -38,7 +39,7 @@ Project 1 of *Machine Learning for Healthcare* (UC3M 2026/27): predict antimicro
 
 ## 3. Session protocol
 
-Every work session, human or AI-assisted, follows the same loop.
+Every work session follows the same loop.
 
 **Start**
 1. Read `docs/MILESTONES.md` (Current state) and the last 3 entries of `docs/BITACORA.md`.
@@ -104,7 +105,5 @@ M0 scaffolding -> M1 data and frozen splits -> M2 evaluation pipeline and reprod
 pip install -e ".[dev]" && pre-commit install   # one-time setup
 make check                                      # lint + tests
 make fmt                                        # auto-fix lint and format
-python -m amr_maldi.run --config configs/<experiment>.yaml   # run an experiment (once implemented)
+python -m amr_maldi.run --config configs/<experiment>.yaml   # run an experiment (see docs/REPRODUCE.md)
 ```
-
-

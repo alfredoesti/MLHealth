@@ -33,7 +33,6 @@ Development data only (holdout_train and the temporal development frame); no tes
 **Pending or provisional:**
 - **Provisional:** the HospitalHygiene explanation (Weis full text not read; K. pneumoniae still 0.06-0.07 AUROC below Weis after removing them, not explained). **Limitation for the poster:** every headline number (M2-M5, final 2018 and B/C/D evaluation) includes screening spectra and is likely optimistic for clinical isolates. **Team decision needed:** rebuild splits without HospitalHygiene for future work? (No test set may be re-evaluated.)
 - **Provisional:** the importance-region reading (hand-set thresholds, in-sample AUROCs; needs a microbiologist).
-- **Tasks 3 and 5 not done:** the teammate's local to-do document was not on the Mac, so their content is unknown.
 - #18 verified on the Mac (Session 34): with scipy 1.17.1 all tests pass. Every Mac user runs `pip install -e ".[dev]"` once to downgrade scipy.
 - Cross-platform reproducibility (Windows vs Mac): LightGBM is identical; LR/MLP differ by <= 0.005 in AUROC/AUPRC means (BLAS tie-breaks between near-tied configurations, MLP refits not bit-reproducible); the 1D-CNN differs by up to 0.11 AUROC in the mass-shift analysis.
 - Task 6 LightGBM grid is 12 of the authors' 112 configurations (3 h limit), LR solver swapped (lbfgs/liblinear for saga).
