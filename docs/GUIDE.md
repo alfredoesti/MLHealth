@@ -1,4 +1,4 @@
-# MLSalud repository guide
+# MLHealth repository guide
 
 This is the single document every team member should read before contributing. It explains what is in the repository, how we work, and the rules we enforce. Everything in the repo is written in English.
 

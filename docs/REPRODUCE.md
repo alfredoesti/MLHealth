@@ -70,6 +70,28 @@ set is `pool[:k]`, so in sites whose adaptation pool (about half of the site's s
 than k, fewer spectra are labelled (at 200: ~106 E. coli@B, ~76 K. pneumoniae@B, ~172 S. aureus@B,
 ~184 K. pneumoniae@C; logbook Session 28).
 
+## 4. Poster figures (no DRIAMS data, seconds)
+
+Every figure of the A0 poster is drawn from the committed CSVs above (and `configs/weis2022_reference.yaml`) by one script:
+
+```bash
+python scripts/make_poster_figures.py --out results/poster
+```
+
+| Poster panel | File in `results/poster/` | Source |
+|---|---|---|
+| 1. The problem | `fig_p1_clinical_pipeline.pdf` | diagram (no data) |
+| 2. The data (tables) | (numbers in the poster text) | spectra and resistant counts per pair: `python scripts/label_counts.py` (needs DRIAMS); spectra per external site: rows of `data/splits/*/external/*_test.csv` |
+| 3. How we split, measure and test | `fig_p3_test_design.pdf` | diagram (no data) |
+| 5. Screening swabs | `fig_p5_screening.pdf` | `results/weis_protocol/summary.csv`, `results/weis_protocol_no_hygiene/summary.csv`, `configs/weis2022_reference.yaml` (LightGBM) |
+| 6. RQ (c), hospitals | `fig_p6_hospitals.pdf` | `results/baseline_tuned/cv_summary.csv` (practice, mean +- sd), `results/m4_final/final_temporal.csv`, `final_external.csv` (LightGBM, bootstrap 95% CI; open markers = `low_power`) |
+| 6. RQ (c), local cases | `fig_p6_local_cases.pdf` | `results/m4_adaptation_hospital/adaptation_summary.csv` (mean of the five models, `source_only` vs `pooled` at the largest size); dashed line = mean CV AUROC of the five models (`baseline_tuned` + `m3_tuned`) |
+| 7. RQ (d), early answers | `fig_p7_early_answers.pdf` | `results/m4_final/final_{temporal,external}_abstention.csv` (median coverage over pairs, models and sites) |
+| 8. Interpretability, biology or shortcut | `fig_p8_regions.pdf` | `results/m6_interpret_mac/main_regions.csv` (share of each analysis's main regions by `region_reading`) |
+| 8. Interpretability, validation | `fig_p8_validation.pdf` | `results/m6_interpret_mac/stability.csv` (top-50 overlap: bar = mean over pairs, whisker = range) |
+
+The other numbers quoted on the poster come from the same CSVs and from the ablation (`results/m2_ablation/`), calibration (`results/m5_trust/`), interpretability (`results/m6_interpret*/`) and shortcut (`results/temporal_shortcut/`, `results/m6_interpret/site_shortcut.csv`) outputs listed above.
+
 ## Files that are not versioned
 
 Per-spectrum predictions (`*_predictions.csv`), figures (except the M5 calibration and
