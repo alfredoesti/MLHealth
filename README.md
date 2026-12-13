@@ -1,8 +1,5 @@
 # MLHealth: AMR prediction from MALDI-TOF mass spectra (DRIAMS)
 
-Project 1 of *Machine Learning for Healthcare* (UC3M, 2026/27, Prof. Pablo M. Olmos).
-Team of 3. Deliverables: an A0 poster and this repository (it must reproduce every figure and table).
-
 ## 1. Clinical question
 
 > After MALDI-TOF identifies the species, flag isolates likely to be resistant to an antibiotic so that empirical therapy can be adjusted 24-72 h before the antimicrobial susceptibility test (AST) is available.
