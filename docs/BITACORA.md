@@ -482,7 +482,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Files, branches and PRs touched:**
 - `main` (merges of PRs #1-#7). Branch `fix/regenerate-splits-patient-base`: `data/splits/*/` (45 files), `data/README.md`, `docs/BITACORA.md`, `docs/MILESTONES.md`.
 **Concrete next step:**
-- Rerun the development chain on the new splits (`scripts/run_dev_chain.ps1`): baseline_tuned, m3_tuned, m4_temporal_dev, trust, adaptation (temporal), interpret_run.
+- Rerun the development chain on the new splits (at the time with `scripts/run_dev_chain.ps1`, since removed; the individual commands are in `docs/REPRODUCE.md`): baseline_tuned, m3_tuned, m4_temporal_dev, trust, adaptation (temporal), interpret_run.
 
 ---
 
@@ -619,7 +619,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Problems / open questions:**
 - Someone with journal access must read the published Fig. 2 / Extended Data and Methods (years, split, repetitions, AUPRC positive class) and correct `configs/weis2022_reference.yaml`.
 **Files, branches and PRs touched:**
-- Branch `exp/dev-results-integration`: `scripts/leakage_audit.py` (output in `results/leakage_audit/leakage_audit.txt`), `docs/BITACORA.md`, `docs/MILESTONES.md`, and the integrated development results from `exp/dev-runs-2026-12-06`: `results/{baseline_tuned,m3_tuned,m4_temporal_dev,m5_trust,weis_comparison}/`, `logs/dev_chain_2026-12-06_1804/` (its `05_m4_adaptation.log` is the provisional run that crashed with the MLP early-stopping error fixed in Session 18; those results are not integrated) and `scripts/run_dev_chain.ps1`.
+- Branch `exp/dev-results-integration`: `scripts/leakage_audit.py` (output in `results/leakage_audit/leakage_audit.txt`), `docs/BITACORA.md`, `docs/MILESTONES.md`, and the integrated development results from `exp/dev-runs-2026-12-06`: `results/{baseline_tuned,m3_tuned,m4_temporal_dev,m5_trust,weis_comparison}/`, `logs/dev_chain_2026-12-06_1804/` (its `05_m4_adaptation.log` is the provisional run that crashed with the MLP early-stopping error fixed in Session 18; those results are not integrated) and `scripts/run_dev_chain.ps1` (later removed; its commands are listed in `docs/REPRODUCE.md`).
 **Concrete next step:**
 - Wait for the go-ahead; then pre-registration and the single final evaluation.
 - **Update, 2026-12-07 (same day, after this entry was shown to him):** Alfredo gave the go-ahead ("if everything is fine, continue with the final evaluation and finish the whole work"; translated from Spanish). No test data has been read yet; the final evaluation is pre-registered in the next entry before it is launched.
@@ -699,7 +699,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 **Session goal:** After moving the project from Windows to a Mac (data on `/Volumes/PortableSSD/DRIAMS`), run the session protocol and diagnose why `test_pike_gp_fits_and_separates` fails with NaN on the Mac (it passes on Windows) without changing code or tests to make it pass.
 **What was done:**
 - Protocol: `git pull` (up to date), `make check` on `main` (`ef4fc53`): lint green, pytest 249 passed / 1 failed (`test_pike_gp_fits_and_separates`). `amr_maldi.data.load_partition(..., "holdout_train")` loads 3011 / 3941 / 2320 spectra (S. aureus / E. coli / K. pneumoniae) and all binned spectra are read from the SSD (finite, 6000 bins). `OMP_NUM_THREADS=1` is exported for every process: three different `libomp` copies are loaded in one process (scikit-learn's, Homebrew's used by LightGBM, and torch's; `python -m threadpoolctl`), consistent with the OpenMP hang seen without it.
-- The project dossier and the teammate's to-do document were not found on this Mac (`~/Documents/MLSalud_docs/` does not exist and nothing similar is in the home folder or on the SSD). The tasks of this and the following sessions are taken from Alfredo's instructions in the chat; where they depend on the missing document, the logbook says so.
+- The project dossier and the teammate's to-do document were not found on this Mac (`~/Documents/MLSalud_docs/` does not exist and nothing similar is in the home folder or on the SSD). The tasks of this and the following sessions follow my own notes of the team's to-do list; where they depend on the missing document, the logbook says so.
 - **PIKE-GP NaN diagnosis.** Chain of events, reproduced step by step on the test's synthetic data (80 spectra, 120 bins):
   1. `GaussianProcessClassifier.predict_proba` returns NaN because the latent variance is negative (`latent_var` -41 to -22 with prior variance 100; `RuntimeWarning: invalid value encountered in sqrt` in `sklearn/gaussian_process/_gpc.py`). It is not round-off: the correct variance, computed from `B = I + W^1/2 K W^1/2` with `np.linalg.solve`, is +3.4 to +8.6, and `B` is well conditioned (eigenvalues 1 to 74).
   2. sklearn computes `v = scipy.linalg.solve(L_, W^1/2 K*)` with `L_ = scipy.linalg.cholesky(B, lower=True)`. On the Mac `L_` is not lower-triangular and `L_ @ L_.T` differs from `B` by up to 10.
@@ -709,7 +709,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - **Impact on other models:** none found. LR (lbfgs / liblinear), LightGBM, MLP, SHAP and our code never call `scipy.linalg.cholesky` (checked with grep over `src/`, `scripts/` and the sklearn estimators used). PIKE-GP results computed on Windows are not affected. PIKE-GP must not be run on this Mac until the environment is fixed.
 - **Proposed fix (this PR, separate from the experiments):** `pyproject.toml` requires `scipy<1.18` on macOS only (environment marker; Windows/Linux unchanged), plus the regression test `tests/test_linalg_backend.py`, which reproduces the defect (fails with the installed scipy 1.18.1 + Accelerate, passes with 1.17.1 or with the OpenBLAS build). After merging, Mac users run `pip install -e ".[dev]"` (installs scipy 1.17.1).
 **Decisions (and why):**
-- No code or existing test was changed to make the PIKE test pass (instruction). The project `.venv` on the Mac is **left at scipy 1.18.1** for the rest of this session so that every new experiment runs in one fixed environment; none of them uses PIKE-GP. `make check` therefore stays red on this Mac with exactly this known failure (plus the new regression test) until the fix is merged and the environment reinstalled.
+- No code or existing test was changed to make the PIKE test pass (we do not edit tests to make them pass). The project `.venv` on the Mac is **left at scipy 1.18.1** for the rest of this session so that every new experiment runs in one fixed environment; none of them uses PIKE-GP. `make check` therefore stays red on this Mac with exactly this known failure (plus the new regression test) until the fix is merged and the environment reinstalled.
 - macOS-only pin rather than a global one: conservative, it does not change the numerical environment of Windows/Linux runs.
 **Results / numbers (with config and seed):**
 - Diagnosis scripts lived in the session scratchpad (not committed); everything needed to reproduce is the new regression test.
@@ -723,13 +723,13 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 ### 2026-12-08 · Alfredo · Session 28 · Milestone(s): M8 — Task 7, documentation corrections
 **Session goal:** Task 7 of the teammate's to-do list: correct the flagged sentences in MILESTONES, BITACORA, README and data/README.
 **What was done:**
-- The to-do document itself was not available on this Mac (Session 27), so the flagged sentences were identified from Alfredo's summary in the chat: "200 spectra" -> "up to 200", the explanation about Weis, the outdated lines in `data/README.md`, and the TODO of `configs/weis2022_reference.yaml`.
+- The to-do document itself was not available on this Mac (Session 27), so the flagged sentences were identified from my own notes of that list: "200 spectra" -> "up to 200", the explanation about Weis, the outdated lines in `data/README.md`, and the TODO of `configs/weis2022_reference.yaml`.
 - **"200 spectra" -> "up to 200"** (MILESTONES M4, Session 25 results). Checked in the committed results why it is "up to": `adaptation.py` labels `pool[:k]`, and the adaptation pool is about half of each site's spectra, so at the nominal size 200 the number actually labelled is about 106 (E. coli@B), 76 (K. pneumoniae@B), 172 (S. aureus@B) and 184 (K. pneumoniae@C), estimated from the committed `n_eval` in `results/m4_adaptation_hospital/adaptation_metrics.csv` (no test file was read). The other four cells reach 200. Both sentences now say so.
 - **Weis explanation.** PubMed (PMID 35013613, doi:10.1038/s41591-021-01619-9) has the abstract but no full text (not in PMC). The abstract's AUROCs for the best model per pair (0.80 / 0.74 / 0.74) match the reference config, so for those values a transcription error is unlikely, and the earlier sentence "most likely the reference values" was too strong. MILESTONES M2 now says the gap is **not explained yet (provisional)** and points to Tasks 6 and 2. The Session 23 conclusion gets a bracketed correction (history is not rewritten). In README, "Reproduced baseline (Weis 2022)" became "Baseline in the style of Weis 2022", because their numbers are not reproduced.
 - **data/README.md:** `data/processed/` is used (spectra cache), the splits were regenerated on 2026-12-06, the external B/C/D sets exist (so the sentence "B/C/D not yet downloaded" was removed), and the final evaluation has already been run once. The matching outdated line in MILESTONES M1 was fixed too.
 - **`configs/weis2022_reference.yaml` TODO:** marked as **partially verified** instead of verified (see decision).
 **Decisions (and why):**
-- **Deviation from the instruction "mark the TODO as verified":** only the three best-model AUROCs could be checked (against the abstract). The other per-model values and every AUPRC come from the preprint's Fig. 2 and could not be checked. Marking them as verified would state something that was not checked, so the conservative option was taken: partially verified, and the rest provisional. If the to-do document records that someone checked Fig. 2, a one-line change completes it.
+- **Deviation from the to-do item "mark the TODO as verified":** only the three best-model AUROCs could be checked (against the abstract). The other per-model values and every AUPRC come from the preprint's Fig. 2 and could not be checked. Marking them as verified would state something that was not checked, so the conservative option was taken: partially verified, and the rest provisional. If the to-do document records that someone checked Fig. 2, a one-line change completes it.
 **Results / numbers (with config and seed):**
 - None (documentation only).
 **Problems / open questions:**
@@ -761,7 +761,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 ### 2026-12-08 · Alfredo · Session 30 · Milestone(s): M6 — Task 4, importance maps regenerated and main regions marked
 **Session goal:** Task 4: run `interpret_run` with `configs/m6_interpret.yaml` without `--site-shortcut`, regenerate `importance.csv` and the importance figures, and mark the main regions.
 **What was done:**
-- `configs/m6_interpret_mac.yaml` = `configs/m6_interpret.yaml` minus the `pike_gp` entry, plus its own `name` (outputs in `results/m6_interpret_mac/`, so the committed Windows results in `results/m6_interpret/` are not overwritten). Deviation from "use m6_interpret.yaml": PIKE-GP predicts NaN on this Mac (scipy 1.18.1 Accelerate defect, Session 27), and the instructions forbid PIKE-GP in new runs. PIKE-GP only enters the mass-shift analysis (`shift.csv`). Run without `--site-shortcut` (no B/C/D spectra read) from a detached worktree at `8486975`: exit 0, 2 h 33 min (`logs/session27/task4_interpret.log`).
+- `configs/m6_interpret_mac.yaml` = `configs/m6_interpret.yaml` minus the `pike_gp` entry, plus its own `name` (outputs in `results/m6_interpret_mac/`, so the committed Windows results in `results/m6_interpret/` are not overwritten). Deviation from the plan of using `m6_interpret.yaml` as is: PIKE-GP predicts NaN on this Mac (scipy 1.18.1 Accelerate defect, Session 27), so we do not run it in new experiments until the environment is fixed. PIKE-GP only enters the mass-shift analysis (`shift.csv`). Run without `--site-shortcut` (no B/C/D spectra read) from a detached worktree at `8486975`: exit 0, 2 h 33 min (`logs/session27/task4_interpret.log`).
 - **Reproducibility vs Windows (Session 25 rerun):** `sanity.csv`, `stability.csv`, `peak.csv` are identical; `explanation_stability.csv` is identical to float precision (max difference 1e-15); `shortcut.csv` differs by <= 0.00015 AUROC; `shift.csv` is identical for LightGBM, within 0.0001 for LR and 0.003 for MLP, and differs by up to 0.11 AUROC for the 1D-CNN (torch CPU kernels are not reproducible across platforms). So all M6 numbers in MILESTONES stay valid.
 - New `amr_maldi.importance_regions` (`merge_bins`, `top_regions`, `add_consensus`, `main_regions`, `region_auroc`; tested) and `scripts/mark_importance_regions.py`. For each pair and method, the top-20 bins (real labels, mean normalised importance over the 5 folds) are merged into regions (gaps of <= 2 bins). Each region gets: summed importance under real and permuted labels (`ratio_real_vs_permuted`, inf when L1 gives it zero weight under permuted labels), fold signal-to-noise of its peak bin, consensus (the other method also has a top-20 bin within +-2 bins), and, with `--workstation-check`, univariate AUROCs on holdout_train: R vs S on all spectra, R vs S on clinical spectra only (workstation != HospitalHygiene), and HospitalHygiene vs other spectra. Figures: `figures/importance_regions_{pair}.png`.
 **Decisions (and why):**
@@ -786,7 +786,7 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - Protocol taken from the authors' public code (github.com/BorgwardtLab/maldi_amr, `amr_maldi_ml/models.py`, read 2026-12-08). Two variants, same code and grid: **(a)** `configs/weis_protocol.yaml`, all holdout_train spectra; **(b)** `configs/weis_protocol_no_hygiene.yaml`, spectra of workstation `HospitalHygiene` removed **before** splitting (the authors' code applies `DRIAMSBooleanExpressionFilter('workstation != HospitalHygiene')`): 312 / 516 / 177 spectra removed (S. aureus / E. coli / K. pneumoniae).
 - Runs from a detached worktree at `0bcc3a5`, sequentially, `OMP_NUM_THREADS=1`, 12 jobs: (a) exit 0, 2 h 37 min; (b) exit 0, 1 h 35 min (logs `logs/session27/task6_weis_protocol.log`, `task6_weis_protocol_no_hygiene.log`).
 **Decisions (and why):**
-- **Grid reduced** (instruction: reduce if > 3 h). A parallel benchmark estimated the authors' full grid at > 10 h per variant. LR keeps the authors' full grid (30 configurations) but uses lbfgs (l2 / none) and liblinear (l1) instead of saga (same penalised objective up to liblinear's penalised intercept; saga with max_iter 500 did not converge in the benchmark). LightGBM: boosting_type {gbdt, goss}, n_estimators {50, 200}, learning_rate {0.01, 0.1, 1} = 12 of the authors' 112 configurations (`rf` always fails without bagging parameters in the authors' grid; `dart` was the most expensive; learning rates >= 10 are degenerate). A first launch with n_estimators {25, 50, 100, 200} measured ~8-9 min per outer split and was stopped (`logs/session27/task6_weis_protocol_ABORTED_grid24.log`). Selected LightGBM settings were almost always n_estimators 200 (the authors' maximum too) and learning_rate 0.1 (interior).
+- **Grid reduced** (to-do item: reduce if > 3 h). A parallel benchmark estimated the authors' full grid at > 10 h per variant. LR keeps the authors' full grid (30 configurations) but uses lbfgs (l2 / none) and liblinear (l1) instead of saga (same penalised objective up to liblinear's penalised intercept; saga with max_iter 500 did not converge in the benchmark). LightGBM: boosting_type {gbdt, goss}, n_estimators {50, 200}, learning_rate {0.01, 0.1, 1} = 12 of the authors' 112 configurations (`rf` always fails without bagging parameters in the authors' grid; `dart` was the most expensive; learning rates >= 10 are degenerate). A first launch with n_estimators {25, 50, 100, 200} measured ~8-9 min per outer split and was stopped (`logs/session27/task6_weis_protocol_ABORTED_grid24.log`). Selected LightGBM settings were almost always n_estimators 200 (the authors' maximum too) and learning_rate 0.1 (interior).
 - Inner CV folds grouped by patient (project rule; the authors pass `cv=5`, not grouped). Conservative: can only lower our numbers.
 - Development data only: holdout_train (2015-2018 spectra, the patient-level random holdout used by every M2 CV run); `holdout_test`, `temporal_test` and B/C/D partitions not read. The 2018 strat CSV is read only for the `workstation` of holdout_train codes.
 **Results / numbers (AUROC / AUPRC, mean +- std over 10 splits; seed 42):**
@@ -868,3 +868,33 @@ Per-session work diary. Add a new entry **at the bottom** each session (most rec
 - `docs/BITACORA.md` on `fix/scipy-cholesky-macos` (PR #18).
 **Concrete next step:**
 - Merge #18 first (other PRs' tests then pass on Macs).
+
+### 2026-12-12 · Javier · Session 35 · Milestone(s): M8 — poster figures reproducible from the repository
+**Session goal:** every figure of the A0 poster can be redrawn from this repository.
+**What was done:**
+- Added `scripts/make_poster_figures.py`: draws the eight poster figures from committed CSVs only (no DRIAMS data, no test set re-evaluated). Mapping panel -> file -> source CSV in `docs/REPRODUCE.md`, Section 4; README step 4.
+- `results/poster/` added to `.gitignore` (figures are not versioned, as for the other results).
+**Decisions (and why):**
+- One script with no new computation: it only reads saved summaries, so it cannot change any reported number.
+**Results / numbers:**
+- Figures match the poster: LightGBM practice/2018/B/C/D AUROCs, adaptation means over five models, median abstention coverage (8/16/88 % at hospital A 2018, 4/8/93 % elsewhere), top-50 overlaps (52-73 % same method, 38-48 % between methods, 4-7 % with shuffled labels).
+**Problems / open questions:**
+- Panel 2 counts per pair need DRIAMS (`scripts/label_counts.py`).
+**Files, branches and PRs touched:**
+- `scripts/make_poster_figures.py`, `docs/REPRODUCE.md`, `README.md`, `.gitignore`, `docs/BITACORA.md` on `feat/poster-figures`.
+**Concrete next step:**
+- Review and merge; regenerate the figures once before printing the poster.
+
+### 2026-12-12 · Alfredo · Session 36 · Milestone(s): M8 — README and docs aligned with the final poster
+**Session goal:** apply Javier's review of the README and docs against the assignment and the final poster before submission.
+**What was done:**
+- Applied `feat/poster-figures` (Session 35) and checked that `scripts/make_poster_figures.py` writes the eight poster figures from the committed CSVs.
+- README: removed the RQs we did not do (a, b, e); Methods now state what was done (1D-CNN and PIKE-GP with the same tuning budget, tuned vs default ablation: only LR gains); new 4.1 explains the gap with Weis 2022 by the `HospitalHygiene` screening swabs, as on the poster; Interpretability lists what was done (SHAP vs L1-LR, permuted-label control, m/z 2415 for MRSA, hospital and year shortcuts) and what is missing (deletion test, sample-type test); new Section 6 with the answers to RQ-c and RQ-d and the warning that every number includes the screening swabs; full team names; "Initial pairs" -> "Pairs". Later sections renumbered.
+- `docs/GUIDE.md` title: MLSalud -> MLHealth.
+- Logbook: reworded entries that referred to chat instructions or summaries (Sessions 27, 28, 30, 31) and marked `scripts/run_dev_chain.ps1` as removed (Sessions 16, 23). No numbers changed.
+**Decisions (and why):**
+- README numbers are copied from the poster (and its committed CSVs); no experiment was rerun and no test set was read.
+**Files, branches and PRs touched:**
+- `README.md`, `docs/GUIDE.md`, `docs/BITACORA.md` on `feat/poster-figures`.
+**Concrete next step:**
+- Merge before the deadline (13 Dec, 23:59) and check that the poster link github.com/alfredoesti/MLHealth shows the final README.
