@@ -1,4 +1,7 @@
 # MLHealth: AMR prediction from MALDI-TOF mass spectra (DRIAMS)
+## Team
+
+Alfredo Estirado Cubero, Javier Molina Infante, Jacobo Taboada Esteban.
 
 ## 1. Clinical question
 
@@ -103,11 +106,7 @@ Per-spectrum predictions and files larger than 1 MB are not committed; the comma
 
 Short version (details in `docs/GUIDE.md` and `CONTRIBUTING.md`): one branch per task, small PRs, green `make check`, review by another person, one logbook entry per session, milestones kept up to date. `main` is protected. **Everything in this repo (code, comments, docs, commits, PRs, logbook) is written in English.**
 
-## 11. Team
-
-Alfredo Estirado Cubero, Javier Molina Infante, Jacobo Taboada Esteban.
-
-## 12. References
+## 11. References
 
 - Weis et al., *Nature Medicine* 28:164-174, 2022 (DRIAMS, baseline).
 - Weis et al., *Bioinformatics (ISMB)*, 2020 (PIKE).
